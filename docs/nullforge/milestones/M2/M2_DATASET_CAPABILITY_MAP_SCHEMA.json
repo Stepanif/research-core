@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "docs/nullforge/milestones/M2/M2_DATASET_CAPABILITY_MAP_SCHEMA.json",
+  "title": "NullForge M2 DatasetCapabilityMap",
+  "type": "object",
+  "required": [
+    "map_version",
+    "dataset_id",
+    "manifest_reference",
+    "generated_from",
+    "provenance_status",
+    "capabilities",
+    "overall_warnings"
+  ],
+  "properties": {
+    "map_version": { "type": "string", "const": "m2.dataset_capability_map.v1" },
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "manifest_reference": { "type": "string", "minLength": 1 },
+    "generated_from": { "type": "string", "minLength": 1 },
+    "provenance_status": {
+      "type": "string",
+      "enum": ["SYNTHETIC_ONLY", "AMBIGUOUS", "QUARANTINE"]
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["capability_id", "label", "status", "reason", "evidence", "limits"],
+        "properties": {
+          "capability_id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["YES", "NO", "APPROXIMATE", "AMBIGUOUS", "REQUIRES_CONFIRMATION", "QUARANTINE"]
+          },
+          "reason": { "type": "string", "minLength": 1 },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "limits": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "overall_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}
