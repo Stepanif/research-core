@@ -32,17 +32,29 @@ M1.5 is not:
 - Evidence Cards;
 - packaging/release.
 
+
+## Human Gate Outcome
+
+Outcome: `APPROVE_M1_5_WITH_CARRYFORWARD`
+
+M1.5 may proceed only as planning/context/source-alignment work. It must not start M2 feature implementation, Tauri expansion, bridge expansion, sidecar work, workspace behavior, dataset import, Logic Factory, Visual Replay, EvidenceCard, packaging, release, or product behavior.
+
+M2 remains paused until M1.5 closes with audit `PASS` and human approval.
+
+The Obsidian vault remains design memory/navigation only. It is not repo truth, implementation authority, ticket authority, audit authority, engine truth, a raw ES.zip data store, a secret store, or an unreviewed-output promotion surface.
+
+Corpus expansion must be additive and crosswalked, not destructive replacement. It must preserve accepted repo-local doctrine and audit boundaries while identifying `KEEP`, `REPAIR`, `EXPAND`, `SPLIT`, and `DEFER` decisions.
 ## Entry Prerequisites
 
-- [ ] MB-T002 local role-loop completed.
-- [ ] MB-T002 fresh audit returned `PASS`.
-- [ ] Human accepted M1 closeout.
-- [ ] Human approved M1.5 planning/context work.
-- [ ] No unresolved source-of-truth conflict.
-- [ ] M2 remains paused.
-- [ ] Existing Volumes 0-7 remain active inherited planning sources.
-- [ ] Corpus expansion is additive/crosswalked, not a destructive restart.
-- [ ] Vault authority boundary is accepted.
+- [x] MB-T002 local role-loop completed.
+- [x] MB-T002 fresh audit returned `PASS`.
+- [x] Human accepted M1 closeout.
+- [x] Human approved M1.5 planning/context work.
+- [x] No unresolved source-of-truth conflict.
+- [x] M2 remains paused.
+- [x] Existing Volumes 0-7 remain active inherited planning sources.
+- [x] Corpus expansion is additive/crosswalked, not a destructive restart.
+- [x] Vault authority boundary is accepted.
 
 ## Authority Model
 
@@ -87,7 +99,7 @@ HOLD_FOR_M1_REPAIR
 REJECT_M1_CLOSEOUT
 ```
 
-Recommended outcome if MB-T002 passes:
+Human-approved outcome after MB-T002 audit `PASS`:
 
 ```text
 APPROVE_M1_5_WITH_CARRYFORWARD

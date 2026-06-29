@@ -2,56 +2,76 @@
 
 ## MB-T002 Ticket Acceptance
 
-MB-T002 is acceptable only if all criteria below are verified from the current local repo and confirmed by a fresh independent audit.
+MB-T002 is accepted after the fresh independent audit returned `PASS` and the human recorded acceptance in `reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md`.
 
+
+## Human Gate Closeout
+
+Human gate outcome: `ACCEPT_MB_T002_AUDIT_PASS`
+
+M1 closeout outcome: `CLOSE_M1_AS_NARROW_DESKTOP_BRIDGE_PROOF`
+
+M1 is accepted only for the narrow proof boundary:
+
+```text
+project-local ResearchCore CLI-help readiness
+minimal app-local Windows/Tauri shell scaffold
+process-level launch evidence
+one fixed temporary dev-only bridge command: engine.cli_help_smoke
+one read-only display of bridge-returned result.artifacts
+```
+
+No broader product, release, data, trading, financial-advice, legal/trademark, or data-license claims are promoted. The closeout does not prove a functional MVP, general bridge, packaged sidecar, workspace behavior, dataset import, DatasetCapabilityMap, Logic Factory, Visual Replay, EvidenceCard, runtime non-empty artifacts, button-click proof, screenshot proof, installer/signing/updater, public release, artifact production/indexing/file access, or product/user/trading/legal/data-license validation.
+
+M1.5 is approved with carryforward as planning/context/source-alignment work only. M2 remains paused.
 ## Evidence Completeness
 
-- [ ] `docs/nullforge/CURRENT_STATUS.md` identifies the latest MB-T002 audit-pending state without closing M1 prematurely.
-- [ ] `docs/nullforge/SOURCE_INDEX.md` links relevant repo-local active sources.
-- [ ] Required direct M1 audit reports exist.
-- [ ] Each direct ticket verdict is recorded accurately.
-- [ ] `DA-T003` historical `HOLD` is preserved.
-- [ ] `DA-T003-RESUME`, `DA-T004`, and `WB-T001` proof boundaries are not broadened.
-- [ ] No new runtime evidence is invented.
+- [x] `docs/nullforge/CURRENT_STATUS.md` identifies the latest MB-T002 audit-pending state without closing M1 prematurely.
+- [x] `docs/nullforge/SOURCE_INDEX.md` links relevant repo-local active sources.
+- [x] Required direct M1 audit reports exist.
+- [x] Each direct ticket verdict is recorded accurately.
+- [x] `DA-T003` historical `HOLD` is preserved.
+- [x] `DA-T003-RESUME`, `DA-T004`, and `WB-T001` proof boundaries are not broadened.
+- [x] No new runtime evidence is invented.
 
 ## Proof/Non-Proof Consistency
 
-- [ ] Scaffold proof is separated from bridge proof.
-- [ ] Process-level launch evidence is separated from screenshot/UI interaction evidence.
-- [ ] Fixed bridge smoke is separated from general bridge claims.
-- [ ] Read-only `artifacts` display is separated from artifact production/indexing/file access.
-- [ ] Technical proof is separated from product/user/trading/release validation.
+- [x] Scaffold proof is separated from bridge proof.
+- [x] Process-level launch evidence is separated from screenshot/UI interaction evidence.
+- [x] Fixed bridge smoke is separated from general bridge claims.
+- [x] Read-only `artifacts` display is separated from artifact production/indexing/file access.
+- [x] Technical proof is separated from product/user/trading/release validation.
 
 ## Scope Hygiene
 
-- [ ] MB-T002 changes docs/evidence artifacts only.
-- [ ] No application, engine, dependency, capability, data, fixture, package, or release file changes occur.
-- [ ] No full tests or runtime commands are represented as newly performed by MB-T002.
-- [ ] No repo history or prior audit verdict is rewritten.
-- [ ] No broad cleanup occurs.
+- [x] MB-T002 changes docs/evidence artifacts only.
+- [x] No application, engine, dependency, capability, data, fixture, package, or release file changes occur.
+- [x] No full tests or runtime commands are represented as newly performed by MB-T002.
+- [x] No repo history or prior audit verdict is rewritten.
+- [x] No broad cleanup occurs.
 
 ## Source Of Truth
 
-- [ ] Repo-local evidence outranks incoming package text.
-- [ ] The closeout handoff names source paths.
-- [ ] Status/source-index updates are bounded to audit-pending MB-T002 navigation.
-- [ ] Existing ResearchCore Engine truth remains separate.
-- [ ] M1.5 generated content is not treated as repo truth before audited import.
+- [x] Repo-local evidence outranks incoming package text.
+- [x] The closeout handoff names source paths.
+- [x] Status/source-index updates are bounded to audit-pending MB-T002 navigation.
+- [x] Existing ResearchCore Engine truth remains separate.
+- [x] M1.5 generated content is not treated as repo truth before audited import.
 
 ## Carryforward
 
-- [ ] Every important non-proof is listed.
-- [ ] Carryforward items have a gate horizon.
-- [ ] No carryforward limitation is disguised as completed work.
-- [ ] M2 remains paused during M1.5.
-- [ ] The exact next planning artifact is named but not generated.
+- [x] Every important non-proof is listed.
+- [x] Carryforward items have a gate horizon.
+- [x] No carryforward limitation is disguised as completed work.
+- [x] M2 remains paused during M1.5.
+- [x] The exact next planning artifact is named but not generated.
 
 ## Audit And Human Gate
 
-- [ ] A fresh auditor returns exactly `PASS`, `HOLD`, or `REJECT`.
-- [ ] `PASS` is used only for the narrow M1 proof.
-- [ ] The human records acceptance/rejection of the verdict.
-- [ ] The human separately records approval/denial of M1.5 entry.
+- [x] A fresh auditor returns exactly `PASS`, `HOLD`, or `REJECT`.
+- [x] `PASS` is used only for the narrow M1 proof.
+- [x] The human records acceptance/rejection of the verdict.
+- [x] The human separately records approval/denial of M1.5 entry.
 
 ## M1 Milestone Closeout Conditions
 

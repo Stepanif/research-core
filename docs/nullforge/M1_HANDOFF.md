@@ -4,17 +4,18 @@ Date: `2026-06-29`
 
 Ticket: `MB-T002`
 
-Overall status: `IMPLEMENTED_AUDIT_PENDING`
+Overall status: `HUMAN_ACCEPTED_CLOSEOUT`
 
-This handoff summarizes the M1 desktop-shell and first-bridge proof boundary from repo-local evidence. It is an implementation artifact for `MB-T002`, not the final audit verdict and not human acceptance of M1 closeout.
+This handoff summarizes the M1 desktop-shell and first-bridge proof boundary from repo-local evidence after MB-T002 audit `PASS` and human acceptance.
 
-M1 is not closed until:
+M1 is closed only under this narrow proof boundary:
 
 ```text
 MB-T002 fresh audit = PASS
 AND human accepts the verdict
-AND human closes M1
-AND M1.5/M2 gates remain explicit
+AND human closes M1 as a narrow desktop bridge proof
+AND M1.5 is approved only with carryforward
+AND M2 remains paused
 ```
 
 ## Goal
@@ -50,7 +51,25 @@ The current evidence does not support calling NullForge an MVP, a general engine
 | `DA-T003-RESUME` | `PASS` | Separate resumed app-local scaffold, install/build proof, and process-level launch evidence. | [DA-T003-RESUME audit](../../audits/nullforge/DA-T003-RESUME/AUDIT_REPORT.md) |
 | `DA-T004` | `PASS` | One fixed temporary dev-only `engine.cli_help_smoke` bridge smoke. | [DA-T004 audit](../../audits/nullforge/DA-T004/AUDIT_REPORT.md) |
 | `WB-T001` | `PASS` | Read-only display of bridge-returned `result.artifacts`; no artifact file behavior. | [WB-T001 audit](../../audits/nullforge/WB-T001/AUDIT_REPORT.md) |
-| `MB-T002` | `PENDING` | M1 closeout synthesis awaiting fresh independent audit and human gate. | `audits/nullforge/MB-T002/AUDIT_REPORT.md` after audit |
+| `MB-T002` | `PASS / HUMAN_ACCEPTED` | M1 closeout synthesis accepted by human after fresh audit `PASS`. | [MB-T002 human gate decision](../../reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md) |
+## Human Gate Record
+
+The human gate decision for MB-T002 is recorded at:
+
+```text
+reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md
+```
+
+Recorded outcome:
+
+```text
+ACCEPT_MB_T002_AUDIT_PASS
+CLOSE_M1_AS_NARROW_DESKTOP_BRIDGE_PROOF
+APPROVE_M1_5_WITH_CARRYFORWARD
+CONFIRM_M2_REMAINS_PAUSED
+CONFIRM_FULL_CORPUS_EXPANSION_IS_ADDITIVE_AND_CROSSWALKED
+CONFIRM_OBSIDIAN_VAULT_IS_DESIGN_MEMORY_AND_NAVIGATION_ONLY
+```
 
 ## Proof Summary
 
@@ -93,19 +112,17 @@ DA-T003R/H/V/S: bounded decision/evidence/setup chain
 DA-T003-RESUME: separate resumed implementation PASS
 ```
 
-## Human Decisions Needed
+## Human Decisions Recorded
 
-After fresh MB-T002 audit, the human must decide:
+After fresh MB-T002 audit `PASS`, the human recorded:
 
-- accept or reject the MB-T002 audit;
-- close or hold M1;
-- approve or deny M1.5;
-- confirm M2 remains paused;
-- confirm full-corpus expansion is additive and crosswalked, not a destructive restart;
-- confirm Obsidian vault remains design memory/navigation, not repo truth.
+- MB-T002 audit `PASS` accepted;
+- M1 closed only as the narrow desktop bridge proof;
+- M1.5 approved with carryforward as planning/context/source-alignment work only;
+- M2 remains paused;
+- full-corpus expansion must be additive and crosswalked, not a destructive restart;
+- Obsidian vault remains design memory/navigation, not repo truth.
 
 ## Next Action
 
-Run a fresh independent MB-T002 audit using `reports/nullforge/MB-T002/AUDITOR_PROMPT.md`.
-
-If that audit returns `PASS`, the branch candidate may proceed to human gate. If the audit returns `HOLD` or `REJECT`, use the bounded repair path only if lawful under the MB-T002 plan.
+Generate the M1.5 Full Corpus Expansion + Obsidian Vault Baseline milestone package. M1.5 is planning/context work only. M2 remains paused until M1.5 closes with audit `PASS` and human approval.

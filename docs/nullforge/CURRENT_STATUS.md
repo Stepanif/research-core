@@ -2,15 +2,17 @@
 
 Date: `2026-06-29`
 
-Active phase: `M1_MB_T002_IMPLEMENTED_AUDIT_PENDING`
+Active phase: `M1_CLOSED_MB_T002_PASS_HUMAN_ACCEPTED_M1_5_APPROVED_WITH_CARRYFORWARD`
 
-Active ticket: `MB-T002 implemented - audit pending`
+Active ticket: `MB-T002 complete - audit PASS - human accepted`
 
-Next action: Run a fresh independent MB-T002 audit using `reports/nullforge/MB-T002/AUDITOR_PROMPT.md`, then stop for the human gate. MB-T002 has created only docs/evidence closeout artifacts for M1 and audit-pending source navigation. It does not close M1, authorize M1.5, start M2, run new runtime/build tests, change app or engine code, add bridge commands, alter dependencies or Tauri capabilities, expand sidecar/workspace/artifact-file behavior, import data/fixtures, or make release/trading/financial/legal claims. M1 may close only after MB-T002 audit `PASS` and human acceptance. M1.5 remains unauthorized until human approval. M2 remains paused.
+Next action: Generate the M1.5 Full Corpus Expansion + Obsidian Vault Baseline milestone package. M1.5 is planning/context work only. M2 remains paused until M1.5 closes with audit PASS and human approval.
 
 ## Status Summary
 
-MB-T002 is implemented and awaiting fresh independent audit. It creates a repo-local M1 handoff, closeout brief, evidence/proof matrix, limitations and non-claims register, dependency/gate status, closeout acceptance checklist, and M1-to-M1.5 entry gate. These documents synthesize existing repo-local evidence only. They preserve DA-T003 as a historical `HOLD`, treat DA-T003-RESUME as the separate resumed scaffold proof, and classify DA-T004/WB-T001 as narrow first-bridge/read-only-result proof. MB-T002 does not create new proof, does not rerun app/build/runtime commands, does not close M1, does not authorize M1.5, and does not start M2.
+MB-T002 is complete with fresh audit `PASS` and human acceptance recorded in `reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md`. M1 is closed only as a narrow desktop bridge proof: project-local ResearchCore CLI-help readiness, minimal app-local Windows/Tauri shell scaffold, process-level launch evidence, one fixed temporary dev-only bridge command `engine.cli_help_smoke`, and one read-only display of bridge-returned `result.artifacts`. The closeout preserves DA-T003 as a historical `HOLD`, treats DA-T003-RESUME as the separate resumed scaffold proof, and classifies DA-T004/WB-T001 as narrow first-bridge/read-only-result proof. MB-T002 does not create new proof, does not rerun app/build/runtime commands, does not start M2, and does not promote broader product/release/data/trading/legal claims.
+
+M1.5 is approved with carryforward only as planning/context/source-alignment work. Full corpus expansion must be additive and crosswalked, not destructive replacement. The Obsidian vault remains design memory/navigation only, not repo truth, implementation authority, ticket authority, audit authority, or engine truth.
 
 DA-T004 is closed with audit `PASS`. It implemented only a temporary, dev-only first bridge smoke under `apps/nullforge-desktop/`: one allowlisted Tauri command, `engine.cli_help_smoke`, and one small UI action/result surface. The command may invoke only the fixed QA-T005-proven help shape inside `.venv-qa-t005`, if present. It does not implement sidecar behavior, structured ResearchCore Engine operations, workspace behavior, artifact metadata, dataset import, cloud/network behavior beyond local Vite/Tauri dev-server loopback, telemetry, updater, signing, public release, broker/live behavior, AI/model behavior, or financial advice behavior.
 
@@ -53,7 +55,7 @@ Existing ResearchCore Engine implementation docs, code, package metadata, schema
 | `DA-T003-RESUME` | Complete; audit `PASS` | [DA-T003 resume audit report](../../audits/nullforge/DA-T003-RESUME/AUDIT_REPORT.md) | Fresh resume gate passed `rustc`, `cargo`, `node`, and `pnpm`; created the bounded launch-only scaffold and app-local lockfiles under `apps/nullforge-desktop/`; human-authorized repair added app-local `pnpm-workspace.yaml` and `src-tauri/icons/icon.ico`; exact app-local install/build passed; audit accepted process-level `tauri dev` launch evidence from observing `nullforge-desktop.exe`; no screenshot-level visual UI proof was captured. |
 | `DA-T004` | Complete; audit `PASS` | [DA-T004 audit report](../../audits/nullforge/DA-T004/AUDIT_REPORT.md) | Adds exactly one temporary dev-only app-local bridge command, `engine.cli_help_smoke`, one small UI action/result surface, app-local `@tauri-apps/api`, and app-local Rust `serde`; wraps only the fixed QA-T005-proven CLI help shape in `.venv-qa-t005`; no screenshot-level visual UI proof or button-click proof was captured; audit-time process-query reruns were sandbox-blocked but implementation test results record cleanup success. |
 | `WB-T001` | Complete; audit `PASS` | [WB-T001 audit report](../../audits/nullforge/WB-T001/AUDIT_REPORT.md) | Adds only a read-only artifact metadata section for `result.artifacts` in the DA-T004 bridge result UI; no artifact files are created, scanned, read, written, or mutated; no Rust, dependency, permission, plugin, workspace, engine, sidecar, data, network, telemetry, release, broker/live, AI/model, or financial-advice behavior is added; no screenshot-level visual UI proof, button-click proof, Tauri dev launch proof, or runtime non-empty artifact-array proof was captured. |
-| `MB-T002` | Implemented; audit pending | [MB-T002 auditor prompt](../../reports/nullforge/MB-T002/AUDITOR_PROMPT.md) | Creates M1 closeout docs and MB-T002 reports only; does not close M1, authorize M1.5, start M2, rerun runtime/build evidence, or change app/engine/dependency/permission/data/release behavior. |
+| `MB-T002` | Complete; audit `PASS`; human accepted | [MB-T002 human gate decision](../../reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md) | M1 closed narrowly as desktop shell, fixed `engine.cli_help_smoke`, and read-only returned-artifact display proof. M1.5 approved with carryforward as planning/context work only; M2 remains paused. |
 
 ## Blockers And Gates
 
