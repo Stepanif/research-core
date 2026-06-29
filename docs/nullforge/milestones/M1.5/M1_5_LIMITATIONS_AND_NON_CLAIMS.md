@@ -2,7 +2,7 @@
 
 Date: 2026-06-29
 
-Status: `M1_5_LIMITATIONS_M2_PAUSED`
+Status: `M1_5_HUMAN_ACCEPTED_LIMITATIONS_M2_IMPLEMENTATION_PAUSED`
 
 ## Core Limitation
 
@@ -46,4 +46,4 @@ Graphify is navigation/context only. Graph output is not source truth, permissio
 
 ## M2 Hold
 
-M2 remains paused. Human review is required before any M2 package, Dataset Studio work, bridge/sidecar/workspace/data work, implementation ticket, dependency change, or release-facing claim begins.
+M2 remains paused for implementation. Human review accepted M1.5 closeout and authorizes M2 Dataset Studio proof package generation only after this gate record. M2 implementation execution, Dataset Studio implementation, bridge/sidecar/workspace/data work, dependency change, release-facing claim, and public/product/trading/legal/data-license claim remain unauthorized until a later explicit human gate.

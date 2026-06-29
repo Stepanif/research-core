@@ -2,11 +2,11 @@
 
 Date: `2026-06-29`
 
-Active phase: `M1_5_AUDIT_PASS_HUMAN_GATE_PENDING_M2_PAUSED`
+Active phase: `M1_5_HUMAN_ACCEPTED_M2_PACKAGE_GENERATION_READY_IMPLEMENTATION_PAUSED`
 
-Active ticket: `MB-T003 complete - audit PASS - human gate pending`
+Active ticket: `MB-T003 complete - audit PASS - human gate accepted`
 
-Next action: Human review of M1.5 closeout artifacts. Do not start M2 unless the human accepts M1.5 and explicitly authorizes the next scoped package.
+Next action: Return to ChatGPT for M2 Dataset Studio proof package generation. This authorizes package generation only, not M2 implementation execution.
 
 ## Status Summary
 
@@ -16,7 +16,7 @@ M1.5 is approved with carryforward only as planning/context/source-alignment wor
 
 M1.5 planning/source-alignment outputs are now present through PF-T003. FC-T001 recorded the source baseline and gap audit; FC-T002 added the Volume 00-07 to candidate 15-volume crosswalk; FC-T003 added the full corpus map and prompt index; FC-T004 added non-authoritative draft expanded corpus candidates marked `DRAFT_M1_5_EXPANSION_CANDIDATE` and `NOT_ACTIVE_SOURCE_UNTIL_AUDIT_AND_HUMAN_GATE`; VLT-T001/VLT-T002 added repo-side vault boundary, architecture, scaffold plan, templates, and link map; GPH-T001 added Graphify navigation boundaries; PF-T003 refreshed status/navigation only. Draft volumes are not final active source. Vault remains design memory/navigation only. Graphify remains navigation/context only. M2 remains paused.
 
-MB-T003 completed the M1.5 handoff, acceptance, limitations/non-claims, and fresh audit with verdict `PASS`. Human acceptance is still pending. M2 remains paused and must not start unless the human accepts M1.5 and separately authorizes the next scoped package.
+MB-T003 completed the M1.5 handoff, acceptance, limitations/non-claims, and fresh audit with verdict `PASS`. Human acceptance is recorded in `reports/nullforge/MB-T003/HUMAN_GATE_DECISION.md`. M1.5 is closed only as planning/context/source-alignment. M2 Dataset Studio proof package generation is authorized after this gate record, but M2 implementation execution remains paused and unauthorized.
 
 DA-T004 is closed with audit `PASS`. It implemented only a temporary, dev-only first bridge smoke under `apps/nullforge-desktop/`: one allowlisted Tauri command, `engine.cli_help_smoke`, and one small UI action/result surface. The command may invoke only the fixed QA-T005-proven help shape inside `.venv-qa-t005`, if present. It does not implement sidecar behavior, structured ResearchCore Engine operations, workspace behavior, artifact metadata, dataset import, cloud/network behavior beyond local Vite/Tauri dev-server loopback, telemetry, updater, signing, public release, broker/live behavior, AI/model behavior, or financial advice behavior.
 

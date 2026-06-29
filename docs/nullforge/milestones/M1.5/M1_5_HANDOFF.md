@@ -2,13 +2,13 @@
 
 Date: 2026-06-29
 
-Status: `M1_5_AUDIT_PASS_HUMAN_GATE_PENDING`
+Status: `M1_5_HUMAN_ACCEPTED_M2_PACKAGE_GENERATION_READY`
 
 Milestone: `M1.5 - Full Corpus Expansion + Obsidian Vault Baseline`
 
 ## Handoff Summary
 
-M1.5 completed its planned repo-local planning/context/source-alignment work. It expanded the corpus planning structure, created non-authoritative full-corpus draft candidates, defined vault authority/scaffold boundaries, defined Graphify navigation boundaries, refreshed source navigation, and now stops at human gate before M2.
+M1.5 completed its planned repo-local planning/context/source-alignment work and the human gate accepted that closeout. It expanded the corpus planning structure, created non-authoritative full-corpus draft candidates, defined vault authority/scaffold boundaries, defined Graphify navigation boundaries, refreshed source navigation, and is now ready for a separate M2 Dataset Studio proof package generation step only. M2 implementation execution is not authorized.
 
 ## Ticket Results
 
@@ -32,12 +32,12 @@ M1.5 completed its planned repo-local planning/context/source-alignment work. It
 - Prompt index entries are drafting aids only, not repo truth.
 - Vault remains design memory/navigation only, not repo truth.
 - Graphify remains navigation/context only, not source truth.
-- M2 remains paused until human review accepts M1.5 and explicitly authorizes next scope.
+- M2 remains paused; M2 Dataset Studio proof package generation is ready after this gate record, but M2 implementation execution is not authorized.
 
-## Recommended Human Gate Question
+## Human Gate Decision
 
-Whether to accept M1.5 as a planning/source-alignment closeout and keep M2 paused pending a separately scoped next package.
+M1.5 is human accepted as a planning/context/source-alignment closeout. FC-T004 drafts remain non-authoritative. Volume 00-07 remains preserved. Full corpus expansion remains additive and crosswalked. Vault remains design memory/navigation only. Graphify remains navigation/context only. M2 Dataset Studio proof package generation is authorized after this gate record, but M2 implementation execution is not authorized.
 
 ## Non-Implementation Confirmation
 
-M1.5 introduced no Dataset Studio implementation, bridge expansion, sidecar behavior, workspace behavior, data import, fixture generation, artifact production/indexing/file access, external vault mutation, Graphify execution, dependency change, schema/test/CI/release change, AI/model behavior, broker/live behavior, or public/product/trading/legal/data-license claim.
+M1.5 introduced no Dataset Studio implementation, bridge expansion, sidecar behavior, workspace behavior, data import, fixture generation, artifact production/indexing/file access, external vault mutation, Graphify execution, dependency change, schema/test/CI/release change, AI/model behavior, broker/live behavior, or public/product/trading/legal/data-license claim. The next permitted step is package generation only, not M2 execution.

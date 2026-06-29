@@ -2,19 +2,19 @@
 
 Date: 2026-06-29
 
-Status: `M1_5_AUDIT_PASS_HUMAN_ACCEPTANCE_PENDING`
+Status: `M1_5_HUMAN_ACCEPTED_M2_PACKAGE_GENERATION_READY`
 
 ## Acceptance Verdict
 
 MB-T003 audit verdict: `PASS`
 
-Human acceptance: `PENDING`
+Human acceptance: `ACCEPTED`
 
-M2 status: `PAUSED`
+M2 status: `PAUSED; PACKAGE_GENERATION_READY; IMPLEMENTATION_NOT_AUTHORIZED`
 
 ## Accepted Scope
 
-M1.5 is accepted by audit only as planning/context/source-alignment work:
+M1.5 is accepted by audit and human gate only as planning/context/source-alignment work:
 
 - source baseline and gap audit;
 - Volume 00-07 to candidate full-corpus crosswalk;
@@ -40,4 +40,4 @@ M1.5 is accepted by audit only as planning/context/source-alignment work:
 
 ## Human Gate
 
-M1.5 requires human review before it can be treated as accepted closeout for downstream planning. M2 must not start from this audit alone.
+M1.5 human review is accepted for planning/context/source-alignment closeout. M2 Dataset Studio proof package generation is authorized after this gate record, but M2 implementation execution is not authorized. M2 remains paused until a separate package and later explicit human authorization.

@@ -2,7 +2,7 @@
 
 Date: `2026-06-29`
 
-Active phase: `M1_5_AUDIT_PASS_HUMAN_GATE_PENDING_M2_PAUSED`
+Active phase: `M1_5_HUMAN_ACCEPTED_M2_PACKAGE_GENERATION_READY_IMPLEMENTATION_PAUSED`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T003 audit PASS; M1.5 human gate pending; M2 paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T003 audit PASS; lists M1.5 closeout artifacts while preserving draft non-authority and M2 hold. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T003 audit PASS and human gate acceptance; M2 package generation ready; M2 implementation paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T003 audit PASS and human gate acceptance; lists M1.5 closeout and human-gate artifacts while preserving draft non-authority and M2 implementation hold. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -73,9 +73,13 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [VLT-T002 Repo To Vault Link Map](vault/REPO_TO_VAULT_LINK_MAP.md) | Candidate repo-to-vault navigation map. | Link map only; not source replacement. |
 | [GPH-T001 Graphify Boundary](graphify/GRAPHIFY_BOUNDARY_AND_REFRESH_PLAN.md) | Graphify navigation boundary and future refresh plan. | Planning only; Graphify output is navigation/context only, not source truth. |
 | [PF-T003 Repo Import And Source Refresh Plan](milestones/M1.5/M1_5_REPO_IMPORT_AND_SOURCE_REFRESH_PLAN.md) | Navigation/status refresh plan for M1.5 outputs through GPH-T001. | M1.5 planning source; draft volumes not final active source; M2 paused. |
-| [MB-T003 M1.5 Handoff](milestones/M1.5/M1_5_HANDOFF.md) | M1.5 closeout handoff and human-gate stop. | Audit PASS; human gate pending; M2 paused. |
-| [MB-T003 M1.5 Acceptance](milestones/M1.5/M1_5_ACCEPTANCE.md) | M1.5 audit acceptance summary. | Audit PASS only; human acceptance pending. |
-| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; no M2/product/release/data/trading/legal claims. |
+| [MB-T003 M1.5 Handoff](milestones/M1.5/M1_5_HANDOFF.md) | M1.5 closeout handoff and human-gate record. | Audit PASS; human accepted planning/context/source-alignment closeout; M2 package generation ready; implementation paused. |
+| [MB-T003 M1.5 Acceptance](milestones/M1.5/M1_5_ACCEPTANCE.md) | M1.5 audit and human acceptance summary. | Human accepted planning/context/source-alignment closeout; M2 implementation not authorized. |
+| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; M2 package generation only; no M2 implementation/product/release/data/trading/legal claims. |
+| [MB-T003 Human Gate Decision](../../reports/nullforge/MB-T003/HUMAN_GATE_DECISION.md) | Human decision accepting M1.5 audit PASS and closeout boundaries. | Human gate record; M2 package generation authorized; implementation not authorized. |
+| [MB-T003 Human Gate Closeout Report](../../reports/nullforge/MB-T003/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records accepted planning/context/source-alignment closeout and M2 implementation hold. |
+| [MB-T003 Human Gate Test Results](../../reports/nullforge/MB-T003/HUMAN_GATE_TEST_RESULTS.md) | Docs/evidence checks for human gate record. | Docs-only check record; no implementation commands. |
+
 ## Current ticket artifacts
 
 | Source | Purpose | Status |
@@ -392,5 +396,5 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | Rust/Cargo setup action or scoped plan change | Historical setup path for making `rustc` and `cargo` visible to a later resume shell. | DA-T003S setup evidence recorded with audit `PASS`; DA-T003-RESUME independently verified Rust/Cargo availability in the restarted PowerShell Codex shell. |
 | `DA-T003` resume launch-smoke repair | Human-authorized repair for pnpm 11 build approval and Tauri Windows icon requirement. | Closed by DA-T003-RESUME audit `PASS`; repair files exist under `apps/nullforge-desktop/`; process-level `tauri dev` launch evidence was accepted; no screenshot-level UI proof was captured. |
 | `MB-T002` audit/human gate | Fresh independent audit and human closeout decision. | MB-T002 is PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 paused. |
-| `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Next planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 has MB-T003 audit PASS with human gate pending; draft corpus remains non-authoritative; M2 remains paused until human acceptance and separate authorization. |
+| `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Next planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 has MB-T003 audit PASS and human gate acceptance; draft corpus remains non-authoritative; M2 Dataset Studio proof package generation is ready; M2 implementation remains paused until separate authorization. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
