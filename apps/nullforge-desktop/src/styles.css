@@ -66,12 +66,13 @@ button:disabled {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
 
 h1 {
-  max-width: 720px;
+  max-width: 760px;
   margin-top: 12px;
   color: #101214;
   font-size: clamp(2.5rem, 7vw, 5.5rem);
@@ -80,7 +81,7 @@ h1 {
 }
 
 .summary {
-  max-width: 560px;
+  max-width: 620px;
   margin-top: 20px;
   color: #3e4650;
   font-size: 1.15rem;
@@ -88,7 +89,7 @@ h1 {
 
 .status-band {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid #cbd3d9;
   border-bottom: 1px solid #cbd3d9;
 }
@@ -110,15 +111,12 @@ h1 {
   font-size: 1rem;
 }
 
-.boundary {
-  max-width: 820px;
-  padding: 40px 0;
-}
-
+.dataset-studio,
 .bridge-smoke {
   padding: 40px 0 0;
 }
 
+.dataset-studio-header,
 .bridge-smoke-header {
   display: flex;
   align-items: flex-start;
@@ -126,6 +124,12 @@ h1 {
   gap: 24px;
 }
 
+.dataset-studio-header p {
+  max-width: 440px;
+  color: #3e4650;
+}
+
+.dataset-studio h2,
 .bridge-smoke h2,
 .boundary h2 {
   color: #151719;
@@ -133,8 +137,124 @@ h1 {
   letter-spacing: 0;
 }
 
+.dataset-studio h2,
 .bridge-smoke h2 {
   margin-top: 8px;
+}
+
+.dataset-meta {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.65fr;
+  margin: 22px 0 0;
+  border-top: 1px solid #cbd3d9;
+  border-bottom: 1px solid #cbd3d9;
+}
+
+.dataset-meta > div {
+  min-height: 88px;
+  padding: 18px;
+  border-right: 1px solid #cbd3d9;
+}
+
+.dataset-meta > div:last-child {
+  border-right: 0;
+}
+
+.dataset-meta dd {
+  overflow-wrap: anywhere;
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.capability-card {
+  min-height: 210px;
+  padding: 18px;
+  border: 1px solid #cbd3d9;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.capability-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.capability-card h3,
+.dataset-warnings h3,
+.artifact-metadata h3 {
+  color: #151719;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.capability-card p {
+  margin-top: 14px;
+  color: #313940;
+}
+
+.capability-card ul,
+.dataset-warnings ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capability-card li,
+.dataset-warnings li {
+  padding-left: 14px;
+  border-left: 3px solid #6e8d7c;
+  color: #313940;
+}
+
+.capability-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.capability-status--yes {
+  background: #d5e8dd;
+  color: #174c2f;
+}
+
+.capability-status--approximate {
+  background: #f3dfbd;
+  color: #6f4304;
+}
+
+.capability-status--no {
+  background: #e2e6ea;
+  color: #39424c;
+}
+
+.dataset-warnings {
+  margin-top: 22px;
+  padding: 22px 0;
+  border-top: 1px solid #cbd3d9;
+  border-bottom: 1px solid #cbd3d9;
+}
+
+.dataset-warnings h3 {
+  margin-top: 8px;
+}
+
+.boundary {
+  max-width: 820px;
+  padding: 40px 0;
 }
 
 .bridge-result {
@@ -168,10 +288,7 @@ h1 {
 }
 
 .artifact-metadata h3 {
-  margin: 8px 0 0;
-  color: #151719;
-  font-size: 1.1rem;
-  letter-spacing: 0;
+  margin-top: 8px;
 }
 
 .artifact-count {
@@ -324,6 +441,26 @@ pre {
   color: #313940;
 }
 
+@media (max-width: 860px) {
+  .status-band,
+  .dataset-meta,
+  .capability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-band > div,
+  .dataset-meta > div {
+    min-height: 88px;
+    border-right: 0;
+    border-bottom: 1px solid #cbd3d9;
+  }
+
+  .status-band > div:last-child,
+  .dataset-meta > div:last-child {
+    border-bottom: 0;
+  }
+}
+
 @media (max-width: 720px) {
   .shell {
     padding: 24px;
@@ -333,15 +470,13 @@ pre {
     padding-top: 24px;
   }
 
-  .status-band {
-    grid-template-columns: 1fr;
-  }
-
+  .dataset-studio-header,
   .bridge-smoke-header,
   .output-grid {
     grid-template-columns: 1fr;
   }
 
+  .dataset-studio-header,
   .bridge-smoke-header {
     display: grid;
   }
@@ -350,14 +485,12 @@ pre {
     grid-template-columns: 1fr;
   }
 
-  .status-band > div,
   .bridge-result dl > div {
     min-height: 88px;
     border-right: 0;
     border-bottom: 1px solid #cbd3d9;
   }
 
-  .status-band > div:last-child,
   .bridge-result dl > div:last-child {
     border-bottom: 0;
   }

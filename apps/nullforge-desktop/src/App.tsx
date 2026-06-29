@@ -29,10 +29,102 @@ type BridgeSmokeResponse = {
   errors: BridgeError[];
 };
 
+type CapabilityStatus = "YES" | "NO" | "APPROXIMATE";
+
+type DatasetCapability = {
+  capability_id: string;
+  label: string;
+  status: CapabilityStatus;
+  reason: string;
+  limits: string[];
+};
+
+const datasetCapabilityMap: {
+  map_version: string;
+  dataset_id: string;
+  manifest_reference: string;
+  provenance_status: "SYNTHETIC_ONLY";
+  capabilities: DatasetCapability[];
+  overall_warnings: string[];
+} = {
+  map_version: "m2.dataset_capability_map.v1",
+  dataset_id: "nullforge-m2-synthetic-ohlcv-tiny",
+  manifest_reference: "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+  provenance_status: "SYNTHETIC_ONLY",
+  capabilities: [
+    {
+      capability_id: "ohlcv_bars",
+      label: "OHLCV bar fields",
+      status: "YES",
+      reason: "The synthetic fixture declares timestamp, open, high, low, close, and volume columns.",
+      limits: ["Synthetic rows only", "Not evidence of real market coverage"]
+    },
+    {
+      capability_id: "volume_field",
+      label: "Volume field",
+      status: "YES",
+      reason: "The fixture includes an integer volume column and manifest capability input has_volume=true.",
+      limits: ["Synthetic volume only", "Not exchange-reported volume"]
+    },
+    {
+      capability_id: "one_minute_intraday_bars",
+      label: "One-minute intraday bar shape",
+      status: "APPROXIMATE",
+      reason: "Rows are one minute apart, but the session and instrument are synthetic.",
+      limits: ["No real session calendar", "No market-hours validation"]
+    },
+    {
+      capability_id: "tick_level_data",
+      label: "Tick-level data",
+      status: "NO",
+      reason: "The manifest declares has_tick_data=false and the fixture is bar data only.",
+      limits: ["No tick reconstruction"]
+    },
+    {
+      capability_id: "bid_ask_or_order_book",
+      label: "Bid/ask or order-book fields",
+      status: "NO",
+      reason: "The manifest declares has_bid_ask=false and no bid/ask or depth fields exist.",
+      limits: ["No spread, depth, or order-book analysis"]
+    },
+    {
+      capability_id: "regular_session_calendar",
+      label: "Regular session calendar",
+      status: "APPROXIMATE",
+      reason: "The fixture has a synthetic regular-session assumption but no real exchange calendar.",
+      limits: ["No holiday calendar", "No exchange session validation"]
+    },
+    {
+      capability_id: "corporate_actions_adjustments",
+      label: "Corporate actions or adjustment data",
+      status: "NO",
+      reason: "The manifest declares has_corporate_actions=false and no adjustment fields exist.",
+      limits: ["No split/dividend adjustment proof"]
+    },
+    {
+      capability_id: "trading_validity_evidence",
+      label: "Trading-validity evidence",
+      status: "NO",
+      reason: "The fixture is synthetic and tiny; it cannot support strategy validity, edge, or financial-advice claims.",
+      limits: ["No trading edge", "No financial advice", "No performance inference"]
+    }
+  ],
+  overall_warnings: [
+    "Synthetic fixture only",
+    "No ES.zip import",
+    "No ES-derived rows",
+    "No private/local data",
+    "No data-license clearance claim",
+    "No product readiness claim",
+    "No trading or financial advice claim"
+  ]
+};
+
 const boundaries = [
   "Only one temporary DA-T004 bridge command is implemented: engine.cli_help_smoke.",
   "The command uses fixed app-owned arguments for python -m research_core.cli --help inside .venv-qa-t005.",
   "No sidecar, workspace behavior, or structured engine operation exists.",
+  "The DatasetCapabilityMap panel is static M2 proof metadata copied from the audited DCM-T002 output; it does not read files, import datasets, call the bridge, or request permissions.",
   "Artifact metadata is display-only from the bridge response; no artifact files are created, scanned, read, or mutated.",
   "No dataset import, broker/live, AI/model, signing, updater, telemetry, cloud, network, public release, or financial advice behavior is implemented."
 ];
@@ -58,26 +150,92 @@ export function App() {
   return (
     <main className="shell">
       <section className="masthead" aria-labelledby="nullforge-title">
-        <p className="ticket">WB-T001</p>
-        <h1 id="nullforge-title">NullForge bridge smoke</h1>
+        <p className="ticket">WB-T002</p>
+        <h1 id="nullforge-title">NullForge dataset proof</h1>
         <p className="summary">
-          Local Tauri shell with one bounded ResearchCore Engine help-smoke and read-only artifact metadata.
+          Local Tauri shell with a static DatasetCapabilityMap proof surface and one bounded ResearchCore Engine help-smoke.
         </p>
       </section>
 
       <section className="status-band" aria-label="Implementation status">
         <div>
           <span className="label">Scope</span>
-          <strong>Bridge smoke only</strong>
+          <strong>Read-only proof surfaces</strong>
+        </div>
+        <div>
+          <span className="label">Dataset</span>
+          <strong>Synthetic OHLCV tiny</strong>
+        </div>
+        <div>
+          <span className="label">Capability map</span>
+          <strong>SYNTHETIC_ONLY</strong>
         </div>
         <div>
           <span className="label">Bridge</span>
           <strong>engine.cli_help_smoke</strong>
         </div>
-        <div>
-          <span className="label">Artifacts</span>
-          <strong>Read-only response field</strong>
+      </section>
+
+      <section className="dataset-studio" aria-labelledby="dataset-studio-title">
+        <div className="dataset-studio-header">
+          <div>
+            <span className="label">M2 proof</span>
+            <h2 id="dataset-studio-title">DatasetCapabilityMap</h2>
+          </div>
+          <p>
+            Static read-only display of the DCM-T002 dry-run output for the DS-T003 synthetic fixture.
+          </p>
         </div>
+
+        <dl className="dataset-meta" aria-label="Dataset capability map metadata">
+          <div>
+            <dt>Dataset</dt>
+            <dd>{datasetCapabilityMap.dataset_id}</dd>
+          </div>
+          <div>
+            <dt>Map version</dt>
+            <dd>{datasetCapabilityMap.map_version}</dd>
+          </div>
+          <div>
+            <dt>Provenance</dt>
+            <dd>{datasetCapabilityMap.provenance_status}</dd>
+          </div>
+          <div>
+            <dt>Manifest</dt>
+            <dd>{datasetCapabilityMap.manifest_reference}</dd>
+          </div>
+        </dl>
+
+        <div className="capability-grid" aria-label="Dataset capability statuses">
+          {datasetCapabilityMap.capabilities.map((capability) => (
+            <article className="capability-card" key={capability.capability_id}>
+              <div className="capability-card-header">
+                <h3>{capability.label}</h3>
+                <span
+                  className={`capability-status capability-status--${capability.status.toLowerCase()}`}
+                >
+                  {capability.status}
+                </span>
+              </div>
+              <p>{capability.reason}</p>
+              <ul>
+                {capability.limits.map((limit) => (
+                  <li key={limit}>{limit}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <section className="dataset-warnings" aria-labelledby="dataset-warnings-title">
+          <span className="label">Warnings</span>
+          <h3 id="dataset-warnings-title">Authority boundaries</h3>
+          <ul>
+            {datasetCapabilityMap.overall_warnings.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       <section className="bridge-smoke" aria-labelledby="bridge-smoke-title">
