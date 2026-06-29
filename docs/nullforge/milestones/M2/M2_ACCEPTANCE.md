@@ -2,19 +2,19 @@
 
 Date: 2026-06-29
 Milestone: M2 - Dataset Studio Fixture + DatasetCapabilityMap Proof
-Status: M2_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M2_HUMAN_ACCEPTED_M3_PACKAGE_GENERATION_ONLY_READY_IMPLEMENTATION_PAUSED
 
 ## Acceptance Verdict
 
 Audit verdict: PASS
 
-Human acceptance: PENDING
+Human acceptance: ACCEPTED
 
-M3 status: PAUSED
+M3 status: PACKAGE_GENERATION_ONLY_AUTHORIZED; IMPLEMENTATION_PAUSED
 
 ## Accepted Audit Scope
 
-M2 is accepted by audit only as a narrow proof of:
+M2 is accepted by audit and human gate only as a narrow proof of:
 
 - Dataset Studio manifest/object contract;
 - raw-data and ES.zip exclusion policy;
@@ -22,7 +22,7 @@ M2 is accepted by audit only as a narrow proof of:
 - DatasetCapabilityMap contract and docs-local schema;
 - DatasetCapabilityMap deterministic dry-run output for the synthetic fixture;
 - static read-only desktop display of the DCM proof metadata;
-- M2 handoff with M3 paused.
+- M2 handoff with M3 package generation only authorized and M3 implementation paused.
 
 ## Ticket Acceptance
 
@@ -49,7 +49,7 @@ M2 is accepted by audit only as a narrow proof of:
 | Read-only Dataset Studio display exists | PASS |
 | M2 handoff/evidence matrix exists | PASS |
 | M2 limitations/non-claims exist | PASS |
-| CURRENT_STATUS and SOURCE_INDEX updated to audit PASS / human gate pending | PASS |
+| CURRENT_STATUS and SOURCE_INDEX updated to audit PASS / human accepted / M3 package generation only | PASS |
 
 ## Forbidden Pass Conditions Review
 
@@ -68,4 +68,4 @@ M2 is accepted by audit only as a narrow proof of:
 
 ## Human Gate
 
-M2 still requires human acceptance after this audit PASS. This document does not authorize M3 package generation or M3 implementation.
+M2 audit PASS is human accepted. M3 Logic Factory compiler proof package generation only is authorized. M3 implementation remains paused until package review and separate execution authorization. No broader product, release, data, trading, financial-advice, legal, license, bridge, sidecar, Tauri permission, dependency, root engine/schema/test/CI/release, broker/live, AI/model, ES.zip, ES-derived fixture, or private-data claim is promoted.

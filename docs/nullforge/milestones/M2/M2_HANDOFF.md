@@ -2,13 +2,13 @@
 
 Date: 2026-06-29
 Milestone: M2 - Dataset Studio Fixture + DatasetCapabilityMap Proof
-Status: M2_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M2_HUMAN_ACCEPTED_M3_PACKAGE_GENERATION_ONLY_READY_IMPLEMENTATION_PAUSED
 Branch: task/M2-dataset-studio-fixture-capability-proof
 Base branch/source: docs/M1.5-full-corpus-vault-baseline at b7389a9
 
 ## Handoff Summary
 
-M2 completed the authorized Dataset Studio fixture + DatasetCapabilityMap proof sequence and is closed by audit as a narrow proof. Human acceptance is still pending. M3 remains paused.
+M2 completed the authorized Dataset Studio fixture + DatasetCapabilityMap proof sequence and is closed by audit and human gate as a narrow proof. M3 Logic Factory compiler proof package generation only is authorized. M3 implementation remains paused until package review and separate execution authorization.
 
 M2 proves only this bounded path:
 
@@ -70,8 +70,8 @@ synthetic OHLCV tiny fixture
 - Tauri permissions status: unchanged.
 - Bridge/sidecar status: no expansion; existing `engine.cli_help_smoke` remains the only bridge command.
 - Dependency status: no dependency or package-manager change in M2 except no change for WB-T002/MB-T004; prior app dependencies remain from DA-T004.
-- M3 status: paused.
+- M3 status: package generation only authorized; implementation paused.
 
 ## Human Gate
 
-M2 audit PASS is ready for human review. M2 is not human accepted by this document. M3 package generation and M3 implementation remain unauthorized unless a later human prompt explicitly authorizes them.
+M2 audit PASS is accepted by the human gate recorded in `reports/nullforge/MB-T004/HUMAN_GATE_DECISION.md`. M2 is closed narrowly as Dataset Studio synthetic fixture + DatasetCapabilityMap proof. M3 Logic Factory compiler proof package generation only is authorized. M3 implementation remains unauthorized and paused until package review and separate execution authorization.

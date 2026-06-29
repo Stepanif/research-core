@@ -2,7 +2,7 @@
 
 Date: `2026-06-29`
 
-Active phase: `M2_AUDIT_PASS_HUMAN_GATE_PENDING_M3_PAUSED`
+Active phase: `M2_HUMAN_ACCEPTED_M3_PACKAGE_GENERATION_ONLY_READY_IMPLEMENTATION_PAUSED`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,17 +13,17 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T004 audit PASS; M2 human gate pending; M3 paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T004 audit PASS; lists M2 proof artifacts while preserving human-gate pending state and M3 hold. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T004 audit PASS and human acceptance; M3 package generation only authorized; M3 implementation paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T004 audit PASS and human acceptance; lists M2 proof artifacts while preserving M3 package-generation-only authorization and implementation hold. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
-| [M1 Handoff](M1_HANDOFF.md) | M1 desktop shell and first bridge proof handoff summary. | Active MB-T002 closeout source after audit `PASS` and human acceptance; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
-| [M1 Closeout Brief](milestones/M1/MILESTONE_CLOSEOUT_BRIEF.md) | M1 identity, purpose, direct evidence set, narrow claims, and non-goals. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
-| [M1 Evidence And Proof Matrix](milestones/M1/M1_EVIDENCE_AND_PROOF_MATRIX.md) | Direct ticket proof/non-proof matrix and evidence-class summary. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
-| [M1 Limitations And Non-Claims](milestones/M1/M1_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and downstream gate classification. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
-| [M1 Dependency And Gate Status](milestones/M1/M1_DEPENDENCY_AND_GATE_STATUS.md) | M1 dependency spine and gates that remain closed. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
-| [M1 Closeout Acceptance](milestones/M1/M1_CLOSEOUT_ACCEPTANCE.md) | Repo-specific MB-T002 and M1 closeout acceptance checklist. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
+| [M1 Handoff](M1_HANDOFF.md) | M1 desktop shell and first bridge proof handoff summary. | Active MB-T002 closeout source after audit `PASS` and human acceptance; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Closeout Brief](milestones/M1/MILESTONE_CLOSEOUT_BRIEF.md) | M1 identity, purpose, direct evidence set, narrow claims, and non-goals. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Evidence And Proof Matrix](milestones/M1/M1_EVIDENCE_AND_PROOF_MATRIX.md) | Direct ticket proof/non-proof matrix and evidence-class summary. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Limitations And Non-Claims](milestones/M1/M1_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and downstream gate classification. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Dependency And Gate Status](milestones/M1/M1_DEPENDENCY_AND_GATE_STATUS.md) | M1 dependency spine and gates that remain closed. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Closeout Acceptance](milestones/M1/M1_CLOSEOUT_ACCEPTANCE.md) | Repo-specific MB-T002 and M1 closeout acceptance checklist. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
 | [M1 To M1.5 Entry Gate](milestones/M1/M1_TO_M1_5_ENTRY_GATE.md) | Human-gated M1.5 planning/context entry criteria and authority model. | Active MB-T002 closeout source; M1.5 approved with carryforward as planning/context work only; M2 was later separately authorized and now has MB-T004 audit PASS with human gate pending. |
 | [Codex Role Loop](codex/CODEX_ROLE_LOOP.md) | NullForge-specific context curator, planner, implementor, auditor, repair, and human-gate workflow. | Active CX-T001 workflow source after CX-T001 audit `PASS`; not implementation proof. |
 | [QA Command Discovery](qa/COMMAND_DISCOVERY.md) | QA-T001 existing repo command and test discovery record. | Active QA-T001 discovery source after QA-T001 audit `PASS`; not implementation proof. |
@@ -72,10 +72,10 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [VLT-T002 Vault Note Templates](vault/VAULT_NOTE_TEMPLATES.md) | Future note templates with authority warnings. | Design memory/navigation templates only; not repo truth. |
 | [VLT-T002 Repo To Vault Link Map](vault/REPO_TO_VAULT_LINK_MAP.md) | Candidate repo-to-vault navigation map. | Link map only; not source replacement. |
 | [GPH-T001 Graphify Boundary](graphify/GRAPHIFY_BOUNDARY_AND_REFRESH_PLAN.md) | Graphify navigation boundary and future refresh plan. | Planning only; Graphify output is navigation/context only, not source truth. |
-| [PF-T003 Repo Import And Source Refresh Plan](milestones/M1.5/M1_5_REPO_IMPORT_AND_SOURCE_REFRESH_PLAN.md) | Navigation/status refresh plan for M1.5 outputs through GPH-T001. | M1.5 planning source; draft volumes not final active source; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
+| [PF-T003 Repo Import And Source Refresh Plan](milestones/M1.5/M1_5_REPO_IMPORT_AND_SOURCE_REFRESH_PLAN.md) | Navigation/status refresh plan for M1.5 outputs through GPH-T001. | M1.5 planning source; draft volumes not final active source; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
 | [MB-T003 M1.5 Handoff](milestones/M1.5/M1_5_HANDOFF.md) | M1.5 closeout handoff and human-gate record. | Audit PASS; human accepted planning/context/source-alignment closeout; M2 package generation ready; implementation paused. |
 | [MB-T003 M1.5 Acceptance](milestones/M1.5/M1_5_ACCEPTANCE.md) | M1.5 audit and human acceptance summary. | Human accepted planning/context/source-alignment closeout; M2 implementation not authorized. |
-| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; M2 package generation only; no M2 implementation/product/release/data/trading/legal claims. |
+| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; M2 human accepted; M3 package generation only authorized; no M3 implementation/product/release/data/trading/legal claims. |
 | [MB-T003 Human Gate Decision](../../reports/nullforge/MB-T003/HUMAN_GATE_DECISION.md) | Human decision accepting M1.5 audit PASS and closeout boundaries. | Human gate record; M2 package generation authorized; implementation not authorized. |
 | [MB-T003 Human Gate Closeout Report](../../reports/nullforge/MB-T003/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records accepted planning/context/source-alignment closeout and M2 implementation hold. |
 | [MB-T003 Human Gate Test Results](../../reports/nullforge/MB-T003/HUMAN_GATE_TEST_RESULTS.md) | Docs/evidence checks for human gate record. | Docs-only check record; no implementation commands. |
@@ -93,17 +93,20 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M2 Synthetic Fixture DatasetCapabilityMap](milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json) | DCM-T002 deterministic dry-run output. | M2 audit PASS source; synthetic fixture only, no trading-validity proof. |
 | [M2 DatasetCapabilityMap Dry Run](milestones/M2/M2_DATASET_CAPABILITY_MAP_DRY_RUN.md) | DCM-T002 dry-run explanation and non-claims. | M2 audit PASS source; no runtime import or engine pipeline. |
 | [M2 Read-only Dataset Studio Viewer](milestones/M2/M2_READ_ONLY_DATASET_STUDIO_VIEWER.md) | WB-T002 static desktop DCM viewer source note. | M2 audit PASS source; static read-only display only. |
-| [M2 Handoff](milestones/M2/M2_HANDOFF.md) | MB-T004 M2 closeout handoff. | Audit PASS; human gate pending; M3 paused. |
-| [M2 Acceptance](milestones/M2/M2_ACCEPTANCE.md) | M2 audit acceptance summary. | Audit PASS; human acceptance pending. |
+| [M2 Handoff](milestones/M2/M2_HANDOFF.md) | MB-T004 M2 closeout handoff. | Audit PASS; human accepted; M3 package generation only authorized; M3 implementation paused. |
+| [M2 Acceptance](milestones/M2/M2_ACCEPTANCE.md) | M2 audit acceptance summary. | Audit PASS; human accepted. |
 | [M2 Evidence Matrix](milestones/M2/M2_EVIDENCE_MATRIX.md) | M2 proof and non-proof matrix. | Audit PASS source; narrow synthetic fixture/DCM proof only. |
-| [M2 Limitations And Non-Claims](milestones/M2/M2_LIMITATIONS_AND_NON_CLAIMS.md) | M2 limitation and downstream gate record. | Active limitation record; no real data/product/release/trading/legal/data-license/M3 claim. |
+| [M2 Limitations And Non-Claims](milestones/M2/M2_LIMITATIONS_AND_NON_CLAIMS.md) | M2 limitation and downstream gate record. | Active limitation record; no real data/product/release/trading/legal/data-license/M3 implementation claim. |
 | [DS-T001 Audit](../../audits/nullforge/DS-T001/AUDIT_REPORT.md) | DS-T001 audit. | PASS. |
 | [DS-T002 Audit](../../audits/nullforge/DS-T002/AUDIT_REPORT.md) | DS-T002 audit. | PASS. |
 | [DS-T003 Audit](../../audits/nullforge/DS-T003/AUDIT_REPORT.md) | DS-T003 audit. | PASS. |
 | [DCM-T001 Audit](../../audits/nullforge/DCM-T001/AUDIT_REPORT.md) | DCM-T001 audit. | PASS. |
 | [DCM-T002 Audit](../../audits/nullforge/DCM-T002/AUDIT_REPORT.md) | DCM-T002 audit. | PASS. |
 | [WB-T002 Audit](../../audits/nullforge/WB-T002/AUDIT_REPORT.md) | WB-T002 audit. | PASS. |
-| [MB-T004 Audit](../../audits/nullforge/MB-T004/AUDIT_REPORT.md) | MB-T004 audit. | PASS; human gate pending. |
+| [MB-T004 Audit](../../audits/nullforge/MB-T004/AUDIT_REPORT.md) | MB-T004 audit. | PASS; human accepted. |
+| [MB-T004 Human Gate Decision](../../reports/nullforge/MB-T004/HUMAN_GATE_DECISION.md) | Human decision accepting M2 audit PASS and authorizing M3 package generation only. | Human gate record; M3 implementation paused. |
+| [MB-T004 Human Gate Closeout Report](../../reports/nullforge/MB-T004/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M2 narrow closeout and M3 package-generation-only authorization. |
+| [MB-T004 Human Gate Test Results](../../reports/nullforge/MB-T004/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no implementation commands. |
 ## Current ticket artifacts
 
 | Source | Purpose | Status |
@@ -355,7 +358,7 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [MB-T002 Changed Files](../../reports/nullforge/MB-T002/CHANGED_FILES.md) | Changed-file inventory for MB-T002. | Created by MB-T002 implementor. |
 | [MB-T002 Test Results](../../reports/nullforge/MB-T002/TEST_RESULTS.md) | Required MB-T002 docs/evidence check results. | Created by MB-T002 implementor. |
 | [MB-T002 Auditor Prompt](../../reports/nullforge/MB-T002/AUDITOR_PROMPT.md) | Fresh independent auditor prompt for MB-T002. | Created by MB-T002 implementor; audit `PASS` accepted by human. |
-| [MB-T002 Human Gate Decision](../../reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md) | Human decision record accepting MB-T002 audit `PASS`, closing M1 narrowly, approving M1.5 with carryforward, and keeping M2 paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. | PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
+| [MB-T002 Human Gate Decision](../../reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md) | Human decision record accepting MB-T002 audit `PASS`, closing M1 narrowly, approving M1.5 with carryforward, and keeping M2 paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. | PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
 | [MB-T002 Human Gate Closeout Report](../../reports/nullforge/MB-T002/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report and status/source update summary. | PASS + human accepted; records additive/crosswalked corpus and vault design memory/navigation boundaries. |
 | [MB-T002 Human Gate Test Results](../../reports/nullforge/MB-T002/HUMAN_GATE_TEST_RESULTS.md) | Docs/evidence check results for the MB-T002 human gate record. | Documents docs-only checks; no app/build/runtime/M1.5/M2 commands. |
 | [NullForge Desktop Gitignore](../../apps/nullforge-desktop/.gitignore) | App-local ignore rules for dependency/build outputs. | DA-T003-RESUME scaffold file; ignores `node_modules/`, `dist/`, `src-tauri/target/`, and `src-tauri/gen/`. |
@@ -419,7 +422,7 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `ADR-T003` | Future scoped decision if later required. | Pending downstream; not created or started. |
 | Rust/Cargo setup action or scoped plan change | Historical setup path for making `rustc` and `cargo` visible to a later resume shell. | DA-T003S setup evidence recorded with audit `PASS`; DA-T003-RESUME independently verified Rust/Cargo availability in the restarted PowerShell Codex shell. |
 | `DA-T003` resume launch-smoke repair | Human-authorized repair for pnpm 11 build approval and Tauri Windows icon requirement. | Closed by DA-T003-RESUME audit `PASS`; repair files exist under `apps/nullforge-desktop/`; process-level `tauri dev` launch evidence was accepted; no screenshot-level UI proof was captured. |
-| `MB-T002` audit/human gate | Fresh independent audit and human closeout decision. | MB-T002 is PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS / human gate pending. |
+| `MB-T002` audit/human gate | Fresh independent audit and human closeout decision. | MB-T002 is PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
 | `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 has MB-T003 audit PASS and human gate acceptance; draft corpus remains non-authoritative. |
-| `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS; human gate pending; M3 paused. |
+| `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS and human acceptance; M3 package generation only authorized; M3 implementation paused. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
