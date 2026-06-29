@@ -2,17 +2,19 @@
 
 Date: `2026-06-29`
 
-Active phase: `M1_CLOSED_MB_T002_PASS_HUMAN_ACCEPTED_M1_5_APPROVED_WITH_CARRYFORWARD`
+Active phase: `M1_5_SOURCE_REFRESHED_THROUGH_GPH_T001_MB_T003_NEXT_M2_PAUSED`
 
-Active ticket: `MB-T002 complete - audit PASS - human accepted`
+Active ticket: `PF-T003 complete - M1.5 repo import/source refresh plan`
 
-Next action: Generate the M1.5 Full Corpus Expansion + Obsidian Vault Baseline milestone package. M1.5 is planning/context work only. M2 remains paused until M1.5 closes with audit PASS and human approval.
+Next action: Run MB-T003 M1.5 milestone handoff, audit, and M2 entry hold. M1.5 remains planning/context/source-alignment work only. M2 remains paused until M1.5 closes with audit PASS and human approval.
 
 ## Status Summary
 
 MB-T002 is complete with fresh audit `PASS` and human acceptance recorded in `reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md`. M1 is closed only as a narrow desktop bridge proof: project-local ResearchCore CLI-help readiness, minimal app-local Windows/Tauri shell scaffold, process-level launch evidence, one fixed temporary dev-only bridge command `engine.cli_help_smoke`, and one read-only display of bridge-returned `result.artifacts`. The closeout preserves DA-T003 as a historical `HOLD`, treats DA-T003-RESUME as the separate resumed scaffold proof, and classifies DA-T004/WB-T001 as narrow first-bridge/read-only-result proof. MB-T002 does not create new proof, does not rerun app/build/runtime commands, does not start M2, and does not promote broader product/release/data/trading/legal claims.
 
 M1.5 is approved with carryforward only as planning/context/source-alignment work. Full corpus expansion must be additive and crosswalked, not destructive replacement. The Obsidian vault remains design memory/navigation only, not repo truth, implementation authority, ticket authority, audit authority, or engine truth.
+
+M1.5 planning/source-alignment outputs are now present through PF-T003. FC-T001 recorded the source baseline and gap audit; FC-T002 added the Volume 00-07 to candidate 15-volume crosswalk; FC-T003 added the full corpus map and prompt index; FC-T004 added non-authoritative draft expanded corpus candidates marked `DRAFT_M1_5_EXPANSION_CANDIDATE` and `NOT_ACTIVE_SOURCE_UNTIL_AUDIT_AND_HUMAN_GATE`; VLT-T001/VLT-T002 added repo-side vault boundary, architecture, scaffold plan, templates, and link map; GPH-T001 added Graphify navigation boundaries; PF-T003 refreshed status/navigation only. Draft volumes are not final active source. Vault remains design memory/navigation only. Graphify remains navigation/context only. M2 remains paused.
 
 DA-T004 is closed with audit `PASS`. It implemented only a temporary, dev-only first bridge smoke under `apps/nullforge-desktop/`: one allowlisted Tauri command, `engine.cli_help_smoke`, and one small UI action/result surface. The command may invoke only the fixed QA-T005-proven help shape inside `.venv-qa-t005`, if present. It does not implement sidecar behavior, structured ResearchCore Engine operations, workspace behavior, artifact metadata, dataset import, cloud/network behavior beyond local Vite/Tauri dev-server loopback, telemetry, updater, signing, public release, broker/live behavior, AI/model behavior, or financial advice behavior.
 

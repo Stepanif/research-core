@@ -2,7 +2,7 @@
 
 Date: `2026-06-29`
 
-Active phase: `M1_CLOSED_MB_T002_PASS_HUMAN_ACCEPTED_M1_5_APPROVED_WITH_CARRYFORWARD`
+Active phase: `M1_5_SOURCE_REFRESHED_THROUGH_GPH_T001_MB_T003_NEXT_M2_PAUSED`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status baseline after MB-T002 audit `PASS` and human acceptance; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation after MB-T002 audit `PASS` and human acceptance; links M1 closeout docs, MB-T002 artifacts, and the human gate record while preserving DA-T004/WB-T001 proof limits. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status/navigation refreshed by PF-T003; M1.5 planning outputs present through GPH-T001; MB-T003 next; M2 paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation refreshed by PF-T003; lists M1.5 planning/source-alignment outputs while preserving draft non-authority and DA-T004/WB-T001 proof limits. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -57,6 +57,22 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | 06 | [Visual Replay, Evidence Cards, Audit Decision UX, Result Interpretation Boundaries](blueprint/volumes/NullForge_Volume_06_Visual_Replay_Evidence_Cards_Audit_Decision_UX_Result_Interpretation_Boundaries_v0_4.md) | Evidence, audit, visual replay, and interpretation boundaries. | Proposed planning source only until later audited work. |
 | 07 | [Roadmap, Milestones, Ticket Backlog, Codex Prompt Packs, First Execution Batch](blueprint/volumes/NullForge_Volume_07_Roadmap_Milestones_Ticket_Backlog_Codex_Prompt_Packs_First_Execution_Batch_v0_4.md) | Roadmap, ticket sequence, and prompt pack context. | Planning source for sequence context; downstream tickets still require scoped role-loop execution. |
 
+## M1.5 planning/source refresh artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [FC-T001 Full Corpus Gap Audit](milestones/M1.5/FC_T001_FULL_CORPUS_GAP_AUDIT.md) | Source baseline and gap audit for moving from Volume 00-07 toward the M1.5 target. | M1.5 planning/source-alignment source; not implementation proof. |
+| [FC-T002 Volume Crosswalk](milestones/M1.5/M1_5_VOLUME_CROSSWALK.md) | Candidate Volume 00-07 to 15-volume crosswalk. | M1.5 planning source; additive/crosswalked; no silent supersession. |
+| [FC-T003 Full Corpus Map](milestones/M1.5/M1_5_FULL_CORPUS_MAP.md) | Candidate 15-volume map and generation/import order. | M1.5 planning source; does not authorize M2. |
+| [FC-T003 Prompt Index](milestones/M1.5/M1_5_EXPANDED_VOLUME_PROMPT_INDEX.md) | Drafting prompt index for expanded corpus candidates. | Prompt index only; prompts are not repo truth. |
+| [FC-T004 Draft Corpus README](blueprint/m1_5_full_corpus_drafts/README.md) | Entry point for draft expanded full-corpus candidate files. | `DRAFT_M1_5_EXPANSION_CANDIDATE`; `NOT_ACTIVE_SOURCE_UNTIL_AUDIT_AND_HUMAN_GATE`; not final active source. |
+| [VLT-T001 Vault Authority Boundary](vault/VAULT_AUTHORITY_BOUNDARY.md) | Vault authority and source-boundary rule. | M1.5 planning source; vault is design memory/navigation only, not repo truth. |
+| [VLT-T001 Vault Architecture](vault/VAULT_ARCHITECTURE.md) | Repo-side vault architecture plan. | Planning only; no external vault mutation. |
+| [VLT-T002 Vault Scaffold Plan](vault/VAULT_BASELINE_SCAFFOLD_PLAN.md) | Future vault scaffold plan. | Planning only; no external vault creation/mutation. |
+| [VLT-T002 Vault Note Templates](vault/VAULT_NOTE_TEMPLATES.md) | Future note templates with authority warnings. | Design memory/navigation templates only; not repo truth. |
+| [VLT-T002 Repo To Vault Link Map](vault/REPO_TO_VAULT_LINK_MAP.md) | Candidate repo-to-vault navigation map. | Link map only; not source replacement. |
+| [GPH-T001 Graphify Boundary](graphify/GRAPHIFY_BOUNDARY_AND_REFRESH_PLAN.md) | Graphify navigation boundary and future refresh plan. | Planning only; Graphify output is navigation/context only, not source truth. |
+| [PF-T003 Repo Import And Source Refresh Plan](milestones/M1.5/M1_5_REPO_IMPORT_AND_SOURCE_REFRESH_PLAN.md) | Navigation/status refresh plan for M1.5 outputs through GPH-T001. | M1.5 planning source; draft volumes not final active source; M2 paused. |
 ## Current ticket artifacts
 
 | Source | Purpose | Status |
@@ -373,5 +389,5 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | Rust/Cargo setup action or scoped plan change | Historical setup path for making `rustc` and `cargo` visible to a later resume shell. | DA-T003S setup evidence recorded with audit `PASS`; DA-T003-RESUME independently verified Rust/Cargo availability in the restarted PowerShell Codex shell. |
 | `DA-T003` resume launch-smoke repair | Human-authorized repair for pnpm 11 build approval and Tauri Windows icon requirement. | Closed by DA-T003-RESUME audit `PASS`; repair files exist under `apps/nullforge-desktop/`; process-level `tauri dev` launch evidence was accepted; no screenshot-level UI proof was captured. |
 | `MB-T002` audit/human gate | Fresh independent audit and human closeout decision. | MB-T002 is PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 paused. |
-| `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Next planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | Generate the M1.5 package only as planning/context/source-alignment work; corpus expansion must be additive/crosswalked and the Obsidian vault remains design memory/navigation only; M2 remains paused. |
+| `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Next planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 planning/source-alignment outputs are present through PF-T003; MB-T003 is next for milestone handoff, audit, and M2 entry hold; draft corpus remains non-authoritative; M2 remains paused. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
