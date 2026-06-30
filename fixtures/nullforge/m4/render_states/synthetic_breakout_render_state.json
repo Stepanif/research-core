@@ -1,0 +1,210 @@
+{
+  "render_state_id": "renderstate.m4.synthetic.breakout.v1",
+  "version": "m4.replay_render_state.fixture.v1",
+  "title": "Synthetic breakout replay render state",
+  "created_by_ticket": "VR-T003",
+  "source_replay_card_ref": "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+  "contract_ref": "docs/nullforge/visual_replay/REPLAY_RENDER_STATE_CONTRACT.md",
+  "display_mode": "READ_ONLY_FIXTURE",
+  "frame_cursor": 3,
+  "frame_count": 5,
+  "price_domain": {
+    "min": 99.8,
+    "max": 101.8,
+    "synthetic_only": true
+  },
+  "time_axis": [
+    {
+      "frame_index": 0,
+      "timestamp": "2026-06-30T13:30:00Z",
+      "label": "13:30"
+    },
+    {
+      "frame_index": 1,
+      "timestamp": "2026-06-30T13:31:00Z",
+      "label": "13:31"
+    },
+    {
+      "frame_index": 2,
+      "timestamp": "2026-06-30T13:32:00Z",
+      "label": "13:32"
+    },
+    {
+      "frame_index": 3,
+      "timestamp": "2026-06-30T13:33:00Z",
+      "label": "13:33"
+    },
+    {
+      "frame_index": 4,
+      "timestamp": "2026-06-30T13:34:00Z",
+      "label": "13:34"
+    }
+  ],
+  "bars": [
+    {
+      "frame_index": 0,
+      "timestamp": "2026-06-30T13:30:00Z",
+      "open": 100.0,
+      "high": 100.4,
+      "low": 99.8,
+      "close": 100.2,
+      "volume": 1000,
+      "is_selected": false,
+      "known_at_time_boundary": "Only frame 0 synthetic OHLCV is visible at frame 0 close."
+    },
+    {
+      "frame_index": 1,
+      "timestamp": "2026-06-30T13:31:00Z",
+      "open": 100.2,
+      "high": 100.5,
+      "low": 100.0,
+      "close": 100.3,
+      "volume": 980,
+      "is_selected": false,
+      "known_at_time_boundary": "Frames 0 through 1 synthetic OHLCV are visible at frame 1 close."
+    },
+    {
+      "frame_index": 2,
+      "timestamp": "2026-06-30T13:32:00Z",
+      "open": 100.3,
+      "high": 101.2,
+      "low": 100.2,
+      "close": 101.0,
+      "volume": 1450,
+      "is_selected": false,
+      "known_at_time_boundary": "The synthetic breakout signal is visible only after frame 2 close."
+    },
+    {
+      "frame_index": 3,
+      "timestamp": "2026-06-30T13:33:00Z",
+      "open": 101.1,
+      "high": 101.6,
+      "low": 100.9,
+      "close": 101.4,
+      "volume": 1320,
+      "is_selected": true,
+      "known_at_time_boundary": "Entry, stop marker, target marker, and ambiguity note are visible for the selected synthetic frame."
+    },
+    {
+      "frame_index": 4,
+      "timestamp": "2026-06-30T13:34:00Z",
+      "open": 101.4,
+      "high": 101.5,
+      "low": 101.0,
+      "close": 101.2,
+      "volume": 1180,
+      "is_selected": false,
+      "known_at_time_boundary": "Synthetic exit is visible at frame 4; this remains display-only fixture metadata."
+    }
+  ],
+  "markers": [
+    {
+      "marker_id": "marker.m4.synthetic.signal.v1",
+      "marker_type": "ENTRY_SIGNAL",
+      "frame_index": 2,
+      "price": 101.0,
+      "label": "Breakout signal",
+      "source_event_ref": "event.m4.synthetic.breakout.signal.v1",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "marker_id": "marker.m4.synthetic.entry.v1",
+      "marker_type": "ENTRY",
+      "frame_index": 3,
+      "price": 101.1,
+      "label": "Entry",
+      "source_overlay_ref": "overlay.m4.synthetic.entry.v1",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "marker_id": "marker.m4.synthetic.stop.v1",
+      "marker_type": "STOP_LOSS",
+      "frame_index": 3,
+      "price": 100.7,
+      "label": "Stop marker",
+      "source_overlay_ref": "overlay.m4.synthetic.stop.v1",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "marker_id": "marker.m4.synthetic.target.v1",
+      "marker_type": "TAKE_PROFIT",
+      "frame_index": 3,
+      "price": 101.8,
+      "label": "Target marker",
+      "source_overlay_ref": "overlay.m4.synthetic.target.v1",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "marker_id": "marker.m4.synthetic.exit.v1",
+      "marker_type": "EXIT",
+      "frame_index": 4,
+      "price": 101.2,
+      "label": "Exit",
+      "source_overlay_ref": "overlay.m4.synthetic.exit.v1",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "marker_id": "marker.m4.synthetic.ambiguity.v1",
+      "marker_type": "AMBIGUITY_BAND",
+      "frame_index": 3,
+      "price": null,
+      "label": "Intrabar order unknown",
+      "source_overlay_ref": "overlay.m4.synthetic.ambiguity.v1",
+      "claim_status": "EXPLANATORY_ONLY"
+    }
+  ],
+  "annotations": [
+    {
+      "annotation_id": "annotation.m4.synthetic.provenance.v1",
+      "frame_index": 0,
+      "severity": "INFO",
+      "label": "Synthetic fixture",
+      "body": "Render state is derived from the M4 synthetic replay fixture only.",
+      "boundary_tag": "SYNTHETIC_ONLY"
+    },
+    {
+      "annotation_id": "annotation.m4.synthetic.known_at_time.v1",
+      "frame_index": 2,
+      "severity": "INFO",
+      "label": "Known after close",
+      "body": "The breakout signal is known only after the selected synthetic frame has closed.",
+      "boundary_tag": "KNOWN_AT_TIME"
+    },
+    {
+      "annotation_id": "annotation.m4.synthetic.ambiguity.v1",
+      "frame_index": 3,
+      "severity": "WARNING",
+      "label": "Intrabar ambiguity",
+      "body": "OHLC-only bars do not prove exact stop-loss versus take-profit first-hit order.",
+      "boundary_tag": "AMBIGUITY"
+    },
+    {
+      "annotation_id": "annotation.m4.synthetic.nonclaim.v1",
+      "frame_index": 4,
+      "severity": "INFO",
+      "label": "Display only",
+      "body": "This render state is not aggregate evidence, not EvidenceCard, not a backtest, and not market edge.",
+      "boundary_tag": "NON_CLAIM"
+    }
+  ],
+  "boundary": {
+    "synthetic_fixture_only": true,
+    "real_market_data_used": false,
+    "es_zip_imported": false,
+    "es_derived_rows_used": false,
+    "private_data_used": false,
+    "aggregate_evidence_claim": false,
+    "evidencecard_claim": false,
+    "researchcore_engine_run": false,
+    "real_backtest": false,
+    "market_edge_claim": false,
+    "financial_advice_claim": false,
+    "runtime_renderer_claim": false,
+    "chart_library_required": false,
+    "dependency_change_required": false,
+    "bridge_or_sidecar_required": false,
+    "tauri_permission_required": false,
+    "file_or_workspace_access_required": false,
+    "intrabar_first_hit_order": "UNKNOWN_ON_OHLC_ONLY_BAR"
+  }
+}
