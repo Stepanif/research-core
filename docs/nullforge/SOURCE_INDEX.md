@@ -2,7 +2,7 @@
 
 Date: `2026-06-30`
 
-Active phase: `M3_AUDIT_PASS_HUMAN_GATE_PENDING_M4_PAUSED`
+Active phase: `M3_HUMAN_ACCEPTED_M4_PACKAGE_GENERATION_ONLY`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T005 audit PASS; M3 human gate pending and M4 paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T005 audit PASS; lists M2 and M3 proof artifacts while preserving M4 hold. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T005 human gate acceptance; M3 closed narrowly and M4 package generation only authorized. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T005 human gate acceptance; lists M2 and M3 proof artifacts and M4 package-generation-only authorization. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -75,7 +75,7 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [PF-T003 Repo Import And Source Refresh Plan](milestones/M1.5/M1_5_REPO_IMPORT_AND_SOURCE_REFRESH_PLAN.md) | Navigation/status refresh plan for M1.5 outputs through GPH-T001. | M1.5 planning source; draft volumes not final active source; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
 | [MB-T003 M1.5 Handoff](milestones/M1.5/M1_5_HANDOFF.md) | M1.5 closeout handoff and human-gate record. | Audit PASS; human accepted planning/context/source-alignment closeout; M2 package generation ready; implementation paused. |
 | [MB-T003 M1.5 Acceptance](milestones/M1.5/M1_5_ACCEPTANCE.md) | M1.5 audit and human acceptance summary. | Human accepted planning/context/source-alignment closeout; M2 implementation not authorized. |
-| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; later M2 human accepted and M3 audit PASS/human gate pending; no product/release/data/trading/legal claims. |
+| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; later M2 human accepted and M3 human accepted; no product/release/data/trading/legal claims. |
 | [MB-T003 Human Gate Decision](../../reports/nullforge/MB-T003/HUMAN_GATE_DECISION.md) | Human decision accepting M1.5 audit PASS and closeout boundaries. | Human gate record; M2 package generation authorized; implementation not authorized. |
 | [MB-T003 Human Gate Closeout Report](../../reports/nullforge/MB-T003/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records accepted planning/context/source-alignment closeout and M2 implementation hold. |
 | [MB-T003 Human Gate Test Results](../../reports/nullforge/MB-T003/HUMAN_GATE_TEST_RESULTS.md) | Docs/evidence checks for human gate record. | Docs-only check record; no implementation commands. |
@@ -93,7 +93,7 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M2 Synthetic Fixture DatasetCapabilityMap](milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json) | DCM-T002 deterministic dry-run output. | M2 audit PASS source; synthetic fixture only, no trading-validity proof. |
 | [M2 DatasetCapabilityMap Dry Run](milestones/M2/M2_DATASET_CAPABILITY_MAP_DRY_RUN.md) | DCM-T002 dry-run explanation and non-claims. | M2 audit PASS source; no runtime import or engine pipeline. |
 | [M2 Read-only Dataset Studio Viewer](milestones/M2/M2_READ_ONLY_DATASET_STUDIO_VIEWER.md) | WB-T002 static desktop DCM viewer source note. | M2 audit PASS source; static read-only display only. |
-| [M2 Handoff](milestones/M2/M2_HANDOFF.md) | MB-T004 M2 closeout handoff. | Audit PASS; human accepted; later M3 audit PASS/human gate pending; M4 paused. |
+| [M2 Handoff](milestones/M2/M2_HANDOFF.md) | MB-T004 M2 closeout handoff. | Audit PASS; human accepted; later M3 human accepted; M4 package generation only authorized and implementation paused. |
 | [M2 Acceptance](milestones/M2/M2_ACCEPTANCE.md) | M2 audit acceptance summary. | Audit PASS; human accepted. |
 | [M2 Evidence Matrix](milestones/M2/M2_EVIDENCE_MATRIX.md) | M2 proof and non-proof matrix. | Audit PASS source; narrow synthetic fixture/DCM proof only. |
 | [M2 Limitations And Non-Claims](milestones/M2/M2_LIMITATIONS_AND_NON_CLAIMS.md) | M2 limitation and downstream gate record. | Active limitation record; no real data/product/release/trading/legal/data-license/M3 implementation claim. |
@@ -104,7 +104,7 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [DCM-T002 Audit](../../audits/nullforge/DCM-T002/AUDIT_REPORT.md) | DCM-T002 audit. | PASS. |
 | [WB-T002 Audit](../../audits/nullforge/WB-T002/AUDIT_REPORT.md) | WB-T002 audit. | PASS. |
 | [MB-T004 Audit](../../audits/nullforge/MB-T004/AUDIT_REPORT.md) | MB-T004 audit. | PASS; human accepted. |
-| [MB-T004 Human Gate Decision](../../reports/nullforge/MB-T004/HUMAN_GATE_DECISION.md) | Human decision accepting M2 audit PASS and authorizing M3 package generation only. | Historical human gate record later followed by explicit M3 execution authorization and MB-T005 audit PASS; M4 paused. |
+| [MB-T004 Human Gate Decision](../../reports/nullforge/MB-T004/HUMAN_GATE_DECISION.md) | Human decision accepting M2 audit PASS and authorizing M3 package generation only. | Historical human gate record later followed by explicit M3 execution authorization, MB-T005 audit PASS, and M3 human acceptance; M4 package generation only authorized and implementation paused. |
 | [MB-T004 Human Gate Closeout Report](../../reports/nullforge/MB-T004/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M2 narrow closeout and M3 package-generation-only authorization. |
 | [MB-T004 Human Gate Test Results](../../reports/nullforge/MB-T004/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no implementation commands. |
 ## M3 Logic Factory compiler proof artifacts
@@ -118,10 +118,10 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M3 Compiled Spec And TestPlan Dry Run](milestones/M3/M3_COMPILED_SPEC_AND_TESTPLAN_DRY_RUN.md) | Dry-run CompiledLogicSpec and TestPlan bridge fixture summary. | M3 audit PASS source; not engine execution or bridge expansion. |
 | [M3 Null And Ablation Controls](milestones/M3/M3_NULL_ABLATION_CONTROLS.md) | Declared required controls linked to the M3 valid candidate/TestPlan fixture. | M3 audit PASS source; controls not run and not evidence. |
 | [M3 Read-only Logic Factory Viewer](milestones/M3/M3_READ_ONLY_LOGIC_FACTORY_VIEWER.md) | Static desktop Logic Factory proof viewer source note. | M3 audit PASS source; no file reads, compiler execution, TestPlan execution, bridge expansion, Tauri permission expansion, sidecar, or dependency change. |
-| [M3 Handoff](milestones/M3/M3_HANDOFF.md) | MB-T005 M3 closeout handoff. | Audit PASS; human gate pending; M4 paused. |
-| [M3 Acceptance](milestones/M3/M3_ACCEPTANCE.md) | M3 audit acceptance summary. | Audit PASS; human acceptance pending. |
+| [M3 Handoff](milestones/M3/M3_HANDOFF.md) | MB-T005 M3 closeout handoff. | Human accepted; M4 package generation only authorized; M4 implementation paused. |
+| [M3 Acceptance](milestones/M3/M3_ACCEPTANCE.md) | M3 audit and human acceptance summary. | Human accepted; M4 package generation only authorized; M4 implementation paused. |
 | [M3 Evidence Matrix](milestones/M3/M3_EVIDENCE_MATRIX.md) | M3 proof and non-proof matrix. | Audit PASS source; narrow Logic Factory compiler proof only. |
-| [M3 Limitations And Non-Claims](milestones/M3/M3_LIMITATIONS_AND_NON_CLAIMS.md) | M3 limitation and downstream gate record. | Active limitation record; no runtime compiler, engine run, generator, market/trading/legal/product/release/M4 claim. |
+| [M3 Limitations And Non-Claims](milestones/M3/M3_LIMITATIONS_AND_NON_CLAIMS.md) | M3 limitation and downstream gate record. | Active limitation record; generated logic is not evidence, compile pass is not market edge, fixture proof is not real dataset proof, read-only viewer proof is not Visual Replay, and M4 remains paused except package generation. |
 | [M3 Valid LogicCard Fixture](../../fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json) | Handwritten synthetic valid LogicCard fixture. | Expected COMPILE_PASS; not evidence. |
 | [M3 HOLD LogicCard Fixture](../../fixtures/nullforge/m3/logiccards/hold_ambiguous_intrabar_logiccard.json) | Handwritten synthetic ambiguous intrabar LogicCard fixture. | Expected COMPILE_HOLD; not evidence. |
 | [M3 REJECT LogicCard Fixture](../../fixtures/nullforge/m3/logiccards/reject_future_leakage_logiccard.json) | Handwritten synthetic future-leakage LogicCard fixture. | Expected COMPILE_REJECT; not evidence. |
@@ -134,7 +134,11 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [LF-T004 Audit](../../audits/nullforge/LF-T004/AUDIT_REPORT.md) | LF-T004 audit. | PASS. |
 | [LF-T005 Audit](../../audits/nullforge/LF-T005/AUDIT_REPORT.md) | LF-T005 audit. | PASS. |
 | [WB-T003 Audit](../../audits/nullforge/WB-T003/AUDIT_REPORT.md) | WB-T003 audit. | PASS. |
-| [MB-T005 Audit](../../audits/nullforge/MB-T005/AUDIT_REPORT.md) | MB-T005 audit. | PASS; human gate pending. |
+| [MB-T005 Audit](../../audits/nullforge/MB-T005/AUDIT_REPORT.md) | MB-T005 audit. | PASS; human accepted in MB-T005 human gate decision. |
+| [MB-T005 Human Gate Decision](../../reports/nullforge/MB-T005/HUMAN_GATE_DECISION.md) | Human decision accepting M3 audit PASS and authorizing M4 package generation only. | Human gate record; M4 implementation remains paused. |
+| [MB-T005 Human Gate Closeout Report](../../reports/nullforge/MB-T005/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M3 narrow closeout and M4 package-generation-only authorization. |
+| [MB-T005 Human Gate Test Results](../../reports/nullforge/MB-T005/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M4 implementation commands. |
+
 ## Current ticket artifacts
 
 | Source | Purpose | Status |
@@ -453,6 +457,6 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `MB-T002` audit/human gate | Fresh independent audit and human closeout decision. | MB-T002 is PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
 | `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 has MB-T003 audit PASS and human gate acceptance; draft corpus remains non-authoritative. |
 | `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS and human acceptance. |
-| `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS with human gate pending; M4 paused. |
-| `M4` Visual Replay Proof | Future milestone. | Paused; package generation and implementation not authorized. |
+| `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS and human acceptance; M4 package generation only authorized. |
+| `M4` Visual Replay Proof | Future milestone. | Package generation only authorized; implementation not authorized. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
