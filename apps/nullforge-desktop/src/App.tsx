@@ -164,12 +164,110 @@ const logicFactoryProof = {
     "No generated logic, market edge, financial advice, bridge expansion, sidecar behavior, Tauri permission expansion, dependency change, or M4 work is implemented."
   ]
 };
+const visualReplayProof = {
+  milestone: "M4 Visual Replay Proof",
+  status: "Static render-state fixture",
+  render_state_id: "renderstate.m4.synthetic.breakout.v1",
+  source_replay_card: "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+  render_state_ref: "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+  selected_frame: 3,
+  bars: [
+    {
+      frame_index: 0,
+      time: "13:30",
+      open: 100.0,
+      high: 100.4,
+      low: 99.8,
+      close: 100.2,
+      volume: 1000,
+      note: "Synthetic OHLCV visible at frame close."
+    },
+    {
+      frame_index: 1,
+      time: "13:31",
+      open: 100.2,
+      high: 100.5,
+      low: 100.0,
+      close: 100.3,
+      volume: 980,
+      note: "No signal; fixture remains display-only."
+    },
+    {
+      frame_index: 2,
+      time: "13:32",
+      open: 100.3,
+      high: 101.2,
+      low: 100.2,
+      close: 101.0,
+      volume: 1450,
+      note: "Breakout signal known only after this synthetic close."
+    },
+    {
+      frame_index: 3,
+      time: "13:33",
+      open: 101.1,
+      high: 101.6,
+      low: 100.9,
+      close: 101.4,
+      volume: 1320,
+      note: "Selected frame with entry, stop marker, target marker, and ambiguity note."
+    },
+    {
+      frame_index: 4,
+      time: "13:34",
+      open: 101.4,
+      high: 101.5,
+      low: 101.0,
+      close: 101.2,
+      volume: 1180,
+      note: "Synthetic exit marker is visible; no engine result is implied."
+    }
+  ],
+  markers: [
+    { label: "Signal", frame: 2, price: "101.00", kind: "ENTRY_SIGNAL" },
+    { label: "Entry", frame: 3, price: "101.10", kind: "ENTRY" },
+    { label: "Stop", frame: 3, price: "100.70", kind: "STOP_LOSS" },
+    { label: "Target", frame: 3, price: "101.80", kind: "TAKE_PROFIT" },
+    { label: "Exit", frame: 4, price: "101.20", kind: "EXIT" },
+    { label: "Ambiguity", frame: 3, price: "unknown", kind: "AMBIGUITY_BAND" }
+  ],
+  annotations: [
+    {
+      label: "Synthetic fixture",
+      tag: "SYNTHETIC_ONLY",
+      body: "Render state is derived from the M4 synthetic replay fixture only."
+    },
+    {
+      label: "Known after close",
+      tag: "KNOWN_AT_TIME",
+      body: "The breakout signal is known only after the synthetic frame has closed."
+    },
+    {
+      label: "Intrabar ambiguity",
+      tag: "AMBIGUITY",
+      body: "OHLC-only bars do not prove exact stop-loss versus take-profit first-hit order."
+    },
+    {
+      label: "Display only",
+      tag: "NON_CLAIM",
+      body: "This viewer is not aggregate evidence, not EvidenceCard, not a backtest, and not market edge."
+    }
+  ],
+  boundaries: [
+    "Static read-only display copied from audited M4 synthetic render-state fixture data.",
+    "No fixture files are read at runtime; the UI contains hardcoded static proof data.",
+    "No dependency, Tauri permission, bridge command, sidecar, file read, workspace access, or runtime data import is added.",
+    "Visual Replay is interpretive example replay only; it is not aggregate evidence, EvidenceCard, real backtest proof, market edge, or financial advice.",
+    "Intrabar first-hit order remains unknown for OHLC-only synthetic bars."
+  ]
+};
 const boundaries = [
   "Only one temporary DA-T004 bridge command is implemented: engine.cli_help_smoke.",
   "The command uses fixed app-owned arguments for python -m research_core.cli --help inside .venv-qa-t005.",
   "No sidecar, workspace behavior, or structured engine operation exists.",
   "The DatasetCapabilityMap panel is static M2 proof metadata copied from the audited DCM-T002 output; it does not read files, import datasets, call the bridge, or request permissions.",
   "The Logic Factory panel is static M3 proof metadata copied from audited LF-T001 through LF-T005 artifacts; it does not read files, execute compiler logic, execute TestPlans, call the bridge, or request permissions.",
+  "The Visual Replay panel is static M4 proof metadata copied from audited synthetic render-state fixtures; it does not read files, render runtime charts, import data, call the bridge, or request permissions.",
   "Artifact metadata is display-only from the bridge response; no artifact files are created, scanned, read, or mutated.",
   "No dataset import, broker/live, AI/model, signing, updater, telemetry, cloud, network, public release, or financial advice behavior is implemented."
 ];
@@ -195,10 +293,10 @@ export function App() {
   return (
     <main className="shell">
       <section className="masthead" aria-labelledby="nullforge-title">
-        <p className="ticket">WB-T003</p>
-        <h1 id="nullforge-title">NullForge logic proof</h1>
+        <p className="ticket">WB-T004</p>
+        <h1 id="nullforge-title">NullForge visual replay proof</h1>
         <p className="summary">
-          Local Tauri shell with static DatasetCapabilityMap and Logic Factory proof surfaces plus one bounded ResearchCore Engine help-smoke.
+          Local Tauri shell with static DatasetCapabilityMap, Logic Factory, and Visual Replay proof surfaces plus one bounded ResearchCore Engine help-smoke.
         </p>
       </section>
 
@@ -212,8 +310,8 @@ export function App() {
           <strong>Synthetic OHLCV tiny</strong>
         </div>
         <div>
-          <span className="label">Logic Factory</span>
-          <strong>M3 dry-run fixtures</strong>
+          <span className="label">Visual Replay</span>
+          <strong>M4 render-state fixture</strong>
         </div>
         <div>
           <span className="label">Bridge</span>
@@ -221,6 +319,124 @@ export function App() {
         </div>
       </section>
 
+      <section className="visual-replay" aria-labelledby="visual-replay-title">
+        <div className="visual-replay-header">
+          <div>
+            <span className="label">M4 proof</span>
+            <h2 id="visual-replay-title">Visual Replay render state</h2>
+          </div>
+          <p>
+            Static read-only display of a synthetic replay episode with explanatory markers and ambiguity boundaries.
+          </p>
+        </div>
+
+        <dl className="replay-meta" aria-label="Visual Replay metadata">
+          <div>
+            <dt>Milestone</dt>
+            <dd>{visualReplayProof.milestone}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{visualReplayProof.status}</dd>
+          </div>
+          <div>
+            <dt>Selected frame</dt>
+            <dd>{visualReplayProof.selected_frame}</dd>
+          </div>
+          <div>
+            <dt>Render state</dt>
+            <dd>{visualReplayProof.render_state_id}</dd>
+          </div>
+        </dl>
+
+        <div className="replay-source-grid" aria-label="Visual Replay source references">
+          <div>
+            <span className="label">ReplayCard</span>
+            <strong>{visualReplayProof.source_replay_card}</strong>
+          </div>
+          <div>
+            <span className="label">RenderState</span>
+            <strong>{visualReplayProof.render_state_ref}</strong>
+          </div>
+        </div>
+
+        <div className="replay-timeline" aria-label="Synthetic replay bars">
+          {visualReplayProof.bars.map((bar) => (
+            <article
+              className={`replay-bar${
+                bar.frame_index === visualReplayProof.selected_frame ? " replay-bar--selected" : ""
+              }`}
+              key={bar.frame_index}
+            >
+              <div className="replay-bar-header">
+                <span className="label">Frame {bar.frame_index}</span>
+                <strong>{bar.time}</strong>
+              </div>
+              <dl>
+                <div>
+                  <dt>O</dt>
+                  <dd>{bar.open.toFixed(2)}</dd>
+                </div>
+                <div>
+                  <dt>H</dt>
+                  <dd>{bar.high.toFixed(2)}</dd>
+                </div>
+                <div>
+                  <dt>L</dt>
+                  <dd>{bar.low.toFixed(2)}</dd>
+                </div>
+                <div>
+                  <dt>C</dt>
+                  <dd>{bar.close.toFixed(2)}</dd>
+                </div>
+              </dl>
+              <p>{bar.note}</p>
+              <span className="volume-pill">Vol {bar.volume}</span>
+            </article>
+          ))}
+        </div>
+
+        <div className="replay-detail-grid">
+          <section aria-labelledby="replay-markers-title">
+            <span className="label">Markers</span>
+            <h3 id="replay-markers-title">Entry, exit, SL, TP</h3>
+            <ul className="marker-list">
+              {visualReplayProof.markers.map((marker) => (
+                <li key={`${marker.kind}-${marker.label}`}>
+                  <strong>{marker.label}</strong>
+                  <span>Frame {marker.frame}</span>
+                  <span>{marker.price}</span>
+                  <em>{marker.kind}</em>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="replay-annotations-title">
+            <span className="label">Annotations</span>
+            <h3 id="replay-annotations-title">Known-at-time and non-claim notes</h3>
+            <ul className="annotation-list">
+              {visualReplayProof.annotations.map((annotation) => (
+                <li key={annotation.label}>
+                  <strong>{annotation.label}</strong>
+                  <span>{annotation.tag}</span>
+                  <p>{annotation.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section className="replay-boundaries" aria-labelledby="replay-boundaries-title">
+          <span className="label">Boundaries</span>
+          <h3 id="replay-boundaries-title">Read-only Visual Replay limits</h3>
+          <ul>
+            {visualReplayProof.boundaries.map((boundary) => (
+              <li key={boundary}>{boundary}</li>
+            ))}
+          </ul>
+        </section>
+      </section>
       <section className="logic-factory" aria-labelledby="logic-factory-title">
         <div className="logic-factory-header">
           <div>
