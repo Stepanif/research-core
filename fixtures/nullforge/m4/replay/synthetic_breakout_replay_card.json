@@ -1,0 +1,206 @@
+{
+  "replay_card_id": "replaycard.m4.synthetic.breakout.v1",
+  "version": "m4.replay_card.fixture.v1",
+  "title": "Synthetic breakout replay fixture",
+  "created_by_ticket": "VR-T002",
+  "provenance": {
+    "status": "SYNTHETIC_ONLY",
+    "author_or_source": "Hand-authored by Codex under M4 VR-T002 human authorization",
+    "real_market_data_used": false,
+    "es_zip_imported": false,
+    "es_derived_rows_used": false,
+    "private_data_used": false,
+    "source_dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+    "source_dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+    "source_dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+    "source_logic_card_ref": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+    "source_test_plan_ref": "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json"
+  },
+  "replay_scope": {
+    "timeframe": "1m",
+    "symbol": "SYNTH",
+    "session_model": "synthetic_regular_session",
+    "frame_range": {
+      "start_index": 0,
+      "end_index": 4,
+      "inclusive": true
+    }
+  },
+  "bars": [
+    {
+      "frame_index": 0,
+      "timestamp": "2026-06-30T13:30:00Z",
+      "open": 100.0,
+      "high": 100.4,
+      "low": 99.8,
+      "close": 100.2,
+      "volume": 1000
+    },
+    {
+      "frame_index": 1,
+      "timestamp": "2026-06-30T13:31:00Z",
+      "open": 100.2,
+      "high": 100.5,
+      "low": 100.0,
+      "close": 100.3,
+      "volume": 980
+    },
+    {
+      "frame_index": 2,
+      "timestamp": "2026-06-30T13:32:00Z",
+      "open": 100.3,
+      "high": 101.2,
+      "low": 100.2,
+      "close": 101.0,
+      "volume": 1450
+    },
+    {
+      "frame_index": 3,
+      "timestamp": "2026-06-30T13:33:00Z",
+      "open": 101.1,
+      "high": 101.6,
+      "low": 100.9,
+      "close": 101.4,
+      "volume": 1320
+    },
+    {
+      "frame_index": 4,
+      "timestamp": "2026-06-30T13:34:00Z",
+      "open": 101.4,
+      "high": 101.5,
+      "low": 101.0,
+      "close": 101.2,
+      "volume": 1180
+    }
+  ],
+  "events": [
+    {
+      "event_id": "event.m4.synthetic.breakout.signal.v1",
+      "frame_index": 2,
+      "event_type": "ENTRY_SIGNAL",
+      "known_at_time": true,
+      "description": "Synthetic close and volume breakout is known after frame 2 close.",
+      "source": "m3_dry_run_reference"
+    },
+    {
+      "event_id": "event.m4.synthetic.breakout.entry.v1",
+      "frame_index": 3,
+      "event_type": "ENTRY_FILL",
+      "known_at_time": true,
+      "description": "Fixture marks a long-side entry at next synthetic bar open.",
+      "source": "synthetic_fixture"
+    },
+    {
+      "event_id": "event.m4.synthetic.breakout.sl.v1",
+      "frame_index": 3,
+      "event_type": "STOP_LOSS_MARK",
+      "known_at_time": true,
+      "description": "Synthetic stop marker for display only; not a fill or engine result.",
+      "source": "synthetic_fixture"
+    },
+    {
+      "event_id": "event.m4.synthetic.breakout.tp.v1",
+      "frame_index": 3,
+      "event_type": "TAKE_PROFIT_MARK",
+      "known_at_time": true,
+      "description": "Synthetic take-profit marker for display only; not a fill or engine result.",
+      "source": "synthetic_fixture"
+    },
+    {
+      "event_id": "event.m4.synthetic.breakout.exit.v1",
+      "frame_index": 4,
+      "event_type": "EXIT_FILL",
+      "known_at_time": true,
+      "description": "Fixture marks a single-bar synthetic exit for deterministic display.",
+      "source": "synthetic_fixture"
+    },
+    {
+      "event_id": "event.m4.synthetic.breakout.ambiguity.v1",
+      "frame_index": 3,
+      "event_type": "AMBIGUITY_NOTE",
+      "known_at_time": true,
+      "description": "OHLC-only bars do not prove exact intrabar first-hit order.",
+      "source": "synthetic_fixture"
+    }
+  ],
+  "overlays": [
+    {
+      "overlay_id": "overlay.m4.synthetic.entry.v1",
+      "overlay_type": "ENTRY",
+      "frame_range": {
+        "start_index": 3,
+        "end_index": 3,
+        "inclusive": true
+      },
+      "price": 101.1,
+      "label": "Synthetic entry",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "overlay_id": "overlay.m4.synthetic.stop.v1",
+      "overlay_type": "STOP_LOSS",
+      "frame_range": {
+        "start_index": 3,
+        "end_index": 4,
+        "inclusive": true
+      },
+      "price": 100.7,
+      "label": "Display stop marker",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "overlay_id": "overlay.m4.synthetic.target.v1",
+      "overlay_type": "TAKE_PROFIT",
+      "frame_range": {
+        "start_index": 3,
+        "end_index": 4,
+        "inclusive": true
+      },
+      "price": 101.8,
+      "label": "Display target marker",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "overlay_id": "overlay.m4.synthetic.exit.v1",
+      "overlay_type": "EXIT",
+      "frame_range": {
+        "start_index": 4,
+        "end_index": 4,
+        "inclusive": true
+      },
+      "price": 101.2,
+      "label": "Synthetic exit",
+      "claim_status": "EXPLANATORY_ONLY"
+    },
+    {
+      "overlay_id": "overlay.m4.synthetic.ambiguity.v1",
+      "overlay_type": "AMBIGUITY_BAND",
+      "frame_range": {
+        "start_index": 3,
+        "end_index": 3,
+        "inclusive": true
+      },
+      "label": "Intrabar order unknown on OHLC-only bar",
+      "claim_status": "EXPLANATORY_ONLY"
+    }
+  ],
+  "boundary": {
+    "visual_replay_is_aggregate_evidence": false,
+    "visual_replay_is_evidencecard": false,
+    "real_engine_run": false,
+    "real_backtest": false,
+    "market_edge_claim": false,
+    "financial_advice_claim": false,
+    "intrabar_first_hit_claim": "UNKNOWN_ON_OHLC_ONLY_BAR",
+    "notes": [
+      "synthetic fixture only",
+      "not real market data",
+      "not aggregate evidence",
+      "not EvidenceCard",
+      "not a ResearchCore Engine run",
+      "not a backtest",
+      "not market edge",
+      "not financial advice"
+    ]
+  }
+}
