@@ -30,6 +30,7 @@ type BridgeSmokeResponse = {
 };
 
 type CapabilityStatus = "YES" | "NO" | "APPROXIMATE";
+type LogicProofStatus = "COMPILE_PASS" | "COMPILE_HOLD" | "COMPILE_REJECT" | "DECLARED_NOT_RUN";
 
 type DatasetCapability = {
   capability_id: string;
@@ -120,11 +121,55 @@ const datasetCapabilityMap: {
   ]
 };
 
+const logicFactoryProof = {
+  milestone: "M3 Logic Factory Compiler Proof",
+  status: "Dry-run fixture proof only",
+  logic_cards: [
+    {
+      id: "logiccard.m3.synthetic.valid.breakout.v1",
+      label: "Valid breakout",
+      expected_status: "COMPILE_PASS" as LogicProofStatus,
+      reason: "Causally ordered synthetic LogicCard with declared DCM dependency, nulls, and ablation."
+    },
+    {
+      id: "logiccard.m3.synthetic.hold.ambiguous_intrabar.v1",
+      label: "Intrabar ambiguity",
+      expected_status: "COMPILE_HOLD" as LogicProofStatus,
+      reason: "Same-bar stop and target require a first-hit ambiguity policy before test readiness."
+    },
+    {
+      id: "logiccard.m3.synthetic.reject.future_leakage.v1",
+      label: "Future leakage",
+      expected_status: "COMPILE_REJECT" as LogicProofStatus,
+      reason: "Intentional next_bar_close input is unavailable at decision_time."
+    }
+  ],
+  proof_flow: [
+    { label: "LogicCard", value: "READY_FOR_COMPILE" },
+    { label: "Compiler", value: "COMPILE_PASS" },
+    { label: "CompiledLogicSpec", value: "DRY_RUN_FIXTURE_ONLY" },
+    { label: "TestPlan", value: "DRY_RUN_ONLY_NOT_EXECUTABLE" },
+    { label: "Controls", value: "DECLARED_NOT_RUN" }
+  ],
+  artifacts: [
+    "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+    "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+    "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+    "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json"
+  ],
+  boundaries: [
+    "Static read-only display copied from audited M3 fixtures; no fixture files are read at runtime.",
+    "CompiledLogicSpec and TestPlan are dry-run artifacts only; no ResearchCore Engine run is authorized.",
+    "Controls are declared and visible before evidence; nulls and ablations are not run by M3.",
+    "No generated logic, market edge, financial advice, bridge expansion, sidecar behavior, Tauri permission expansion, dependency change, or M4 work is implemented."
+  ]
+};
 const boundaries = [
   "Only one temporary DA-T004 bridge command is implemented: engine.cli_help_smoke.",
   "The command uses fixed app-owned arguments for python -m research_core.cli --help inside .venv-qa-t005.",
   "No sidecar, workspace behavior, or structured engine operation exists.",
   "The DatasetCapabilityMap panel is static M2 proof metadata copied from the audited DCM-T002 output; it does not read files, import datasets, call the bridge, or request permissions.",
+  "The Logic Factory panel is static M3 proof metadata copied from audited LF-T001 through LF-T005 artifacts; it does not read files, execute compiler logic, execute TestPlans, call the bridge, or request permissions.",
   "Artifact metadata is display-only from the bridge response; no artifact files are created, scanned, read, or mutated.",
   "No dataset import, broker/live, AI/model, signing, updater, telemetry, cloud, network, public release, or financial advice behavior is implemented."
 ];
@@ -150,10 +195,10 @@ export function App() {
   return (
     <main className="shell">
       <section className="masthead" aria-labelledby="nullforge-title">
-        <p className="ticket">WB-T002</p>
-        <h1 id="nullforge-title">NullForge dataset proof</h1>
+        <p className="ticket">WB-T003</p>
+        <h1 id="nullforge-title">NullForge logic proof</h1>
         <p className="summary">
-          Local Tauri shell with a static DatasetCapabilityMap proof surface and one bounded ResearchCore Engine help-smoke.
+          Local Tauri shell with static DatasetCapabilityMap and Logic Factory proof surfaces plus one bounded ResearchCore Engine help-smoke.
         </p>
       </section>
 
@@ -167,8 +212,8 @@ export function App() {
           <strong>Synthetic OHLCV tiny</strong>
         </div>
         <div>
-          <span className="label">Capability map</span>
-          <strong>SYNTHETIC_ONLY</strong>
+          <span className="label">Logic Factory</span>
+          <strong>M3 dry-run fixtures</strong>
         </div>
         <div>
           <span className="label">Bridge</span>
@@ -176,6 +221,78 @@ export function App() {
         </div>
       </section>
 
+      <section className="logic-factory" aria-labelledby="logic-factory-title">
+        <div className="logic-factory-header">
+          <div>
+            <span className="label">M3 proof</span>
+            <h2 id="logic-factory-title">Logic Factory compiler path</h2>
+          </div>
+          <p>
+            Static read-only display of LF-T003 through LF-T005 fixture status.
+          </p>
+        </div>
+
+        <dl className="logic-meta" aria-label="Logic Factory proof metadata">
+          <div>
+            <dt>Milestone</dt>
+            <dd>{logicFactoryProof.milestone}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{logicFactoryProof.status}</dd>
+          </div>
+          <div>
+            <dt>Execution</dt>
+            <dd>None</dd>
+          </div>
+        </dl>
+
+        <div className="proof-flow" aria-label="Logic Factory dry-run flow">
+          {logicFactoryProof.proof_flow.map((step) => (
+            <div key={step.label}>
+              <span className="label">{step.label}</span>
+              <strong>{step.value}</strong>
+            </div>
+          ))}
+        </div>
+
+        <div className="logic-card-grid" aria-label="LogicCard fixture statuses">
+          {logicFactoryProof.logic_cards.map((card) => (
+            <article className="logic-card" key={card.id}>
+              <div className="logic-card-header">
+                <div>
+                  <span className="label">{card.id}</span>
+                  <h3>{card.label}</h3>
+                </div>
+                <span className={`proof-status proof-status--${card.expected_status.toLowerCase()}`}>
+                  {card.expected_status}
+                </span>
+              </div>
+              <p>{card.reason}</p>
+            </article>
+          ))}
+        </div>
+
+        <section className="proof-artifacts" aria-labelledby="proof-artifacts-title">
+          <span className="label">Artifacts</span>
+          <h3 id="proof-artifacts-title">Read-only fixture references</h3>
+          <ul>
+            {logicFactoryProof.artifacts.map((artifact) => (
+              <li key={artifact}>{artifact}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="logic-boundaries" aria-labelledby="logic-boundaries-title">
+          <span className="label">Boundaries</span>
+          <h3 id="logic-boundaries-title">M3 non-claims</h3>
+          <ul>
+            {logicFactoryProof.boundaries.map((boundary) => (
+              <li key={boundary}>{boundary}</li>
+            ))}
+          </ul>
+        </section>
+      </section>
       <section className="dataset-studio" aria-labelledby="dataset-studio-title">
         <div className="dataset-studio-header">
           <div>

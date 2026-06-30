@@ -111,11 +111,13 @@ h1 {
   font-size: 1rem;
 }
 
+.logic-factory,
 .dataset-studio,
 .bridge-smoke {
   padding: 40px 0 0;
 }
 
+.logic-factory-header,
 .dataset-studio-header,
 .bridge-smoke-header {
   display: flex;
@@ -124,11 +126,13 @@ h1 {
   gap: 24px;
 }
 
+.logic-factory-header p,
 .dataset-studio-header p {
   max-width: 440px;
   color: #3e4650;
 }
 
+.logic-factory h2,
 .dataset-studio h2,
 .bridge-smoke h2,
 .boundary h2 {
@@ -137,6 +141,7 @@ h1 {
   letter-spacing: 0;
 }
 
+.logic-factory h2,
 .dataset-studio h2,
 .bridge-smoke h2 {
   margin-top: 8px;
@@ -187,6 +192,9 @@ h1 {
 }
 
 .capability-card h3,
+.logic-card h3,
+.proof-artifacts h3,
+.logic-boundaries h3,
 .dataset-warnings h3,
 .artifact-metadata h3 {
   color: #151719;
@@ -441,14 +449,144 @@ pre {
   color: #313940;
 }
 
+.logic-meta,
+.proof-flow {
+  display: grid;
+  margin: 22px 0 0;
+  border-top: 1px solid #cbd3d9;
+  border-bottom: 1px solid #cbd3d9;
+}
+
+.logic-meta {
+  grid-template-columns: 1.5fr 1.2fr 0.8fr;
+}
+
+.proof-flow {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.logic-meta > div,
+.proof-flow > div {
+  min-height: 88px;
+  padding: 18px;
+  border-right: 1px solid #cbd3d9;
+}
+
+.logic-meta > div:last-child,
+.proof-flow > div:last-child {
+  border-right: 0;
+}
+
+.proof-flow strong {
+  display: block;
+  margin-top: 8px;
+  color: #151719;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.logic-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.logic-card {
+  min-height: 220px;
+  padding: 18px;
+  border: 1px solid #cbd3d9;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.logic-card-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.logic-card .label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.logic-card p {
+  margin-top: 14px;
+  color: #313940;
+}
+
+.proof-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.proof-status--compile_pass {
+  background: #d5e8dd;
+  color: #174c2f;
+}
+
+.proof-status--compile_hold,
+.proof-status--declared_not_run {
+  background: #f3dfbd;
+  color: #6f4304;
+}
+
+.proof-status--compile_reject {
+  background: #f0cfcf;
+  color: #771c1c;
+}
+
+.proof-artifacts,
+.logic-boundaries {
+  margin-top: 22px;
+  padding: 22px 0;
+  border-top: 1px solid #cbd3d9;
+  border-bottom: 1px solid #cbd3d9;
+}
+
+.proof-artifacts h3,
+.logic-boundaries h3 {
+  margin-top: 8px;
+}
+
+.proof-artifacts ul,
+.logic-boundaries ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proof-artifacts li,
+.logic-boundaries li {
+  padding: 12px 14px;
+  border: 1px solid #cbd3d9;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #313940;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 860px) {
   .status-band,
+  .logic-meta,
+  .proof-flow,
   .dataset-meta,
-  .capability-grid {
+  .capability-grid,
+  .logic-card-grid {
     grid-template-columns: 1fr;
   }
 
   .status-band > div,
+  .logic-meta > div,
+  .proof-flow > div,
   .dataset-meta > div {
     min-height: 88px;
     border-right: 0;
@@ -456,6 +594,8 @@ pre {
   }
 
   .status-band > div:last-child,
+  .logic-meta > div:last-child,
+  .proof-flow > div:last-child,
   .dataset-meta > div:last-child {
     border-bottom: 0;
   }
@@ -470,12 +610,14 @@ pre {
     padding-top: 24px;
   }
 
+  .logic-factory-header,
   .dataset-studio-header,
   .bridge-smoke-header,
   .output-grid {
     grid-template-columns: 1fr;
   }
 
+  .logic-factory-header,
   .dataset-studio-header,
   .bridge-smoke-header {
     display: grid;
