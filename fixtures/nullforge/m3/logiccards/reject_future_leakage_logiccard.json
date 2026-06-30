@@ -1,0 +1,93 @@
+{
+  "logic_card_id": "logiccard.m3.synthetic.reject.future_leakage.v1",
+  "version": "m3.logiccard.fixture.v1",
+  "title": "Synthetic future close leakage reject fixture",
+  "lifecycle_state": "COMPILE_REJECTED",
+  "status_labels": [
+    "OK_REQUIRED_FIELDS_PRESENT",
+    "OK_DATASET_CAPABILITY_REFERENCED",
+    "REJECT_FUTURE_DATA_LEAKAGE"
+  ],
+  "compiler_expected_result": {
+    "compile_status": "COMPILE_REJECT",
+    "failure_codes": [
+      "FUTURE_LOOKING_INPUT"
+    ],
+    "warnings": [
+      "next_bar_close is unavailable at decision_time",
+      "fixture intentionally demonstrates no-leakage rejection"
+    ]
+  },
+  "hypothesis_statement": "On the synthetic M2 fixture only, a candidate attempts to enter when the next bar close is already known to be above the current close.",
+  "expected_behavior": "The fixture demonstrates compiler rejection for future-data leakage. It does not claim profitability, edge, or advice.",
+  "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+  "dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+  "dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+  "capability_dependencies": [
+    {
+      "capability_id": "ohlcv_bars",
+      "required_status": "YES"
+    },
+    {
+      "capability_id": "one_minute_intraday_bars",
+      "required_status": "APPROXIMATE",
+      "limitation": "Synthetic one-minute spacing only; no real session proof."
+    }
+  ],
+  "observation_window": "Incorrectly attempts to include next_bar_close at decision_time.",
+  "signal_time": "bar_t_close",
+  "decision_time": "after bar_t close is known",
+  "entry_time": "next bar open after decision_time",
+  "exit_time_or_rule": "fixture-only one-bar exit placeholder",
+  "no_future_data_rule": "Intentionally violated: next_bar_close is included as a signal input before it can be known.",
+  "signal_inputs": [
+    {
+      "name": "close",
+      "known_at": "bar_close"
+    },
+    {
+      "name": "next_bar_close",
+      "known_at": "after_decision_time",
+      "violation": "future-looking input"
+    }
+  ],
+  "entry_rule": "If next_bar_close is greater than close_t, mark a long-side test intent at next bar open.",
+  "exit_rule": "Fixture-only placeholder; rejected before exit policy can be used.",
+  "risk_controls": [
+    "not applicable because compiler must reject before TestPlan readiness"
+  ],
+  "required_nulls": [
+    {
+      "null_id": "null.m3.synthetic.direction_flip.v1",
+      "null_family": "direction_flip",
+      "purpose": "Present only to show controls cannot rescue future-data leakage."
+    }
+  ],
+  "required_ablations": [
+    {
+      "ablation_id": "ablation.m3.synthetic.remove_future_input.v1",
+      "removes": "next_bar_close future input"
+    }
+  ],
+  "target_metric": "fixture_contract_compile_status_only",
+  "split_policy": "No real train/validation/holdout split; fixture is too small and is used only for compiler-contract proof.",
+  "cost_assumptions": "Fixture-only placeholder; no cost, slippage, fill, or performance claim.",
+  "author_or_source": "Hand-authored by Codex under LF-T003 human authorization.",
+  "generated_origin": "HUMAN_AUTHORED",
+  "review_status": "EXPECTED_COMPILE_REJECT_FIXTURE",
+  "non_claims": [
+    "not evidence",
+    "not generated logic",
+    "not market edge",
+    "not profitability",
+    "not financial advice",
+    "not a real strategy",
+    "not a ResearchCore Engine run",
+    "not a backtest",
+    "not full ES.zip support",
+    "not private data handling",
+    "not product readiness",
+    "not public release readiness",
+    "not M4 readiness"
+  ]
+}

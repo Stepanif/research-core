@@ -1,0 +1,112 @@
+{
+  "logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+  "version": "m3.logiccard.fixture.v1",
+  "title": "Synthetic two-bar close breakout fixture",
+  "lifecycle_state": "READY_FOR_COMPILE",
+  "status_labels": [
+    "OK_REQUIRED_FIELDS_PRESENT",
+    "OK_DATASET_CAPABILITY_REFERENCED"
+  ],
+  "compiler_expected_result": {
+    "compile_status": "COMPILE_PASS",
+    "failure_codes": [],
+    "warnings": [
+      "one_minute_intraday_bars is APPROXIMATE in the M2 synthetic DatasetCapabilityMap",
+      "synthetic fixture only; not evidence"
+    ]
+  },
+  "hypothesis_statement": "On the synthetic M2 fixture only, a candidate marks a long-side test intent when the current close is above the prior two completed closes and current volume is above the prior bar volume.",
+  "expected_behavior": "The fixture demonstrates a deterministic, causally ordered LogicCard that can pass the dry-run compiler contract. It does not claim profitability, edge, or advice.",
+  "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+  "dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+  "dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+  "capability_dependencies": [
+    {
+      "capability_id": "ohlcv_bars",
+      "required_status": "YES"
+    },
+    {
+      "capability_id": "volume_field",
+      "required_status": "YES"
+    },
+    {
+      "capability_id": "one_minute_intraday_bars",
+      "required_status": "APPROXIMATE",
+      "limitation": "Synthetic one-minute spacing only; no real session proof."
+    }
+  ],
+  "observation_window": "Use only the two completed one-minute bars immediately before decision_time plus the just-closed decision bar.",
+  "signal_time": "bar_t_close",
+  "decision_time": "after bar_t close is known",
+  "entry_time": "next bar open after decision_time",
+  "exit_time_or_rule": "exit after one synthetic bar or at fixture end, whichever comes first",
+  "no_future_data_rule": "Signal inputs are limited to bars known at or before decision_time; no future bar return, holdout result, MFE, MAE, centered window, or target label is available to the signal.",
+  "signal_inputs": [
+    {
+      "name": "close",
+      "known_at": "bar_close"
+    },
+    {
+      "name": "prior_close_1",
+      "known_at": "before_decision_time"
+    },
+    {
+      "name": "prior_close_2",
+      "known_at": "before_decision_time"
+    },
+    {
+      "name": "volume",
+      "known_at": "bar_close"
+    },
+    {
+      "name": "prior_volume_1",
+      "known_at": "before_decision_time"
+    }
+  ],
+  "entry_rule": "If close_t is greater than close_t_minus_1 and close_t_minus_2, and volume_t is greater than volume_t_minus_1, mark a long-side test intent for next bar open.",
+  "exit_rule": "Exit after one synthetic bar for fixture determinism; do not optimize exits.",
+  "risk_controls": [
+    "fixture-only single-bar horizon",
+    "no position sizing claim",
+    "no stop-loss or take-profit path claim"
+  ],
+  "required_nulls": [
+    {
+      "null_id": "null.m3.synthetic.direction_flip.v1",
+      "null_family": "direction_flip",
+      "purpose": "Check whether fixture direction is arbitrary by inverting the long-side intent."
+    },
+    {
+      "null_id": "null.m3.synthetic.delayed_entry.v1",
+      "null_family": "delayed_entry",
+      "purpose": "Check sensitivity to shifting entry one additional bar later."
+    }
+  ],
+  "required_ablations": [
+    {
+      "ablation_id": "ablation.m3.synthetic.remove_volume.v1",
+      "removes": "volume_t greater than volume_t_minus_1 confirmation"
+    }
+  ],
+  "target_metric": "fixture_contract_compile_status_only",
+  "split_policy": "No real train/validation/holdout split; fixture is too small and is used only for compiler-contract proof.",
+  "cost_assumptions": "Fixture-only placeholder; no cost, slippage, fill, or performance claim.",
+  "author_or_source": "Hand-authored by Codex under LF-T003 human authorization.",
+  "generated_origin": "HUMAN_AUTHORED",
+  "review_status": "READY_FOR_LF_T004_DRY_RUN_COMPILER_FIXTURE",
+  "non_claims": [
+    "not evidence",
+    "not generated logic",
+    "not market edge",
+    "not profitability",
+    "not financial advice",
+    "not a real strategy",
+    "not a ResearchCore Engine run",
+    "not a backtest",
+    "not full ES.zip support",
+    "not private data handling",
+    "not product readiness",
+    "not public release readiness",
+    "not M4 readiness"
+  ]
+}

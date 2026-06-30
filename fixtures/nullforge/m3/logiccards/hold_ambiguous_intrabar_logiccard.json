@@ -1,0 +1,102 @@
+{
+  "logic_card_id": "logiccard.m3.synthetic.hold.ambiguous_intrabar.v1",
+  "version": "m3.logiccard.fixture.v1",
+  "title": "Synthetic same-bar stop-target ambiguity hold fixture",
+  "lifecycle_state": "COMPILE_HOLD",
+  "status_labels": [
+    "OK_REQUIRED_FIELDS_PRESENT",
+    "OK_DATASET_CAPABILITY_REFERENCED",
+    "HOLD_AMBIGUOUS_TIMING"
+  ],
+  "compiler_expected_result": {
+    "compile_status": "COMPILE_HOLD",
+    "failure_codes": [
+      "AMBIGUOUS_INTRABAR_PATH"
+    ],
+    "warnings": [
+      "OHLC bars cannot identify whether stop or target was touched first inside the same bar",
+      "hold requires an explicit conservative policy or supported lower-timeframe evidence"
+    ]
+  },
+  "hypothesis_statement": "On the synthetic M2 fixture only, a candidate marks an entry after a close above the prior close and attempts to use same-next-bar stop and target levels.",
+  "expected_behavior": "The fixture demonstrates a repairable compiler HOLD for ambiguous intrabar path handling. It does not claim profitability, edge, or advice.",
+  "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+  "dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+  "dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+  "capability_dependencies": [
+    {
+      "capability_id": "ohlcv_bars",
+      "required_status": "YES"
+    },
+    {
+      "capability_id": "one_minute_intraday_bars",
+      "required_status": "APPROXIMATE",
+      "limitation": "Synthetic one-minute spacing only; no intrabar order proof."
+    }
+  ],
+  "observation_window": "Use only completed bars up to decision_time.",
+  "signal_time": "bar_t_close",
+  "decision_time": "after bar_t close is known",
+  "entry_time": "next bar open after decision_time",
+  "exit_time_or_rule": "same next bar stop and target levels are declared without a first-hit ambiguity policy",
+  "no_future_data_rule": "Signal inputs are limited to bars known at or before decision_time; the hold is caused by unresolved intrabar path policy, not future-data use.",
+  "signal_inputs": [
+    {
+      "name": "close",
+      "known_at": "bar_close"
+    },
+    {
+      "name": "prior_close_1",
+      "known_at": "before_decision_time"
+    },
+    {
+      "name": "high",
+      "known_at": "after_bar_complete"
+    },
+    {
+      "name": "low",
+      "known_at": "after_bar_complete"
+    }
+  ],
+  "entry_rule": "If close_t is greater than close_t_minus_1, mark a long-side test intent for next bar open.",
+  "exit_rule": "Use stop and target in the next OHLC bar but no first-hit or conservative ambiguity policy is supplied.",
+  "risk_controls": [
+    "declared stop level",
+    "declared target level",
+    "missing first-hit ambiguity policy"
+  ],
+  "required_nulls": [
+    {
+      "null_id": "null.m3.synthetic.direction_flip.v1",
+      "null_family": "direction_flip",
+      "purpose": "Check whether direction is arbitrary."
+    }
+  ],
+  "required_ablations": [
+    {
+      "ablation_id": "ablation.m3.synthetic.remove_stop_target.v1",
+      "removes": "same-bar stop-target component"
+    }
+  ],
+  "target_metric": "fixture_contract_compile_status_only",
+  "split_policy": "No real train/validation/holdout split; fixture is too small and is used only for compiler-contract proof.",
+  "cost_assumptions": "Fixture-only placeholder; no cost, slippage, fill, or performance claim.",
+  "author_or_source": "Hand-authored by Codex under LF-T003 human authorization.",
+  "generated_origin": "HUMAN_AUTHORED",
+  "review_status": "EXPECTED_COMPILE_HOLD_FIXTURE",
+  "non_claims": [
+    "not evidence",
+    "not generated logic",
+    "not market edge",
+    "not profitability",
+    "not financial advice",
+    "not a real strategy",
+    "not a ResearchCore Engine run",
+    "not a backtest",
+    "not full ES.zip support",
+    "not private data handling",
+    "not product readiness",
+    "not public release readiness",
+    "not M4 readiness"
+  ]
+}
