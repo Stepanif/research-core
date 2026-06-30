@@ -2,7 +2,7 @@
 
 Date: `2026-06-30`
 
-Active phase: `M4_AUDIT_PASS_HUMAN_GATE_PENDING`
+Active phase: `M4_HUMAN_GATE_RECORDED_M5_PACKAGE_GENERATION_ONLY`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T006 M4 audit PASS; M4 human gate pending and M5 paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T006 M4 audit PASS; lists M2, M3, and M4 proof artifacts with M5 paused. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T006 M4 human gate acceptance; M5 package generation only authorized and M5 implementation paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T006 M4 human gate acceptance; lists M2, M3, and M4 proof artifacts with M5 package generation only authorized. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -424,14 +424,17 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M4 Intrabar Ambiguity Policy](visual_replay/INTRABAR_AMBIGUITY_AND_OVERLAY_POLICY.md) | OHLC-only ambiguity and overlay non-claim policy. | M4 audit PASS source; exact first-hit order remains unknown unless marked synthetic assumption. |
 | [M4 Limitations And Non-Claims](milestones/M4/M4_LIMITATIONS_AND_NON_CLAIMS.md) | M4 limitation and downstream gate record. | Active limitation record; no aggregate evidence, EvidenceCard, market edge, real backtest, or financial advice claim. |
 | [M4 Evidence Matrix](milestones/M4/M4_EVIDENCE_MATRIX.md) | M4 proof and non-proof matrix. | M4 audit PASS source; human gate pending. |
-| [M4 Acceptance](milestones/M4/M4_ACCEPTANCE.md) | M4 audit acceptance summary pending human gate. | Audit PASS; human acceptance pending. |
-| [M4 Handoff](milestones/M4/M4_HANDOFF.md) | MB-T006 M4 closeout handoff. | Audit PASS; human gate pending; M5 paused. |
+| [M4 Acceptance](milestones/M4/M4_ACCEPTANCE.md) | M4 audit acceptance summary pending human gate. | Human accepted as narrow Visual Replay proof; M5 package generation only authorized and M5 implementation paused. |
+| [M4 Handoff](milestones/M4/M4_HANDOFF.md) | MB-T006 M4 closeout handoff. | Human accepted as narrow Visual Replay proof; M5 package generation only authorized and M5 implementation paused. |
 | [VR-T001 Audit](../../audits/nullforge/VR-T001/AUDIT_REPORT.md) | VR-T001 audit. | PASS. |
 | [VR-T002 Audit](../../audits/nullforge/VR-T002/AUDIT_REPORT.md) | VR-T002 audit. | PASS. |
 | [VR-T003 Audit](../../audits/nullforge/VR-T003/AUDIT_REPORT.md) | VR-T003 audit. | PASS. |
 | [WB-T004 Audit](../../audits/nullforge/WB-T004/AUDIT_REPORT.md) | WB-T004 audit. | PASS. |
 | [VR-T004 Audit](../../audits/nullforge/VR-T004/AUDIT_REPORT.md) | VR-T004 audit. | PASS. |
-| [MB-T006 Audit](../../audits/nullforge/MB-T006/AUDIT_REPORT.md) | MB-T006 audit. | PASS; M4 human gate pending. |
+| [MB-T006 Audit](../../audits/nullforge/MB-T006/AUDIT_REPORT.md) | MB-T006 audit. | PASS; human gate recorded. |
+| [MB-T006 Human Gate Decision](../../reports/nullforge/MB-T006/HUMAN_GATE_DECISION.md) | Human decision accepting M4 audit PASS and authorizing M5 package generation only. | Human gate record; M5 implementation paused. |
+| [MB-T006 Human Gate Closeout Report](../../reports/nullforge/MB-T006/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M4 narrow closeout and M5 package-generation-only authorization. |
+| [MB-T006 Human Gate Test Results](../../reports/nullforge/MB-T006/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M5 implementation commands. |
 
 ## Incoming package inputs
 
@@ -480,6 +483,6 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 has MB-T003 audit PASS and human gate acceptance; draft corpus remains non-authoritative. |
 | `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS and human acceptance. |
 | `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS and human acceptance; M4 later completed with MB-T006 audit PASS pending human gate. |
-| `M4` Visual Replay Proof | Narrow synthetic Visual Replay proof milestone. | MB-T006 audit PASS; human gate pending. |
-| `M5` EvidenceCard Proof | Future milestone. | Paused; package generation and implementation not authorized by M4. |
+| `M4` Visual Replay Proof | Narrow synthetic Visual Replay proof milestone. | Human accepted by MB-T006 gate record. |
+| `M5` EvidenceCard Proof | Future milestone. | Package generation only authorized after M4 human gate; implementation paused pending package review and separate execution authorization. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |

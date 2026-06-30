@@ -2,11 +2,11 @@
 
 Date: 2026-06-30
 Milestone: M4 - Visual Replay Proof
-Status: M4_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M4_HUMAN_GATE_RECORDED_M5_PACKAGE_GENERATION_ONLY
 
 ## Acceptance Summary
 
-M4 is complete as a narrow Visual Replay proof with audit PASS pending human gate acceptance.
+M4 audit PASS is human accepted. M4 is closed only as a narrow Visual Replay proof.
 
 ## Accepted Proof Surface
 
@@ -38,10 +38,20 @@ M4 is complete as a narrow Visual Replay proof with audit PASS pending human gat
 
 ## Human Gate
 
-M4 is not closed as human accepted until the project owner records an explicit M4 human gate decision.
+M4 is human accepted as a narrow Visual Replay proof by Filip / project owner on 2026-06-30.
 
-Expected state before that decision:
+Recorded state after that decision:
 
 ```text
-M4_AUDIT_PASS_HUMAN_GATE_PENDING
+M4_HUMAN_GATE_RECORDED_M5_PACKAGE_GENERATION_ONLY
 ```
+
+## Human Gate Decision
+
+Decision: ACCEPT_M4_AUDIT_PASS; CLOSE_M4_AS_VISUAL_REPLAY_PROOF; AUTHORIZE_M5_EVIDENCECARD_PROOF_PACKAGE_GENERATION_ONLY; DO_NOT_AUTHORIZE_M5_IMPLEMENTATION_EXECUTION_YET
+Decision owner: Filip / project owner
+Decision date: 2026-06-30
+
+M4 is accepted only as a narrow Visual Replay proof. M5 package generation only is authorized; M5 implementation remains paused pending package review and separate execution authorization.
+
+M4 does not prove aggregate evidence, EvidenceCard, market edge, trading validity, financial advice safety, real ResearchCore Engine execution, a real backtest, real data import, public release readiness, or M5 implementation.

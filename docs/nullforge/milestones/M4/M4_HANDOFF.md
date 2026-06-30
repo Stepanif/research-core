@@ -2,13 +2,13 @@
 
 Date: 2026-06-30
 Milestone: M4 - Visual Replay Proof
-Status: M4_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M4_HUMAN_GATE_RECORDED_M5_PACKAGE_GENERATION_ONLY
 Branch: task/M4-visual-replay-proof
 Base branch/source: task/M3-logic-factory-compiler-proof at 6fe846b
 
 ## Handoff Summary
 
-M4 completed the authorized Visual Replay proof sequence with synthetic fixtures only. The milestone is ready for human review and acceptance.
+M4 completed the authorized Visual Replay proof sequence with synthetic fixtures only. The M4 audit PASS is human accepted, and M4 is closed narrowly as a Visual Replay proof.
 
 The proof remains bounded to repo-local contracts, synthetic replay fixtures, deterministic render-state fixtures, static read-only frontend display, and explicit intrabar ambiguity/non-claim policy.
 
@@ -38,7 +38,7 @@ Visual Replay contract
 
 M4 closeout verdict: PASS.
 
-Human gate remains pending. M5 implementation is not authorized. M5 package generation may be recommended after human acceptance, but it was not executed by M4.
+Human gate recorded. M5 EvidenceCard proof package generation only is authorized. M5 implementation execution is not authorized and remains paused pending package review and separate execution authorization.
 
 ## Authority And Data Boundaries
 
@@ -52,8 +52,19 @@ Human gate remains pending. M5 implementation is not authorized. M5 package gene
 - Evidence status: not aggregate evidence and not EvidenceCard.
 - Bridge/sidecar/Tauri status: no expansion.
 - Dependency status: no dependency or package-manager change.
-- M5 status: paused.
+- M5 status: package generation only authorized; implementation paused.
 
 ## Next Step
 
-Human review should decide whether to accept M4 audit PASS. If accepted, a later human gate may authorize M5 EvidenceCard proof package generation only. M5 implementation remains unauthorized.
+Return to ChatGPT for M5 EvidenceCard Proof package generation only. Do not run M5 implementation until package review passes and a separate explicit execution authorization block is provided.
+
+## Human Gate Result
+
+- ACCEPT_M4_AUDIT_PASS: YES
+- CLOSE_M4_AS_VISUAL_REPLAY_PROOF: YES
+- AUTHORIZE_M5_EVIDENCECARD_PROOF_PACKAGE_GENERATION_ONLY: YES
+- DO_NOT_AUTHORIZE_M5_IMPLEMENTATION_EXECUTION_YET: YES
+
+M4 remains limited to Visual Replay object contract, synthetic replay fixture, render-state/annotation contract, read-only static fixture viewer, known-at-time / intrabar ambiguity boundary checks, M4 handoff, and M5 hold.
+
+M4 does not prove aggregate evidence, EvidenceCard, market edge, trading validity, financial advice safety, real ResearchCore Engine execution, a real backtest, real data import, public release readiness, or M5 implementation.

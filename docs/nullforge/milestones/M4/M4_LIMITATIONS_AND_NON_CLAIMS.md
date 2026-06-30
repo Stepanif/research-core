@@ -15,7 +15,7 @@ M4 is a narrow synthetic Visual Replay proof. It is not aggregate evidence, not 
 - OHLC-only bars cannot prove exact intrabar first-hit order.
 - Visual replay must show assumptions or unknowns for ambiguous intrabar sequencing.
 - Read-only viewer proof is not runtime replay execution.
-- M5 remains paused.
+- M5 package generation only is authorized; M5 implementation remains paused.
 
 ## M4 Does Not Prove
 
@@ -53,4 +53,10 @@ WB-T004 is a static read-only display. It does not read fixture files, import da
 
 ## Downstream Gate
 
-M5 remains paused until a later human gate. M4 closeout may prepare a handoff but must not start EvidenceCard package generation or implementation unless separately authorized later.
+M5 EvidenceCard proof package generation only is authorized by the M4 human gate. M5 implementation remains paused pending package review and separate execution authorization. M6, public release, push, merge, release, dependency, bridge, sidecar, Tauri permission, ES.zip, private data, and public claim work remain unauthorized.
+
+## Human Gate Carryforward
+
+The M4 human gate records `ACCEPT_M4_AUDIT_PASS`, closes M4 only as a Visual Replay proof, authorizes M5 EvidenceCard proof package generation only, and does not authorize M5 implementation execution.
+
+Visual Replay remains explanatory and not aggregate evidence. Visual Replay is not EvidenceCard. OHLC-only intrabar ambiguity remains explicitly bounded.
