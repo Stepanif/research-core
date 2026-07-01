@@ -89,7 +89,7 @@ h1 {
 
 .status-band {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid #cbd3d9;
   border-bottom: 1px solid #cbd3d9;
 }
@@ -575,6 +575,198 @@ pre {
   overflow-wrap: anywhere;
 }
 
+.evidence-card {
+  padding: 40px 0 0;
+}
+
+.evidence-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.evidence-card-header p {
+  max-width: 470px;
+  color: #3e4650;
+}
+
+.evidence-card h2,
+.evidence-card h3 {
+  color: #151719;
+  letter-spacing: 0;
+}
+
+.evidence-card h2 {
+  margin-top: 8px;
+  font-size: 1.25rem;
+}
+
+.evidence-card h3 {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+.evidence-meta,
+.evidence-source-grid {
+  display: grid;
+  margin: 22px 0 0;
+  border-top: 1px solid #cbd3d9;
+  border-bottom: 1px solid #cbd3d9;
+}
+
+.evidence-meta {
+  grid-template-columns: 1.5fr 1fr 1fr 1.35fr;
+}
+
+.evidence-source-grid {
+  grid-template-columns: 1.25fr 1fr 1.65fr;
+}
+
+.evidence-meta > div,
+.evidence-source-grid > div {
+  min-height: 88px;
+  padding: 18px;
+  border-right: 1px solid #cbd3d9;
+}
+
+.evidence-meta > div:last-child,
+.evidence-source-grid > div:last-child {
+  border-right: 0;
+}
+
+.evidence-meta dd,
+.evidence-source-grid strong {
+  overflow-wrap: anywhere;
+}
+
+.evidence-source-grid strong {
+  display: block;
+  margin-top: 8px;
+  color: #151719;
+  font-size: 0.92rem;
+}
+
+.evidence-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.evidence-panel {
+  min-height: 190px;
+  padding: 18px;
+  border: 1px solid #cbd3d9;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.evidence-panel strong {
+  display: block;
+  margin-top: 10px;
+  color: #151719;
+  overflow-wrap: anywhere;
+}
+
+.evidence-panel p {
+  margin-top: 12px;
+  color: #313940;
+}
+
+.evidence-panel em {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 26px;
+  margin-top: 14px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f3dfbd;
+  color: #6f4304;
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.evidence-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.evidence-detail-grid > section,
+.evidence-non-claims {
+  padding: 22px 0;
+  border-top: 1px solid #cbd3d9;
+  border-bottom: 1px solid #cbd3d9;
+}
+
+.evidence-list,
+.replay-link-list,
+.evidence-non-claims ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evidence-list li,
+.replay-link-list li,
+.evidence-non-claims li {
+  padding: 12px 14px;
+  border: 1px solid #cbd3d9;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #313940;
+  overflow-wrap: anywhere;
+}
+
+.replay-link-list strong {
+  color: #151719;
+}
+
+.replay-link-list span,
+.decision-pill {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 26px;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e6eef0;
+  color: #21484d;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.replay-link-list p {
+  margin-top: 10px;
+}
+
+.decision-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #cbd3d9;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.decision-box strong {
+  color: #151719;
+  overflow-wrap: anywhere;
+}
+
+.decision-pill--continue_testing {
+  background: #f3dfbd;
+  color: #6f4304;
+}
+
 .visual-replay {
   padding: 40px 0 0;
 }
@@ -783,6 +975,10 @@ pre {
 }
 @media (max-width: 860px) {
   .status-band,
+  .evidence-meta,
+  .evidence-source-grid,
+  .evidence-panel-grid,
+  .evidence-detail-grid,
   .logic-meta,
   .proof-flow,
   .dataset-meta,
@@ -792,6 +988,8 @@ pre {
   }
 
   .status-band > div,
+  .evidence-meta > div,
+  .evidence-source-grid > div,
   .logic-meta > div,
   .proof-flow > div,
   .dataset-meta > div {
@@ -801,6 +999,8 @@ pre {
   }
 
   .status-band > div:last-child,
+  .evidence-meta > div:last-child,
+  .evidence-source-grid > div:last-child,
   .logic-meta > div:last-child,
   .proof-flow > div:last-child,
   .dataset-meta > div:last-child {
@@ -817,6 +1017,7 @@ pre {
     padding-top: 24px;
   }
 
+  .evidence-card-header,
   .logic-factory-header,
   .dataset-studio-header,
   .bridge-smoke-header,
@@ -824,6 +1025,7 @@ pre {
     grid-template-columns: 1fr;
   }
 
+  .evidence-card-header,
   .logic-factory-header,
   .dataset-studio-header,
   .bridge-smoke-header {

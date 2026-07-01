@@ -261,6 +261,126 @@ const visualReplayProof = {
     "Intrabar first-hit order remains unknown for OHLC-only synthetic bars."
   ]
 };
+const evidenceCardProof = {
+  milestone: "M5 EvidenceCard Proof",
+  ticket: "WB-T005",
+  evidence_card_id: "evidencecard.m5.synthetic.breakout.v1",
+  title: "Synthetic breakout EvidenceCard fixture",
+  schema_version: "m5.evidencecard.fixture.v1",
+  authority_status: "SYNTHETIC_ONLY",
+  decision_state: "CONTINUE_TESTING",
+  audit_status: "READY_FOR_AUDIT",
+  execution_status: "NOT_RUN_PLACEHOLDER_ONLY",
+  candidate: {
+    id: "logiccard.m3.synthetic.valid.breakout.v1",
+    title: "Synthetic two-bar close breakout fixture",
+    logic_card_ref: "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+    compiled_spec_ref: "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+    test_plan_ref: "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json"
+  },
+  dataset: {
+    id: "nullforge-m2-synthetic-ohlcv-tiny",
+    manifest_ref: "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+    capability_map_ref: "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+    boundary: "Synthetic fixture only; no ES.zip, ES-derived rows, private data, or broker/live data."
+  },
+  panels: [
+    {
+      label: "Sample size",
+      value: "5 synthetic replay bars",
+      state: "No real trades or engine runs",
+      gate: "No statistical inference"
+    },
+    {
+      label: "Metrics",
+      value: "Traceability complete",
+      state: "Contract demonstration only",
+      gate: "No performance metrics"
+    },
+    {
+      label: "Nulls and baselines",
+      value: "Declared, not executed",
+      state: "Required controls visible",
+      gate: "Promotion blocked"
+    },
+    {
+      label: "Ablations",
+      value: "Remove volume condition",
+      state: "Declared, not executed",
+      gate: "Promotion blocked"
+    },
+    {
+      label: "Replay links",
+      value: "ReplayCard + RenderState",
+      state: "Explanatory only",
+      gate: "Not aggregate evidence"
+    },
+    {
+      label: "Failures",
+      value: "Missing real run",
+      state: "Missing real aggregate metrics",
+      gate: "Continue testing only"
+    },
+    {
+      label: "Limitations",
+      value: "Synthetic-only data basis",
+      state: "OHLC ambiguity remains",
+      gate: "No market-edge claim"
+    },
+    {
+      label: "Audit decision",
+      value: "READY_FOR_AUDIT",
+      state: "CONTINUE_TESTING",
+      gate: "M6 paused"
+    }
+  ],
+  source_artifacts: [
+    "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+    "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+    "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+    "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+    "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json",
+    "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+    "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+    "fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json"
+  ],
+  replay_links: [
+    {
+      label: "ReplayCard",
+      path: "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+      scope: "EXPLANATORY_ONLY"
+    },
+    {
+      label: "RenderState",
+      path: "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+      scope: "EXPLANATORY_ONLY"
+    }
+  ],
+  blocked_actions: [
+    "PROMOTE_FOR_NEXT_TEST",
+    "claim market edge",
+    "claim financial advice safety",
+    "start M6",
+    "release/export/share as product evidence"
+  ],
+  limitations: [
+    "Real ResearchCore Engine run artifact is missing and not authorized.",
+    "Nulls, baselines, and ablations are declared but not executed.",
+    "Metrics are display/contract fields only, not performance evidence.",
+    "Visual Replay explains one synthetic episode and is not aggregate evidence.",
+    "This viewer is static and does not read fixture files at runtime."
+  ],
+  non_claims: [
+    "audit card, not marketing card",
+    "not market-edge proof",
+    "not financial advice",
+    "not a real ResearchCore Engine run",
+    "not a real backtest",
+    "not product validation",
+    "not release readiness",
+    "not M6 authorization"
+  ]
+};
 const boundaries = [
   "Only one temporary DA-T004 bridge command is implemented: engine.cli_help_smoke.",
   "The command uses fixed app-owned arguments for python -m research_core.cli --help inside .venv-qa-t005.",
@@ -268,6 +388,7 @@ const boundaries = [
   "The DatasetCapabilityMap panel is static M2 proof metadata copied from the audited DCM-T002 output; it does not read files, import datasets, call the bridge, or request permissions.",
   "The Logic Factory panel is static M3 proof metadata copied from audited LF-T001 through LF-T005 artifacts; it does not read files, execute compiler logic, execute TestPlans, call the bridge, or request permissions.",
   "The Visual Replay panel is static M4 proof metadata copied from audited synthetic render-state fixtures; it does not read files, render runtime charts, import data, call the bridge, or request permissions.",
+  "The EvidenceCard panel is static M5 proof metadata copied from the synthetic EC-T003 fixture; it does not read files, run validation, call the bridge, or promote evidence.",
   "Artifact metadata is display-only from the bridge response; no artifact files are created, scanned, read, or mutated.",
   "No dataset import, broker/live, AI/model, signing, updater, telemetry, cloud, network, public release, or financial advice behavior is implemented."
 ];
@@ -293,10 +414,10 @@ export function App() {
   return (
     <main className="shell">
       <section className="masthead" aria-labelledby="nullforge-title">
-        <p className="ticket">WB-T004</p>
-        <h1 id="nullforge-title">NullForge visual replay proof</h1>
+        <p className="ticket">WB-T005</p>
+        <h1 id="nullforge-title">NullForge EvidenceCard proof</h1>
         <p className="summary">
-          Local Tauri shell with static DatasetCapabilityMap, Logic Factory, and Visual Replay proof surfaces plus one bounded ResearchCore Engine help-smoke.
+          Local Tauri shell with static EvidenceCard, Visual Replay, Logic Factory, and DatasetCapabilityMap proof surfaces plus one bounded ResearchCore Engine help-smoke.
         </p>
       </section>
 
@@ -314,11 +435,135 @@ export function App() {
           <strong>M4 render-state fixture</strong>
         </div>
         <div>
+          <span className="label">EvidenceCard</span>
+          <strong>M5 synthetic card</strong>
+        </div>
+        <div>
           <span className="label">Bridge</span>
           <strong>engine.cli_help_smoke</strong>
         </div>
       </section>
 
+      <section className="evidence-card" aria-labelledby="evidence-card-title">
+        <div className="evidence-card-header">
+          <div>
+            <span className="label">M5 proof</span>
+            <h2 id="evidence-card-title">EvidenceCard synthetic fixture</h2>
+          </div>
+          <p>
+            Static read-only display of a synthetic audit card with visible traceability, controls, limitations, and decision state.
+          </p>
+        </div>
+
+        <dl className="evidence-meta" aria-label="EvidenceCard metadata">
+          <div>
+            <dt>EvidenceCard</dt>
+            <dd>{evidenceCardProof.evidence_card_id}</dd>
+          </div>
+          <div>
+            <dt>Authority</dt>
+            <dd>{evidenceCardProof.authority_status}</dd>
+          </div>
+          <div>
+            <dt>Decision</dt>
+            <dd>{evidenceCardProof.decision_state}</dd>
+          </div>
+          <div>
+            <dt>Execution</dt>
+            <dd>{evidenceCardProof.execution_status}</dd>
+          </div>
+        </dl>
+
+        <div className="evidence-source-grid" aria-label="EvidenceCard source summary">
+          <div>
+            <span className="label">Candidate</span>
+            <strong>{evidenceCardProof.candidate.id}</strong>
+          </div>
+          <div>
+            <span className="label">Dataset</span>
+            <strong>{evidenceCardProof.dataset.id}</strong>
+          </div>
+          <div>
+            <span className="label">Fixture</span>
+            <strong>fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json</strong>
+          </div>
+        </div>
+
+        <div className="evidence-panel-grid" aria-label="EvidenceCard required panels">
+          {evidenceCardProof.panels.map((panel) => (
+            <article className="evidence-panel" key={panel.label}>
+              <span className="label">{panel.label}</span>
+              <strong>{panel.value}</strong>
+              <p>{panel.state}</p>
+              <em>{panel.gate}</em>
+            </article>
+          ))}
+        </div>
+
+        <div className="evidence-detail-grid">
+          <section aria-labelledby="evidence-sources-title">
+            <span className="label">Traceability</span>
+            <h3 id="evidence-sources-title">Source artifacts</h3>
+            <ul className="evidence-list">
+              {evidenceCardProof.source_artifacts.map((artifact) => (
+                <li key={artifact}>{artifact}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="evidence-replay-title">
+            <span className="label">Replay links</span>
+            <h3 id="evidence-replay-title">Explanatory only</h3>
+            <ul className="replay-link-list">
+              {evidenceCardProof.replay_links.map((link) => (
+                <li key={link.label}>
+                  <strong>{link.label}</strong>
+                  <span>{link.scope}</span>
+                  <p>{link.path}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <div className="evidence-detail-grid">
+          <section aria-labelledby="evidence-limitations-title">
+            <span className="label">Limitations</span>
+            <h3 id="evidence-limitations-title">Blocked claims and gaps</h3>
+            <ul className="evidence-list">
+              {evidenceCardProof.limitations.map((limitation) => (
+                <li key={limitation}>{limitation}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="evidence-decision-title">
+            <span className="label">Decision state</span>
+            <h3 id="evidence-decision-title">Continue testing only</h3>
+            <div className="decision-box">
+              <strong>{evidenceCardProof.audit_status}</strong>
+              <span className={`decision-pill decision-pill--${evidenceCardProof.decision_state.toLowerCase()}`}>
+                {evidenceCardProof.decision_state}
+              </span>
+            </div>
+            <ul className="evidence-list">
+              {evidenceCardProof.blocked_actions.map((action) => (
+                <li key={action}>{action}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section className="evidence-non-claims" aria-labelledby="evidence-non-claims-title">
+          <span className="label">Non-claims</span>
+          <h3 id="evidence-non-claims-title">Audit card boundaries</h3>
+          <ul>
+            {evidenceCardProof.non_claims.map((claim) => (
+              <li key={claim}>{claim}</li>
+            ))}
+          </ul>
+        </section>
+      </section>
       <section className="visual-replay" aria-labelledby="visual-replay-title">
         <div className="visual-replay-header">
           <div>
