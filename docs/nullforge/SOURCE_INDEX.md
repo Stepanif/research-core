@@ -1,8 +1,8 @@
 # NullForge Source Index
 
-Date: `2026-06-30`
+Date: `2026-07-01`
 
-Active phase: `M4_HUMAN_GATE_RECORDED_M5_PACKAGE_GENERATION_ONLY`
+Active phase: `M5_AUDIT_PASS_HUMAN_GATE_PENDING`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T006 M4 human gate acceptance; M5 package generation only authorized and M5 implementation paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T006 M4 human gate acceptance; lists M2, M3, and M4 proof artifacts with M5 package generation only authorized. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T007 M5 audit PASS; human gate pending and M6 paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T007 M5 audit PASS; lists M2, M3, M4, and M5 proof artifacts with M6 paused. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -400,9 +400,9 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [NullForge Desktop pnpm Workspace Settings](../../apps/nullforge-desktop/pnpm-workspace.yaml) | App-local pnpm 11 build-script approval settings. | DA-T003-RESUME repair file; approves only `esbuild` for Vite dependency installation and does not create a root workspace. |
 | [NullForge Desktop TypeScript Config](../../apps/nullforge-desktop/tsconfig.json) | App-local TypeScript config. | DA-T003-RESUME scaffold file. |
 | [NullForge Desktop Vite Config](../../apps/nullforge-desktop/vite.config.ts) | App-local Vite config. | DA-T003-RESUME scaffold file; Vite dev server is loopback only and ignores Tauri generated/build outputs. |
-| [NullForge Desktop React App](../../apps/nullforge-desktop/src/App.tsx) | DA-T004 bridge-smoke UI plus WB-T001 artifact metadata display plus WB-T002 static DCM display plus WB-T003 static Logic Factory proof display plus WB-T004 static Visual Replay proof display. | Adds exactly one user-triggered `engine.cli_help_smoke` invoke action, bounded result display, read-only `result.artifacts` display, static read-only DatasetCapabilityMap display for the synthetic fixture, static read-only Logic Factory proof display, and static read-only Visual Replay proof display; no file read/import, workspace, sidecar, bridge expansion, dataset runtime import, compiler execution, TestPlan execution, replay runtime execution, network, telemetry, public release, broker/live, AI/model, or financial advice behavior. |
+| [NullForge Desktop React App](../../apps/nullforge-desktop/src/App.tsx) | DA-T004 bridge-smoke UI plus WB-T001 artifact metadata display plus WB-T002 static DCM display plus WB-T003 static Logic Factory proof display plus WB-T004 static Visual Replay proof display plus WB-T005 static EvidenceCard proof display. | Adds exactly one user-triggered `engine.cli_help_smoke` invoke action, bounded result display, read-only `result.artifacts` display, static read-only DatasetCapabilityMap display, static read-only Logic Factory proof display, static read-only Visual Replay proof display, and static read-only EvidenceCard proof display; no file read/import, workspace, sidecar, bridge expansion, dataset runtime import, compiler execution, TestPlan execution, replay runtime execution, EvidenceCard runtime validation, network, telemetry, public release, broker/live, AI/model, or financial advice behavior. |
 | [NullForge Desktop React Main](../../apps/nullforge-desktop/src/main.tsx) | React mount entrypoint. | DA-T003-RESUME scaffold file. |
-| [NullForge Desktop Styles](../../apps/nullforge-desktop/src/styles.css) | DA-T004 bridge-smoke UI, WB-T001 artifact metadata styling, WB-T002 static DCM display styling, WB-T003 static Logic Factory proof styling, and WB-T004 static Visual Replay proof styling. | Styles bounded read-only proof surfaces while preserving app-local UI scope; no runtime authority. |
+| [NullForge Desktop Styles](../../apps/nullforge-desktop/src/styles.css) | DA-T004 bridge-smoke UI, WB-T001 artifact metadata styling, WB-T002 static DCM display styling, WB-T003 static Logic Factory proof styling, WB-T004 static Visual Replay proof styling, and WB-T005 static EvidenceCard proof styling. | Styles bounded read-only proof surfaces while preserving app-local UI scope; no runtime authority. |
 | [NullForge Desktop Cargo Manifest](../../apps/nullforge-desktop/src-tauri/Cargo.toml) | App-local Rust/Tauri manifest. | DA-T004 adds only app-local `serde` for bounded bridge response serialization; no root Cargo manifest exists. |
 | [NullForge Desktop Cargo Lock](../../apps/nullforge-desktop/src-tauri/Cargo.lock) | App-local resolved Rust package graph. | DA-T004 app-local dependency artifact; no root Cargo lockfile. |
 | [NullForge Desktop Tauri Build Script](../../apps/nullforge-desktop/src-tauri/build.rs) | Tauri build script. | DA-T003-RESUME scaffold file; default Tauri build behavior requires a Windows ICO file for launch smoke. |
@@ -435,6 +435,33 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [MB-T006 Human Gate Decision](../../reports/nullforge/MB-T006/HUMAN_GATE_DECISION.md) | Human decision accepting M4 audit PASS and authorizing M5 package generation only. | Human gate record; M5 implementation paused. |
 | [MB-T006 Human Gate Closeout Report](../../reports/nullforge/MB-T006/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M4 narrow closeout and M5 package-generation-only authorization. |
 | [MB-T006 Human Gate Test Results](../../reports/nullforge/MB-T006/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M5 implementation commands. |
+
+## M5 EvidenceCard proof artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M5 EvidenceCard Contract](evidence/EVIDENCECARD_CONTRACT.md) | EvidenceCard object/field contract and required field model. | M5 audit PASS source; contract proof only, not runtime evidence. |
+| [M5 Evidence Traceability And Required Panels](evidence/EVIDENCE_TRACEABILITY_AND_REQUIRED_PANELS.md) | Required traceability questions and visible EvidenceCard panels. | M5 audit PASS source; docs-only policy. |
+| [M5 Source Artifact Boundary](evidence/SOURCE_ARTIFACT_BOUNDARY.md) | Source authority classes and placeholder rules. | M5 audit PASS source; docs-only policy. |
+| [M5 Synthetic EvidenceCard Fixture](../../fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json) | EC-T003 synthetic EvidenceCard fixture. | M5 audit PASS source; synthetic fixture only, no real engine run. |
+| [M5 Synthetic EvidenceCard Manifest](../../fixtures/nullforge/m5/evidence_cards/MANIFEST.json) | EC-T003 fixture manifest. | M5 audit PASS source; synthetic-only manifest. |
+| [M5 Decision Gating](evidence/EVIDENCECARD_DECISION_GATING.md) | Decision states, promotion blockers, and non-claim copy. | M5 audit PASS source; docs-only policy. |
+| [M5 Validation Dry Run](evidence/EVIDENCECARD_VALIDATION_DRY_RUN.md) | Documentation-level validation dry-run. | M5 audit PASS source; no runtime validation, no user validation. |
+| [M5 Interpretation Checklist](evidence/EVIDENCECARD_INTERPRETATION_CHECKLIST.md) | Future first-user interpretation checklist. | M5 audit PASS source; checklist only, no actual user/product validation. |
+| [M5 Synthetic EvidenceCard Fixture Note](milestones/M5/M5_SYNTHETIC_EVIDENCECARD_FIXTURE.md) | Milestone note for EC-T003 fixture. | M5 audit PASS source; synthetic fixture summary. |
+| [M5 Decision And Non-Claim Copy](milestones/M5/M5_DECISION_AND_NON_CLAIM_COPY.md) | Milestone note for EC-T004 decision/copy policy. | M5 audit PASS source. |
+| [M5 Validation Dry Run Note](milestones/M5/M5_VALIDATION_DRY_RUN.md) | Milestone note for EC-T005 validation dry-run. | M5 audit PASS source. |
+| [M5 Handoff](milestones/M5/M5_HANDOFF.md) | MB-T007 M5 closeout handoff. | Audit PASS; human gate pending; M6 paused. |
+| [M5 Acceptance](milestones/M5/M5_ACCEPTANCE.md) | M5 audit acceptance summary pending human gate. | Audit PASS; human gate pending. |
+| [M5 Evidence Matrix](milestones/M5/M5_EVIDENCE_MATRIX.md) | M5 proof and non-proof matrix. | M5 audit PASS source; narrow synthetic EvidenceCard proof only. |
+| [M5 Limitations And Non-Claims](milestones/M5/M5_LIMITATIONS_AND_NON_CLAIMS.md) | M5 limitation and downstream gate record. | Active limitation record; M6 paused. |
+| [EC-T001 Audit](../../audits/nullforge/EC-T001/AUDIT_REPORT.md) | EC-T001 audit. | PASS. |
+| [EC-T002 Audit](../../audits/nullforge/EC-T002/AUDIT_REPORT.md) | EC-T002 audit. | PASS. |
+| [EC-T003 Audit](../../audits/nullforge/EC-T003/AUDIT_REPORT.md) | EC-T003 audit. | PASS. |
+| [EC-T004 Audit](../../audits/nullforge/EC-T004/AUDIT_REPORT.md) | EC-T004 audit. | PASS. |
+| [EC-T005 Audit](../../audits/nullforge/EC-T005/AUDIT_REPORT.md) | EC-T005 audit. | PASS. |
+| [WB-T005 Audit](../../audits/nullforge/WB-T005/AUDIT_REPORT.md) | WB-T005 audit. | PASS. |
+| [MB-T007 Audit](../../audits/nullforge/MB-T007/AUDIT_REPORT.md) | MB-T007 audit. | PASS; human gate pending. |
 
 ## Incoming package inputs
 
@@ -484,5 +511,6 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS and human acceptance. |
 | `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS and human acceptance; M4 later completed with MB-T006 audit PASS pending human gate. |
 | `M4` Visual Replay Proof | Narrow synthetic Visual Replay proof milestone. | Human accepted by MB-T006 gate record. |
-| `M5` EvidenceCard Proof | Future milestone. | Package generation only authorized after M4 human gate; implementation paused pending package review and separate execution authorization. |
+| `M5` EvidenceCard Proof | Narrow synthetic EvidenceCard proof milestone. | MB-T007 audit PASS; human gate pending. |
+| `M6` Package/Release Readiness | Future package/release-readiness milestone, if separately authorized. | Paused pending human review of M5 audit PASS and separate explicit authorization. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
