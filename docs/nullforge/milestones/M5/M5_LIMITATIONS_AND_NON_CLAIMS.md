@@ -2,7 +2,7 @@
 
 Date: 2026-07-01
 Milestone: M5 - EvidenceCard Proof
-Status: M5_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M5_HUMAN_GATE_RECORDED
 
 ## Limitations
 
@@ -38,8 +38,8 @@ M5 does not prove:
 - sidecar behavior;
 - Tauri permission expansion;
 - dependency/package readiness;
-- M6 package generation or implementation readiness.
+- M6 implementation readiness.
 
 ## Gates That Remain Closed
 
-M6 package generation, M6 implementation, release/export/share work, push/merge/release/tag work, real data import, ES-derived fixture work, private/raw data handling, broker/live behavior, AI/model activation, bridge expansion, sidecar expansion, Tauri permission expansion, and dependency changes remain closed pending separate human authorization.
+M6 Windows Packaging Spike package generation only is authorized. M6 implementation, release/export/share work, push/merge/release/tag work, real data import, ES-derived fixture work, private/raw data handling, broker/live behavior, AI/model activation, bridge expansion, sidecar expansion, Tauri permission expansion, and dependency changes remain closed pending package review and separate explicit execution authorization.

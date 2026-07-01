@@ -2,7 +2,7 @@
 
 Date: `2026-07-01`
 
-Active phase: `M5_AUDIT_PASS_HUMAN_GATE_PENDING`
+Active phase: `M5_HUMAN_GATE_RECORDED`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T007 M5 audit PASS; human gate pending and M6 paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T007 M5 audit PASS; lists M2, M3, M4, and M5 proof artifacts with M6 paused. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T007 M5 human gate acceptance; M6 package generation only authorized and M6 implementation paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T007 M5 human gate acceptance; lists M2, M3, M4, and M5 proof artifacts with M6 package generation only authorized. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -451,17 +451,20 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M5 Synthetic EvidenceCard Fixture Note](milestones/M5/M5_SYNTHETIC_EVIDENCECARD_FIXTURE.md) | Milestone note for EC-T003 fixture. | M5 audit PASS source; synthetic fixture summary. |
 | [M5 Decision And Non-Claim Copy](milestones/M5/M5_DECISION_AND_NON_CLAIM_COPY.md) | Milestone note for EC-T004 decision/copy policy. | M5 audit PASS source. |
 | [M5 Validation Dry Run Note](milestones/M5/M5_VALIDATION_DRY_RUN.md) | Milestone note for EC-T005 validation dry-run. | M5 audit PASS source. |
-| [M5 Handoff](milestones/M5/M5_HANDOFF.md) | MB-T007 M5 closeout handoff. | Audit PASS; human gate pending; M6 paused. |
-| [M5 Acceptance](milestones/M5/M5_ACCEPTANCE.md) | M5 audit acceptance summary pending human gate. | Audit PASS; human gate pending. |
+| [M5 Handoff](milestones/M5/M5_HANDOFF.md) | MB-T007 M5 closeout handoff. | Human accepted; M6 package generation only authorized and M6 implementation paused. |
+| [M5 Acceptance](milestones/M5/M5_ACCEPTANCE.md) | M5 audit and human acceptance summary. | Human accepted as narrow synthetic EvidenceCard proof; M6 package generation only authorized. |
 | [M5 Evidence Matrix](milestones/M5/M5_EVIDENCE_MATRIX.md) | M5 proof and non-proof matrix. | M5 audit PASS source; narrow synthetic EvidenceCard proof only. |
-| [M5 Limitations And Non-Claims](milestones/M5/M5_LIMITATIONS_AND_NON_CLAIMS.md) | M5 limitation and downstream gate record. | Active limitation record; M6 paused. |
+| [M5 Limitations And Non-Claims](milestones/M5/M5_LIMITATIONS_AND_NON_CLAIMS.md) | M5 limitation and downstream gate record. | Active limitation record; M6 implementation paused and M6 package review required before execution authorization. |
 | [EC-T001 Audit](../../audits/nullforge/EC-T001/AUDIT_REPORT.md) | EC-T001 audit. | PASS. |
 | [EC-T002 Audit](../../audits/nullforge/EC-T002/AUDIT_REPORT.md) | EC-T002 audit. | PASS. |
 | [EC-T003 Audit](../../audits/nullforge/EC-T003/AUDIT_REPORT.md) | EC-T003 audit. | PASS. |
 | [EC-T004 Audit](../../audits/nullforge/EC-T004/AUDIT_REPORT.md) | EC-T004 audit. | PASS. |
 | [EC-T005 Audit](../../audits/nullforge/EC-T005/AUDIT_REPORT.md) | EC-T005 audit. | PASS. |
 | [WB-T005 Audit](../../audits/nullforge/WB-T005/AUDIT_REPORT.md) | WB-T005 audit. | PASS. |
-| [MB-T007 Audit](../../audits/nullforge/MB-T007/AUDIT_REPORT.md) | MB-T007 audit. | PASS; human gate pending. |
+| [MB-T007 Audit](../../audits/nullforge/MB-T007/AUDIT_REPORT.md) | MB-T007 audit. | PASS; human accepted. |
+| [MB-T007 Human Gate Decision](../../reports/nullforge/MB-T007/HUMAN_GATE_DECISION.md) | Human decision accepting M5 audit PASS and authorizing M6 package generation only. | Human gate record; M6 implementation paused. |
+| [MB-T007 Human Gate Closeout Report](../../reports/nullforge/MB-T007/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M5 narrow closeout and M6 package-generation-only authorization. |
+| [MB-T007 Human Gate Test Results](../../reports/nullforge/MB-T007/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M6 implementation commands. |
 
 ## Incoming package inputs
 
@@ -511,6 +514,6 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS and human acceptance. |
 | `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS and human acceptance; M4 later completed with MB-T006 audit PASS pending human gate. |
 | `M4` Visual Replay Proof | Narrow synthetic Visual Replay proof milestone. | Human accepted by MB-T006 gate record. |
-| `M5` EvidenceCard Proof | Narrow synthetic EvidenceCard proof milestone. | MB-T007 audit PASS; human gate pending. |
-| `M6` Package/Release Readiness | Future package/release-readiness milestone, if separately authorized. | Paused pending human review of M5 audit PASS and separate explicit authorization. |
+| `M5` EvidenceCard Proof | Narrow synthetic EvidenceCard proof milestone. | MB-T007 audit PASS accepted by human gate. |
+| `M6` Windows Packaging Spike | Future Windows Packaging Spike package. | Package generation only authorized after M5 human gate; implementation paused pending package review and separate explicit execution authorization. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |

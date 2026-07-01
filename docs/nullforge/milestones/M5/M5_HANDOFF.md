@@ -2,13 +2,13 @@
 
 Date: 2026-07-01
 Milestone: M5 - EvidenceCard Proof
-Status: M5_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M5_HUMAN_GATE_RECORDED
 Branch: task/M5-evidencecard-proof
 Base branch/source: task/M4-visual-replay-proof at 3648e90
 
 ## Handoff Summary
 
-M5 completed the authorized EvidenceCard proof sequence with synthetic fixtures only. The M5 audit result is `PASS`; human gate review is pending.
+M5 completed the authorized EvidenceCard proof sequence with synthetic fixtures only. The M5 audit result is `PASS` and is accepted by the human gate.
 
 M5 proves only this path:
 
@@ -38,7 +38,7 @@ EvidenceCard contract
 
 M5 closeout verdict: PASS.
 
-Human gate pending. M6 package generation, implementation, public release, export/share, push, merge, release, and tag work remain paused unless a later explicit human authorization block is provided.
+Human gate recorded. M6 Windows Packaging Spike package generation only is authorized. M6 implementation, public release, export/share, push, merge, release, and tag work remain paused unless a later explicit human execution authorization block is provided after package review.
 
 ## Authority And Data Boundaries
 
@@ -51,8 +51,17 @@ Human gate pending. M6 package generation, implementation, public release, expor
 - Viewer status: static read-only display only; no runtime file reads.
 - Bridge/sidecar/Tauri status: no expansion.
 - Dependency status: no dependency or package-manager change.
-- M6 status: paused.
+- M6 status: package generation only authorized; implementation paused pending package review and separate explicit execution authorization.
 
 ## Next Step
 
-Human review of M5 audit PASS. M6 package generation remains held pending a separate explicit human authorization.
+Return to ChatGPT for M6 Windows Packaging Spike package generation only. Do not run M6 implementation until package review passes and a separate explicit execution authorization is provided.
+
+## Human Gate Result
+
+- ACCEPT_M5_AUDIT_PASS: YES
+- CLOSE_M5_AS_SYNTHETIC_EVIDENCECARD_PROOF: YES
+- AUTHORIZE_M6_WINDOWS_PACKAGING_SPIKE_PACKAGE_GENERATION_ONLY: YES
+- DO_NOT_AUTHORIZE_M6_IMPLEMENTATION_EXECUTION_YET: YES
+
+M5 is human accepted only as a narrow synthetic EvidenceCard proof. M5 does not prove real ResearchCore Engine execution, real aggregate evidence, market edge, trading validity, financial advice safety, product validation, user validation, release readiness, export/share readiness, or M6 readiness. WB-T005 has source/build proof only; no screenshot-level UI proof or button-click proof was captured.
