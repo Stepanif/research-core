@@ -1,0 +1,250 @@
+{
+  "evidence_card_id": "evidencecard.m5.synthetic.breakout.v1",
+  "schema_version": "m5.evidencecard.fixture.v1",
+  "title": "Synthetic breakout EvidenceCard fixture",
+  "created_at": "2026-07-01",
+  "milestone": "M5 EvidenceCard Proof",
+  "ticket_ref": "EC-T003",
+  "authority": {
+    "status": "SYNTHETIC_ONLY",
+    "non_authoritative": true,
+    "audit_card_not_marketing_card": true,
+    "real_researchcore_engine_run": false,
+    "real_backtest": false,
+    "real_aggregate_evidence": false,
+    "market_edge_claim": false,
+    "financial_advice_claim": false,
+    "product_readiness_claim": false,
+    "release_readiness_claim": false,
+    "m6_authorized": false
+  },
+  "candidate_id": "logiccard.m3.synthetic.valid.breakout.v1",
+  "candidate_title": "Synthetic two-bar close breakout fixture",
+  "logic_card_ref": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+  "compiled_spec_ref": "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+  "test_plan_ref": "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+  "candidate_status": "COMPILED_DRY_RUN_READY_REFERENCE_ONLY",
+  "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+  "dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+  "dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+  "dataset_scope": "SYNTHETIC_FIXTURE_ONLY",
+  "data_boundary": {
+    "real_market_data_used": false,
+    "es_zip_imported": false,
+    "es_derived_rows_used": false,
+    "private_data_used": false,
+    "broker_or_live_data_used": false,
+    "notes": [
+      "synthetic fixture only",
+      "not data-license proof",
+      "not full ES.zip support",
+      "not private data handling"
+    ]
+  },
+  "test_intent": "Summarize the prior synthetic breakout proof chain as an EvidenceCard fixture without executing ResearchCore Engine behavior.",
+  "run_artifact_refs": [
+    {
+      "artifact_id": "run.placeholder.m5.synthetic.breakout.v1",
+      "artifact_type": "DECLARED_PLACEHOLDER",
+      "path": null,
+      "status": "MISSING_NOT_RUN",
+      "reason": "M5 does not authorize a real ResearchCore Engine run or real backtest."
+    }
+  ],
+  "execution_status": "NOT_RUN_PLACEHOLDER_ONLY",
+  "known_missing_artifacts": [
+    "real ResearchCore Engine run artifact",
+    "real backtest report",
+    "real aggregate metrics",
+    "executed null comparison report",
+    "executed ablation report"
+  ],
+  "sample_size": {
+    "status": "SYNTHETIC_FIXTURE_ONLY",
+    "synthetic_replay_bars": 5,
+    "real_trades": 0,
+    "real_engine_runs": 0,
+    "notes": [
+      "sample size is display-only for the synthetic replay fixture",
+      "no statistical inference is supported"
+    ]
+  },
+  "primary_metric": {
+    "metric_id": "fixture_traceability_complete",
+    "value": true,
+    "status": "CONTRACT_DEMONSTRATION_ONLY",
+    "not_performance_metric": true
+  },
+  "secondary_metrics": [
+    {
+      "metric_id": "synthetic_replay_link_count",
+      "value": 2,
+      "status": "DISPLAY_REFERENCE_ONLY"
+    },
+    {
+      "metric_id": "real_engine_metric_count",
+      "value": 0,
+      "status": "NOT_RUN"
+    }
+  ],
+  "metric_status": "NO_REAL_PERFORMANCE_METRICS",
+  "metric_limitations": [
+    "no profit, loss, drawdown, win rate, Sharpe, expectancy, or live metric is present",
+    "metrics cannot be used as market-edge evidence",
+    "metrics cannot be used as financial advice"
+  ],
+  "baseline_refs": [
+    {
+      "baseline_id": "baseline.placeholder.m5.synthetic.naive_hold.v1",
+      "status": "DECLARED_PLACEHOLDER_NOT_EXECUTED",
+      "path": null
+    }
+  ],
+  "null_refs": [
+    {
+      "null_id": "null.m3.synthetic.direction_flip.v1",
+      "status": "DECLARED_REQUIRED_NOT_EXECUTED",
+      "source_ref": "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json"
+    },
+    {
+      "null_id": "null.m3.synthetic.delayed_entry.v1",
+      "status": "DECLARED_REQUIRED_NOT_EXECUTED",
+      "source_ref": "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json"
+    }
+  ],
+  "null_status": "DECLARED_NOT_EXECUTED",
+  "baseline_status": "PLACEHOLDER_NOT_EXECUTED",
+  "missing_control_notes": [
+    "nulls and baselines are visible but not executed",
+    "promotion language is blocked"
+  ],
+  "ablation_refs": [
+    {
+      "ablation_id": "ablation.m3.synthetic.remove_volume.v1",
+      "status": "DECLARED_REQUIRED_NOT_EXECUTED",
+      "source_ref": "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json"
+    }
+  ],
+  "ablation_status": "DECLARED_NOT_EXECUTED",
+  "component_coverage": [
+    "close breakout condition",
+    "volume confirmation condition"
+  ],
+  "missing_ablation_notes": [
+    "required ablation is declared but not executed",
+    "promotion language is blocked"
+  ],
+  "visual_replay_refs": [
+    {
+      "artifact_id": "replaycard.m4.synthetic.breakout.v1",
+      "path": "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+      "scope": "EXPLANATORY_ONLY"
+    },
+    {
+      "artifact_id": "renderstate.m4.synthetic.breakout.v1",
+      "path": "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+      "scope": "EXPLANATORY_ONLY"
+    }
+  ],
+  "replay_scope": "Visual Replay links are explanatory examples only and not aggregate evidence.",
+  "replay_limitations": [
+    "OHLC-only bars do not prove exact intrabar first-hit order",
+    "Visual Replay is not EvidenceCard and not market-edge proof"
+  ],
+  "failure_modes": [
+    "missing real engine run",
+    "missing executed nulls",
+    "missing executed ablations",
+    "missing real aggregate metrics",
+    "synthetic-only data basis"
+  ],
+  "limitation_refs": [
+    "docs/nullforge/evidence/EVIDENCECARD_CONTRACT.md",
+    "docs/nullforge/evidence/EVIDENCE_TRACEABILITY_AND_REQUIRED_PANELS.md",
+    "docs/nullforge/evidence/SOURCE_ARTIFACT_BOUNDARY.md",
+    "docs/nullforge/visual_replay/INTRABAR_AMBIGUITY_AND_OVERLAY_POLICY.md"
+  ],
+  "non_claims": [
+    "audit card, not marketing card",
+    "not market-edge proof",
+    "not financial advice",
+    "not a real ResearchCore Engine run",
+    "not a real backtest",
+    "not real aggregate evidence",
+    "not product validation",
+    "not release readiness",
+    "not M6 packaging readiness"
+  ],
+  "forbidden_claims": [
+    "profitability",
+    "strategy validity",
+    "financial advice",
+    "public release readiness",
+    "live trading readiness",
+    "data-license clearance"
+  ],
+  "audit_status": "READY_FOR_AUDIT",
+  "decision_state": "CONTINUE_TESTING",
+  "decision_rationale": "Synthetic traceability is represented, but real execution, aggregate metrics, nulls, baselines, and ablations are absent or placeholder-only.",
+  "allowed_next_actions": [
+    "audit this synthetic EvidenceCard fixture",
+    "continue bounded M5 validation and viewer work",
+    "record M5 closeout after all M5 ticket audits"
+  ],
+  "blocked_actions": [
+    "PROMOTE_FOR_NEXT_TEST",
+    "claim market edge",
+    "claim financial advice safety",
+    "start M6",
+    "release/export/share as product evidence"
+  ],
+  "human_gate_required": true,
+  "source_artifacts": [
+    {
+      "path": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "DRY_RUN_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "DRY_RUN_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "DECLARED_CONTROLS_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "EXPLANATORY_REPLAY_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+      "authority_class": "CANONICAL_REPO_SOURCE",
+      "status": "EXPLANATORY_RENDER_REFERENCE_ONLY"
+    },
+    {
+      "path": null,
+      "authority_class": "DECLARED_PLACEHOLDER",
+      "status": "REAL_RUN_ARTIFACT_MISSING_NOT_RUN"
+    }
+  ],
+  "source_artifact_status": "TRACEABLE_WITH_PLACEHOLDERS",
+  "traceability_notes": [
+    "all concrete sources are repo-local synthetic prior-proof artifacts",
+    "run artifacts are declared placeholders",
+    "missing executed controls block promotion language"
+  ]
+}

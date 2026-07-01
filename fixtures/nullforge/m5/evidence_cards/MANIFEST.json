@@ -1,0 +1,56 @@
+{
+  "manifest_version": "m5.evidencecard.fixture_manifest.v1",
+  "ticket": "EC-T003",
+  "created_at": "2026-07-01",
+  "scope": "SYNTHETIC_EVIDENCECARD_FIXTURE_ONLY",
+  "fixtures": [
+    {
+      "fixture_id": "evidencecard.m5.synthetic.breakout.v1",
+      "path": "fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json",
+      "schema_version": "m5.evidencecard.fixture.v1",
+      "status": "SYNTHETIC_ONLY",
+      "non_authoritative": true,
+      "source_chain": [
+        "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+        "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+        "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+        "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+        "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json",
+        "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+        "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json"
+      ],
+      "run_artifacts": "DECLARED_PLACEHOLDER_ONLY",
+      "promotion_language_allowed": false
+    }
+  ],
+  "data_boundary": {
+    "real_market_data_used": false,
+    "es_zip_imported": false,
+    "es_derived_rows_used": false,
+    "private_data_used": false,
+    "broker_or_live_data_used": false
+  },
+  "non_claims": [
+    "not market-edge proof",
+    "not financial advice",
+    "not a real ResearchCore Engine run",
+    "not a real backtest",
+    "not real aggregate evidence",
+    "not product validation",
+    "not release readiness",
+    "not M6 packaging readiness"
+  ],
+  "forbidden_scope_preserved": [
+    "no ES.zip import",
+    "no private/raw data",
+    "no ES-derived fixtures",
+    "no bridge expansion",
+    "no sidecar expansion",
+    "no Tauri permission expansion",
+    "no dependency change",
+    "no AI/model activation",
+    "no broker/live behavior",
+    "no export/share/release work",
+    "M6 remains paused"
+  ]
+}
