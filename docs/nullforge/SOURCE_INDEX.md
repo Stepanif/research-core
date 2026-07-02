@@ -1,8 +1,8 @@
 # NullForge Source Index
 
-Date: `2026-07-01`
+Date: `2026-07-02`
 
-Active phase: `M6_AUDIT_PASS_HUMAN_GATE_PENDING`
+Active phase: `M6_HUMAN_GATE_RECORDED`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T008 M6 audit PASS; M6 human gate pending and M7/MVP integration paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T008 M6 audit PASS; lists M2, M3, M4, M5, and M6 proof artifacts with M7/MVP integration paused. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T008 M6 human gate; M6 human accepted and M7 implementation paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T008 M6 human gate; lists M2, M3, M4, M5, and M6 proof artifacts with M7 package generation only authorized and implementation paused. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -479,18 +479,21 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M6 Sidecar Process Packaging Decision](packaging/SIDECAR_PROCESS_PACKAGING_DECISION.md) | Sidecar/process packaging decision and no-expansion boundary. | M6 audit PASS source; no sidecar/process expansion. |
 | [M6 Packaging Evidence Manifest](packaging/PACKAGING_EVIDENCE_MANIFEST.md) | M6 packaging evidence manifest. | M6 audit PASS source; documentation evidence only. |
 | [M6 Desktop Return ZIP Contract](packaging/DESKTOP_RETURN_ZIP_CONTRACT.md) | Local Desktop return ZIP contents and exclusions. | M6 audit PASS source; not release artifact. |
-| [M6 Owner Handoff Runbook](packaging/OWNER_HANDOFF_RUNBOOK.md) | Owner review and human-gate handoff runbook. | M6 audit PASS source; M7 paused. |
-| [M6 Handoff](milestones/M6/M6_HANDOFF.md) | MB-T008 M6 closeout handoff. | Audit PASS; human gate pending; M7 paused. |
-| [M6 Acceptance](milestones/M6/M6_ACCEPTANCE.md) | M6 audit acceptance summary pending human gate. | Audit PASS; human gate pending. |
+| [M6 Owner Handoff Runbook](packaging/OWNER_HANDOFF_RUNBOOK.md) | Owner review and human-gate handoff runbook. | M6 audit PASS source; M7 implementation paused. |
+| [M6 Handoff](milestones/M6/M6_HANDOFF.md) | MB-T008 M6 closeout handoff. | Audit PASS; human accepted; M7 package generation only authorized and implementation paused. |
+| [M6 Acceptance](milestones/M6/M6_ACCEPTANCE.md) | M6 audit and human acceptance summary. | Audit PASS; human accepted. |
 | [M6 Evidence Matrix](milestones/M6/M6_EVIDENCE_MATRIX.md) | M6 proof and non-proof matrix. | M6 audit PASS source; packaging/readiness boundary only. |
-| [M6 Limitations And Non-Claims](milestones/M6/M6_LIMITATIONS_AND_NON_CLAIMS.md) | M6 limitation and downstream gate record. | Active limitation record; M7 paused. |
+| [M6 Limitations And Non-Claims](milestones/M6/M6_LIMITATIONS_AND_NON_CLAIMS.md) | M6 limitation and downstream gate record. | Active limitation record; M7 package generation only authorized and implementation paused. |
 | [PKG-T001 Audit](../../audits/nullforge/PKG-T001/AUDIT_REPORT.md) | PKG-T001 audit. | PASS. |
 | [PKG-T002 Audit](../../audits/nullforge/PKG-T002/AUDIT_REPORT.md) | PKG-T002 audit. | PASS. |
 | [PKG-T003 Audit](../../audits/nullforge/PKG-T003/AUDIT_REPORT.md) | PKG-T003 audit. | PASS. |
 | [PKG-T004 Audit](../../audits/nullforge/PKG-T004/AUDIT_REPORT.md) | PKG-T004 audit. | PASS. |
 | [PKG-T005 Audit](../../audits/nullforge/PKG-T005/AUDIT_REPORT.md) | PKG-T005 audit. | PASS. |
 | [PKG-T006 Audit](../../audits/nullforge/PKG-T006/AUDIT_REPORT.md) | PKG-T006 audit. | PASS. |
-| [MB-T008 Audit](../../audits/nullforge/MB-T008/AUDIT_REPORT.md) | MB-T008 audit. | PASS; human gate pending. |
+| [MB-T008 Audit](../../audits/nullforge/MB-T008/AUDIT_REPORT.md) | MB-T008 audit. | PASS; human accepted. |
+| [MB-T008 Human Gate Decision](../../reports/nullforge/MB-T008/HUMAN_GATE_DECISION.md) | Human decision accepting M6 audit PASS and authorizing M7 narrow MVP integration package generation only. | Human gate record; M7 implementation paused. |
+| [MB-T008 Human Gate Closeout Report](../../reports/nullforge/MB-T008/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M6 narrow closeout and M7 implementation hold. |
+| [MB-T008 Human Gate Test Results](../../reports/nullforge/MB-T008/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M7 implementation commands. |
 ## Incoming package inputs
 
 These active inputs are external package sources, not repo-local canonical docs in current M0 status. They are listed in plain text and must not be treated as resolved repo links.
@@ -540,6 +543,6 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS and human acceptance; M4 later completed with MB-T006 audit PASS pending human gate. |
 | `M4` Visual Replay Proof | Narrow synthetic Visual Replay proof milestone. | Human accepted by MB-T006 gate record. |
 | `M5` EvidenceCard Proof | Narrow synthetic EvidenceCard proof milestone. | MB-T007 audit PASS accepted by human gate. |
-| `M6` Windows Packaging Spike | Narrow Windows packaging/readiness boundary milestone. | MB-T008 audit PASS; human gate pending. |
-| `M7` MVP Integration | Future downstream milestone if separately authorized. | Paused pending M6 human acceptance and separate explicit authorization. |
+| `M6` Windows Packaging Spike | Narrow Windows packaging/readiness boundary milestone. | MB-T008 audit PASS accepted by human gate. |
+| `M7` MVP Integration | Future downstream milestone if separately authorized. | Package generation only authorized; implementation paused pending package review and separate explicit execution authorization. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |

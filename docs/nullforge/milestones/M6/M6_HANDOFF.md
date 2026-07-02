@@ -1,14 +1,20 @@
 # M6 Handoff
 
-Date: 2026-07-01
+Date: 2026-07-02
 Milestone: M6 - Windows Packaging Spike
-Status: M6_AUDIT_PASS_HUMAN_GATE_PENDING
+Status: M6_HUMAN_GATE_RECORDED
 Branch: task/M6-windows-packaging-spike
 Base branch/source: task/M5-evidencecard-proof at 9c440ac
 
 ## Handoff Summary
 
-M6 completed the authorized Windows Packaging Spike sequence as a documentation/readiness boundary. The M6 audit result is `PASS`; human gate acceptance is pending.
+M6 completed the authorized Windows Packaging Spike sequence as a documentation/readiness boundary. The M6 audit result is `PASS`; human gate acceptance is recorded.
+
+Human gate decision: `ACCEPT_M6_AUDIT_PASS`; `CLOSE_M6_AS_WINDOWS_PACKAGING_SPIKE_READINESS_BOUNDARY`; `AUTHORIZE_M7_NARROW_MVP_INTEGRATION_PACKAGE_GENERATION_ONLY`; `DO_NOT_AUTHORIZE_M7_IMPLEMENTATION_EXECUTION_YET`.
+
+M6 status: Human accepted as narrow Windows packaging spike / readiness boundary.
+
+M7 status: Package generation only authorized; implementation paused pending package review and separate explicit execution authorization.
 
 M6 proves only this path:
 
@@ -38,7 +44,7 @@ Windows packaging boundary and threat model
 
 ## Closeout Result
 
-M6 closeout verdict: PASS. Human gate is pending.
+M6 closeout verdict: PASS. Human gate is recorded.
 
 ## Authority And Data Boundaries
 
@@ -50,8 +56,8 @@ M6 closeout verdict: PASS. Human gate is pending.
 - Bridge/sidecar status: no bridge command expansion and no sidecar/process expansion.
 - Data status: no private/raw data, ES.zip, ES-derived fixtures, broker/live data, or real market data.
 - Release status: no public release, push, merge, tag, publish, signing, updater, or installer claim.
-- M7 status: paused pending human acceptance and separate explicit authorization.
+- M7 status: package generation only authorized; implementation paused pending package review and separate explicit execution authorization.
 
 ## Next Step
 
-Return to ChatGPT/human for M6 audit PASS review and human gate. Do not start M7/MVP integration unless a later explicit human authorization block is provided.
+Prepare the M7 narrow MVP integration package only if separately scoped. Do not start M7 implementation execution, public release, installer/signing/updater, dependency, permission, bridge, or sidecar work unless a later explicit human authorization block is provided.
