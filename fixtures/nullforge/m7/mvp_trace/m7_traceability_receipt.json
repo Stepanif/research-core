@@ -1,0 +1,102 @@
+{
+  "receipt_id": "m7.traceability_receipt.synthetic_breakout.v1",
+  "receipt_version": "m7.traceability_receipt.v1",
+  "created_by_ticket": "MVP-T004",
+  "trace_manifest_ref": "fixtures/nullforge/m7/mvp_trace/m7_synthetic_end_to_end_trace_manifest.json",
+  "authority_status": "SYNTHETIC_TRACEABILITY_RECEIPT_ONLY",
+  "receipt_status": "TRACEABLE_WITH_NOT_RUN_PLACEHOLDERS",
+  "source_artifacts": [
+    {
+      "path": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+      "milestone": "M2",
+      "status": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+      "milestone": "M3",
+      "status": "HANDWRITTEN_SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+      "milestone": "M3",
+      "status": "DRY_RUN_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+      "milestone": "M3",
+      "status": "DRY_RUN_NOT_EXECUTABLE"
+    },
+    {
+      "path": "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json",
+      "milestone": "M3",
+      "status": "DECLARED_CONTROLS_NOT_EXECUTED"
+    },
+    {
+      "path": "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+      "milestone": "M4",
+      "status": "EXPLANATORY_REPLAY_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+      "milestone": "M4",
+      "status": "EXPLANATORY_RENDER_REFERENCE_ONLY"
+    },
+    {
+      "path": "fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json",
+      "milestone": "M5",
+      "status": "SYNTHETIC_EVIDENCECARD_REFERENCE_ONLY"
+    }
+  ],
+  "missing_or_placeholder_artifacts": [
+    {
+      "artifact": "real ResearchCore Engine run artifact",
+      "status": "MISSING_NOT_RUN",
+      "reason": "M7 does not authorize real engine execution."
+    },
+    {
+      "artifact": "executed null comparison report",
+      "status": "MISSING_NOT_RUN",
+      "reason": "M7 only carries forward declared M3 controls."
+    },
+    {
+      "artifact": "executed ablation report",
+      "status": "MISSING_NOT_RUN",
+      "reason": "M7 only carries forward declared M3 controls."
+    },
+    {
+      "artifact": "owner validation record",
+      "status": "MISSING_NOT_AUTHORIZED",
+      "reason": "M8 owner validation remains paused."
+    }
+  ],
+  "allowed_copy": [
+    "synthetic integration trace",
+    "read-only viewer",
+    "dry-run fixture",
+    "declared controls, not executed",
+    "no real ResearchCore Engine run",
+    "no ES.zip/private data",
+    "M8 paused pending human review and separate authorization"
+  ],
+  "blocked_copy": [
+    "validated by owner",
+    "market edge",
+    "trading valid",
+    "financial advice",
+    "release ready",
+    "private alpha ready",
+    "real evidence",
+    "real backtest",
+    "ES.zip supported",
+    "ResearchCore Engine executed this flow"
+  ],
+  "runtime_boundary": {
+    "file_reads_required": false,
+    "bridge_expansion_required": false,
+    "sidecar_or_process_expansion_required": false,
+    "tauri_permission_expansion_required": false,
+    "workspace_filesystem_expansion_required": false,
+    "dependency_change_required": false,
+    "m8_execution_authorized": false
+  }
+}
