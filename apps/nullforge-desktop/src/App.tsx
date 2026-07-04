@@ -381,7 +381,73 @@ const evidenceCardProof = {
     "not M6 authorization"
   ]
 };
-const boundaries = [
+const mvpIntegrationFlow = {
+  milestone: "M7 Narrow MVP Integration",
+  ticket: "WB-T006",
+  status: "READ_ONLY_SYNTHETIC_FLOW",
+  trace_manifest: "fixtures/nullforge/m7/mvp_trace/m7_synthetic_end_to_end_trace_manifest.json",
+  traceability_receipt: "fixtures/nullforge/m7/mvp_trace/m7_traceability_receipt.json",
+  m8_status: "M8_PAUSED_PENDING_HUMAN_REVIEW_AND_SEPARATE_AUTHORIZATION",
+  steps: [
+    {
+      id: "M2",
+      label: "DatasetCapabilityMap",
+      source: "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+      state: "ACCEPTED_SYNTHETIC_REFERENCE",
+      visible_result: "Capabilities and limitations for the tiny synthetic OHLCV fixture."
+    },
+    {
+      id: "M3",
+      label: "LogicCard and dry-run TestPlan",
+      source: "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+      state: "DRY_RUN_REFERENCE_ONLY",
+      visible_result: "Handwritten candidate, compiled dry-run reference, and declared controls."
+    },
+    {
+      id: "M4",
+      label: "Visual Replay",
+      source: "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+      state: "EXPLANATORY_REPLAY_REFERENCE",
+      visible_result: "One synthetic replay episode with known-at-time and ambiguity notes."
+    },
+    {
+      id: "M5",
+      label: "EvidenceCard",
+      source: "fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json",
+      state: "SYNTHETIC_EVIDENCECARD_REFERENCE",
+      visible_result: "Audit-card fixture showing missing real run, controls, and aggregate evidence."
+    },
+    {
+      id: "M7",
+      label: "Integrated flow",
+      source: "fixtures/nullforge/m7/mvp_trace/m7_synthetic_end_to_end_trace_manifest.json",
+      state: "READ_ONLY_VIEWER",
+      visible_result: "One static product-facing sequence that keeps all no-claim gates visible."
+    }
+  ],
+  receipts: [
+    "TRACEABLE_WITH_NOT_RUN_PLACEHOLDERS",
+    "No real ResearchCore Engine run",
+    "No ES.zip/private data",
+    "No owner validation",
+    "No release readiness"
+  ],
+  blocked_claims: [
+    "market edge",
+    "trading validity",
+    "financial advice",
+    "product validation",
+    "private alpha readiness",
+    "public release readiness"
+  ],
+  runtime_boundaries: [
+    "Static constants only; no fixture file reads at runtime.",
+    "No bridge call is added for the integrated flow.",
+    "No Tauri permission, capability, config, sidecar, process, workspace, filesystem, dependency, or network expansion.",
+    "The existing engine.cli_help_smoke action remains the only bridge command surface.",
+    "M8 owner validation remains paused."
+  ]
+};const boundaries = [
   "Only one temporary DA-T004 bridge command is implemented: engine.cli_help_smoke.",
   "The command uses fixed app-owned arguments for python -m research_core.cli --help inside .venv-qa-t005.",
   "No sidecar, workspace behavior, or structured engine operation exists.",
@@ -414,10 +480,10 @@ export function App() {
   return (
     <main className="shell">
       <section className="masthead" aria-labelledby="nullforge-title">
-        <p className="ticket">WB-T005</p>
-        <h1 id="nullforge-title">NullForge EvidenceCard proof</h1>
+        <p className="ticket">WB-T006</p>
+        <h1 id="nullforge-title">NullForge integrated MVP flow proof</h1>
         <p className="summary">
-          Local Tauri shell with static EvidenceCard, Visual Replay, Logic Factory, and DatasetCapabilityMap proof surfaces plus one bounded ResearchCore Engine help-smoke.
+          Local Tauri shell with one static M7 flow view across the accepted synthetic DatasetCapabilityMap, Logic Factory, Visual Replay, and EvidenceCard proof slices.
         </p>
       </section>
 
@@ -435,13 +501,90 @@ export function App() {
           <strong>M4 render-state fixture</strong>
         </div>
         <div>
-          <span className="label">EvidenceCard</span>
-          <strong>M5 synthetic card</strong>
+          <span className="label">M7</span>
+          <strong>Integrated flow</strong>
         </div>
         <div>
-          <span className="label">Bridge</span>
-          <strong>engine.cli_help_smoke</strong>
+          <span className="label">M8</span>
+          <strong>Paused</strong>
         </div>
+      </section>
+      <section className="mvp-flow" aria-labelledby="mvp-flow-title">
+        <div className="mvp-flow-header">
+          <div>
+            <span className="label">M7 proof</span>
+            <h2 id="mvp-flow-title">Synthetic MVP integration flow</h2>
+          </div>
+          <p>
+            Static read-only sequence linking accepted M2 through M5 proof slices with M7 traceability and M8 hold status visible.
+          </p>
+        </div>
+
+        <dl className="mvp-flow-meta" aria-label="MVP integration metadata">
+          <div>
+            <dt>Milestone</dt>
+            <dd>{mvpIntegrationFlow.milestone}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{mvpIntegrationFlow.status}</dd>
+          </div>
+          <div>
+            <dt>Trace</dt>
+            <dd>{mvpIntegrationFlow.trace_manifest}</dd>
+          </div>
+          <div>
+            <dt>M8</dt>
+            <dd>{mvpIntegrationFlow.m8_status}</dd>
+          </div>
+        </dl>
+
+        <div className="mvp-flow-steps" aria-label="Integrated synthetic flow steps">
+          {mvpIntegrationFlow.steps.map((step) => (
+            <article className="mvp-flow-step" key={step.id}>
+              <div className="mvp-flow-step-header">
+                <span className="flow-step-id">{step.id}</span>
+                <span className="flow-step-state">{step.state}</span>
+              </div>
+              <h3>{step.label}</h3>
+              <p>{step.visible_result}</p>
+              <strong>{step.source}</strong>
+            </article>
+          ))}
+        </div>
+
+        <div className="mvp-flow-detail-grid">
+          <section aria-labelledby="mvp-receipts-title">
+            <span className="label">Receipt</span>
+            <h3 id="mvp-receipts-title">Traceability status</h3>
+            <p className="receipt-source">{mvpIntegrationFlow.traceability_receipt}</p>
+            <ul>
+              {mvpIntegrationFlow.receipts.map((receipt) => (
+                <li key={receipt}>{receipt}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="mvp-blocked-claims-title">
+            <span className="label">Blocked claims</span>
+            <h3 id="mvp-blocked-claims-title">Not proven by M7</h3>
+            <ul>
+              {mvpIntegrationFlow.blocked_claims.map((claim) => (
+                <li key={claim}>{claim}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section className="mvp-runtime-boundaries" aria-labelledby="mvp-runtime-boundaries-title">
+          <span className="label">Runtime boundary</span>
+          <h3 id="mvp-runtime-boundaries-title">No new authority</h3>
+          <ul>
+            {mvpIntegrationFlow.runtime_boundaries.map((boundary) => (
+              <li key={boundary}>{boundary}</li>
+            ))}
+          </ul>
+        </section>
       </section>
 
       <section className="evidence-card" aria-labelledby="evidence-card-title">
