@@ -2,7 +2,7 @@
 
 Date: `2026-07-04`
 
-Active phase: `M7_HUMAN_GATE_RECORDED`
+Active phase: `M8_OWNER_VALIDATION_PROTOCOL_READY_HUMAN_TRIAL_PENDING`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T009 M7 human gate; M7 human accepted and M8 package generation only authorized. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T009 M7 human gate; lists M2-M7 proof artifacts with M8 execution paused. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T010 M8 protocol closeout; M8 owner-validation protocol ready and human trial pending. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T010 M8 protocol closeout; lists M2-M8 proof/protocol artifacts with M9/private alpha paused. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -483,7 +483,7 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M6 Handoff](milestones/M6/M6_HANDOFF.md) | MB-T008 M6 closeout handoff. | Audit PASS; human accepted; M7 later completed with audit PASS and human acceptance. |
 | [M6 Acceptance](milestones/M6/M6_ACCEPTANCE.md) | M6 audit and human acceptance summary. | Audit PASS; human accepted. |
 | [M6 Evidence Matrix](milestones/M6/M6_EVIDENCE_MATRIX.md) | M6 proof and non-proof matrix. | M6 audit PASS source; packaging/readiness boundary only. |
-| [M6 Limitations And Non-Claims](milestones/M6/M6_LIMITATIONS_AND_NON_CLAIMS.md) | M6 limitation and downstream gate record. | Active limitation record; M7 later completed with audit PASS and human acceptance; M8 execution paused. |
+| [M6 Limitations And Non-Claims](milestones/M6/M6_LIMITATIONS_AND_NON_CLAIMS.md) | M6 limitation and downstream gate record. | Active limitation record; M7 later completed with audit PASS and human acceptance; M8 protocol ready / human trial pending. |
 | [PKG-T001 Audit](../../audits/nullforge/PKG-T001/AUDIT_REPORT.md) | PKG-T001 audit. | PASS. |
 | [PKG-T002 Audit](../../audits/nullforge/PKG-T002/AUDIT_REPORT.md) | PKG-T002 audit. | PASS. |
 | [PKG-T003 Audit](../../audits/nullforge/PKG-T003/AUDIT_REPORT.md) | PKG-T003 audit. | PASS. |
@@ -520,8 +520,34 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [WB-T006 Audit](../../audits/nullforge/WB-T006/AUDIT_REPORT.md) | WB-T006 audit. | PASS. |
 | [MVP-T005 Audit](../../audits/nullforge/MVP-T005/AUDIT_REPORT.md) | MVP-T005 audit. | PASS. |
 | [MB-T009 Audit](../../audits/nullforge/MB-T009/AUDIT_REPORT.md) | MB-T009 audit. | PASS; human accepted. |
-| [MB-T009 Human Gate Decision](../../reports/nullforge/MB-T009/HUMAN_GATE_DECISION.md) | Human decision accepting M7 audit PASS and authorizing M8 package generation only. | Human gate record; M8 execution paused. |
+| [MB-T009 Human Gate Decision](../../reports/nullforge/MB-T009/HUMAN_GATE_DECISION.md) | Human decision accepting M7 audit PASS and authorizing M8 package generation only. | Human gate record; M8 later completed protocol setup only; owner trial pending. |
 | [MB-T009 Human Gate Closeout Report](../../reports/nullforge/MB-T009/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M7 narrow closeout and M8 package-generation-only authorization. |
+## M8 Owner Validation Protocol artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8 Owner-Validation Boundary](milestones/M8/M8_OWNER_VALIDATION_BOUNDARY.md) | MVP-T006 owner-validation boundary, protocol scope, and synthetic-vs-real evidence rules. | M8 audit PASS source; protocol boundary only. |
+| [M8 Owner Trial Task Script](milestones/M8/M8_OWNER_TRIAL_TASK_SCRIPT.md) | MVP-T007 later owner-trial task script. | Protocol template only; owner trial not run. |
+| [M8 Observation Log Template](milestones/M8/M8_OBSERVATION_LOG_TEMPLATE.md) | MVP-T007 blank owner observation log template. | Blank template; not owner evidence. |
+| [M8 Friction Taxonomy](milestones/M8/M8_FRICTION_TAXONOMY.md) | MVP-T007 friction categories and severity labels. | Protocol taxonomy only; not product validation. |
+| [M8 Evidence-Capture Receipt](milestones/M8/M8_EVIDENCE_CAPTURE_RECEIPT.md) | MVP-T008 future evidence receipt template. | Blank template; not completed evidence. |
+| [M8 No-Product-Validation Copy Policy](milestones/M8/M8_NO_PRODUCT_VALIDATION_COPY_POLICY.md) | MVP-T008 copy policy blocking claim promotion. | Active non-claim policy. |
+| [M8 Decision Rubric](milestones/M8/M8_DECISION_RUBRIC.md) | MVP-T009 future owner-validation decision rubric. | Rubric only; no owner decision recorded. |
+| [M8 Claim And Risk Update Policy](milestones/M8/M8_CLAIM_RISK_UPDATE_POLICY.md) | MVP-T009 claim/risk update policy. | Policy only; no owner-evidence-based update applied. |
+| [M8 Repair And Continue-Testing Options](milestones/M8/M8_REPAIR_CONTINUE_TESTING_OPTIONS.md) | MVP-T009 future repair and continue-testing choices. | Options only; no owner-result choice selected. |
+| [M8 Private-Alpha Hold Boundary](milestones/M8/M8_PRIVATE_ALPHA_HOLD_BOUNDARY.md) | MVP-T010 private-alpha hold boundary. | M9/private alpha paused and not authorized. |
+| [M8 To M9 Gate Boundary](milestones/M8/M8_M9_GATE_BOUNDARY.md) | MVP-T010 M9 gate boundary. | M9 package generation and execution not authorized. |
+| [M8 Handoff](milestones/M8/M8_HANDOFF.md) | MB-T010 M8 handoff. | Protocol ready; human trial pending. |
+| [M8 Acceptance](milestones/M8/M8_ACCEPTANCE.md) | MB-T010 acceptance summary. | Protocol setup accepted by audit; owner validation not complete. |
+| [M8 Evidence Matrix](milestones/M8/M8_EVIDENCE_MATRIX.md) | MB-T010 proof/non-proof matrix. | Documentation protocol evidence only. |
+| [M8 Limitations And Non-Claims](milestones/M8/M8_LIMITATIONS_AND_NON_CLAIMS.md) | MB-T010 limitations and non-claims. | M9/private alpha paused; no owner/product/release/trading claim. |
+| [MVP-T006 Audit](../../audits/nullforge/MVP-T006/AUDIT_REPORT.md) | MVP-T006 audit. | PASS. |
+| [MVP-T007 Audit](../../audits/nullforge/MVP-T007/AUDIT_REPORT.md) | MVP-T007 audit. | PASS. |
+| [MVP-T008 Audit](../../audits/nullforge/MVP-T008/AUDIT_REPORT.md) | MVP-T008 audit. | PASS. |
+| [MVP-T009 Audit](../../audits/nullforge/MVP-T009/AUDIT_REPORT.md) | MVP-T009 audit. | PASS. |
+| [MVP-T010 Audit](../../audits/nullforge/MVP-T010/AUDIT_REPORT.md) | MVP-T010 audit. | PASS. |
+| [MB-T010 Audit](../../audits/nullforge/MB-T010/AUDIT_REPORT.md) | MB-T010 audit. | PASS; protocol ready / human trial pending. |
+| [MB-T010 Package Review Notes](../../reports/nullforge/MB-T010/PACKAGE_REVIEW_NOTES.md) | Package review notes and authorization carryforward. | Package review PASS; M8 execution authorization block present. |
 ## Incoming package inputs
 
 These active inputs are external package sources, not repo-local canonical docs in current M0 status. They are listed in plain text and must not be treated as resolved repo links.
@@ -573,5 +599,6 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `M5` EvidenceCard Proof | Narrow synthetic EvidenceCard proof milestone. | MB-T007 audit PASS accepted by human gate. |
 | `M6` Windows Packaging Spike | Narrow Windows packaging/readiness boundary milestone. | MB-T008 audit PASS accepted by human gate. |
 | `M7` MVP Integration | Narrow synthetic MVP integration proof. | Audit PASS; human accepted. |
-| `M8` Owner Trial / Validation | Future downstream milestone if separately authorized. | Package generation only authorized; execution paused pending package review and separate explicit authorization. |
+| `M8` Owner Trial / Validation | Owner-validation protocol milestone. | Protocol ready; human trial pending; owner validation not complete. |
+| `M9` Private Alpha | Future downstream milestone if separately authorized. | Paused; package generation, execution, and private alpha not authorized. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
