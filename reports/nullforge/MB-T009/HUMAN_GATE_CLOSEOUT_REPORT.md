@@ -2,18 +2,23 @@
 
 Date: 2026-07-04
 Ticket: MB-T009
-State: M7_AUDIT_PASS_HUMAN_GATE_PENDING
+State: M7_HUMAN_GATE_RECORDED
 
-## Human Gate Trigger
+## Human Gate Decision
 
-M7 audit PASS is ready for human review. This is not a human acceptance decision.
+The human gate accepted M7 audit PASS and closed M7 as a narrow synthetic MVP integration proof.
 
-## Decision Needed Later
+## Recorded Decision
 
-The owner may later choose whether to accept M7 as a narrow synthetic MVP integration proof. Any M8 package generation or execution must be separately authorized.
+```text
+ACCEPT_M7_AUDIT_PASS
+CLOSE_M7_AS_NARROW_SYNTHETIC_MVP_INTEGRATION_PROOF
+AUTHORIZE_M8_OWNER_VALIDATION_PACKAGE_GENERATION_ONLY
+DO_NOT_AUTHORIZE_M8_OWNER_VALIDATION_EXECUTION_YET
+```
 
 ## M8 Status
 
 ```text
-M8_PAUSED_PENDING_HUMAN_REVIEW_AND_SEPARATE_AUTHORIZATION
+M8 package generation only authorized; M8 execution paused pending package review and separate explicit authorization
 ```
