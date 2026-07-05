@@ -1,8 +1,8 @@
 # NullForge Source Index
 
-Date: `2026-07-04`
+Date: `2026-07-05`
 
-Active phase: `M8_OWNER_VALIDATION_PROTOCOL_READY_HUMAN_TRIAL_PENDING`
+Active phase: `M8R_OWNER_RUNNABILITY_AUDIT_PASS_READY_FOR_OWNER_DEV_TRIAL`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T010 M8 protocol closeout; M8 owner-validation protocol ready and human trial pending. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T010 M8 protocol closeout; lists M2-M8 proof/protocol artifacts with M9/private alpha paused. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T011 M8R closeout; owner dev trial ready with dev commands only; no packaged executable; M9/private alpha paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T011 M8R owner-runnability closeout; lists M2-M8R proof/protocol/runnability artifacts with M9/private alpha paused. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -44,6 +44,16 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [Blueprint Volume README](blueprint/volumes/README.md) | Volume folder authority and volume list. | Active PF-T001 source after audit `PASS`. |
 | [Volume Import Manifest](blueprint/volumes/VOLUME_IMPORT_MANIFEST.md) | Imported volume records, hashes, selected entries, and prompt exclusions. | Active PF-T001 source after audit `PASS`. |
 
+## M8R owner-runnability artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8R Owner Runbook](milestones/M8R/M8R_OWNER_RUNBOOK.md) | Owner-local dev app run path and expectations. | Active M8R owner dev-trial source; dev commands only; no packaged executable proof. |
+| [M8R Owner Trial Checklist](milestones/M8R/M8R_OWNER_TRIAL_CHECKLIST.md) | Owner observation checklist for running the dev app and bridge smoke. | Active M8R owner observation template; owner-validation results not recorded. |
+| [M8R Gap Classification](milestones/M8R/M8R_GAP_CLASSIFICATION.md) | Runnability gap classification. | Records `RUNNABLE_WITH_DEV_COMMANDS`, `NO_PACKAGED_EXECUTABLE`, and `M9_NOT_READY`. |
+| [M8R Next Milestone Recommendation](milestones/M8R/M8R_NEXT_MILESTONE_RECOMMENDATION.md) | Evidence-based next action. | Recommends `M8R_PASS_READY_FOR_OWNER_DEV_TRIAL`; M8S conditional only if owner run fails or more proof is separately authorized. |
+| [M8R Handoff](milestones/M8R/M8R_HANDOFF.md) | M8R closeout handoff. | Active MB-T011 handoff; owner dev trial ready, M9/private alpha paused. |
+| [M8R Limitations And Non-Claims](milestones/M8R/M8R_LIMITATIONS_AND_NON_CLAIMS.md) | M8R limitations and claim boundary. | No packaged executable, product validation, private alpha, release, real engine workflow, market-edge, trading-validity, or financial-advice claim. |
 ## Imported volumes
 
 | Volume | Repo-local file | Purpose | Truth status |

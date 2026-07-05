@@ -1,22 +1,22 @@
 # NullForge Current Status
 
-Date: `2026-07-04`
+Date: `2026-07-05`
 
-Active phase: `M8_OWNER_VALIDATION_PROTOCOL_READY_HUMAN_TRIAL_PENDING`
+Active phase: `M8R_OWNER_RUNNABILITY_AUDIT_PASS_READY_FOR_OWNER_DEV_TRIAL`
 
-Active ticket: `MB-T010 M8 owner-validation protocol ready / human trial pending`
+Active ticket: `MB-T011 M8R owner-runnability audit / owner dev trial ready`
 
-State: M8_OWNER_VALIDATION_PROTOCOL_READY_HUMAN_TRIAL_PENDING
+State: M8R_OWNER_RUNNABILITY_AUDIT_PASS_READY_FOR_OWNER_DEV_TRIAL
 
 M7 status: Human accepted as narrow synthetic MVP integration proof.
 
-M8 status: Owner-validation protocol ready; human owner trial pending; owner validation not complete.
+M8 status: Owner-validation protocol remains ready; M8R confirmed a dev-command owner trial path; owner validation not complete.
 
-Owner-trial status: HUMAN_TRIAL_PENDING; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+Owner-trial status: OWNER_DEV_TRIAL_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
 
 M9/private-alpha status: M9_PRIVATE_ALPHA_PAUSED; PRIVATE_ALPHA_NOT_AUTHORIZED.
 
-Next action: Filip may run the M8 owner trial outside this Codex run using the protocol artifacts, or later provide explicit owner-trial evidence recording authorization. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, market-edge claims, financial-advice claims, and product-validation claims remain unauthorized.
+Next action: Filip should run the M8R owner dev trial using `docs/nullforge/milestones/M8R/M8R_OWNER_RUNBOOK.md` and `docs/nullforge/milestones/M8R/M8R_OWNER_TRIAL_CHECKLIST.md`, then send back observations. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, market-edge claims, financial-advice claims, and product-validation claims remain unauthorized.
 
 
 M4 human gate decision recorded: `ACCEPT_M4_AUDIT_PASS`; `CLOSE_M4_AS_VISUAL_REPLAY_PROOF`; `AUTHORIZE_M5_EVIDENCECARD_PROOF_PACKAGE_GENERATION_ONLY`; `DO_NOT_AUTHORIZE_M5_IMPLEMENTATION_EXECUTION_YET`. M4 is human accepted only as a narrow Visual Replay proof.
@@ -25,6 +25,8 @@ M5 human gate decision recorded: `ACCEPT_M5_AUDIT_PASS`; `CLOSE_M5_AS_SYNTHETIC_
 M6 human gate decision recorded: `ACCEPT_M6_AUDIT_PASS`; `CLOSE_M6_AS_WINDOWS_PACKAGING_SPIKE_READINESS_BOUNDARY`; `AUTHORIZE_M7_NARROW_MVP_INTEGRATION_PACKAGE_GENERATION_ONLY`; `DO_NOT_AUTHORIZE_M7_IMPLEMENTATION_EXECUTION_YET`. M6 is human accepted only as a narrow Windows packaging spike / readiness boundary: Windows packaging boundary and threat model, app/engine packaging inventory, generated-output exclusion policy, unsigned local build/readiness command plan, stop-gate checklist, Tauri/dependency/installer/signing/updater gate matrix, sidecar/process no-expansion decision, packaging evidence manifest, Desktop return ZIP contract, owner handoff runbook, and M7 package-generation hold. M6 is docs/readiness only. M6 did not change dependencies, package manifests, lockfiles, Tauri config/capabilities/permissions, bridge commands, sidecar/process behavior, app implementation, engine source, schemas, tests, fixtures, CI, generated outputs, installer/signing/updater/release artifacts, private/raw data, ES.zip, AI/model behavior, broker/live behavior, or M7/MVP integration. M6 does not prove actual Tauri build/package output, public release readiness, installer correctness, signing readiness, updater readiness, release readiness, public distribution, sidecar packaging, bridge expansion, runtime workspace behavior, MVP integration, owner validation, clean-machine customer installability, product validation, legal/trademark clearance, data-license clearance, trading validity, financial advice safety, or M7 readiness. M7 narrow MVP integration package generation was authorized by the M6 human gate; M7 execution was later separately authorized, completed with audit PASS, and human accepted.
 M7 human gate decision recorded: `ACCEPT_M7_AUDIT_PASS`; `CLOSE_M7_AS_NARROW_SYNTHETIC_MVP_INTEGRATION_PROOF`; `AUTHORIZE_M8_OWNER_VALIDATION_PACKAGE_GENERATION_ONLY`; `DO_NOT_AUTHORIZE_M8_OWNER_VALIDATION_EXECUTION_YET`. M7 is human accepted only as a narrow synthetic MVP integration proof: integration boundary and user-flow contract, synthetic M2-M5 trace manifest, integration state model and handoff statuses, traceability receipt and no-claim copy policy, static read-only integrated MVP flow viewer, owner-trial readiness checklist, and M8 validation hold boundary. M7 does not prove real ResearchCore Engine execution, real aggregate evidence, real dataset import, ES.zip/private-data handling, market edge, trading validity, financial advice safety, product validation, owner validation, release readiness, installer/signing/updater readiness, private alpha readiness, or M8 execution readiness. M8 execution was later authorized after package review for protocol setup only.
 M8 completed as owner-validation protocol ready with human trial pending. M8 created owner-validation boundary, owner trial task script, blank observation log template, friction taxonomy, evidence-capture receipt template, no-product-validation copy policy, decision rubric, claim/risk update policy, repair/continue-testing options, private-alpha hold boundary, and M9 gate boundary. M8 does not record owner-trial evidence, complete owner validation, prove product validation, authorize M9/private alpha, authorize release, prove real engine execution, prove real data import, or promote market-edge, trading-validity, financial-advice, private-alpha, release, installer/signing/updater, legal/trademark, or data-license claims.
+M8R completed as an owner-runnability audit and bounded runbook/helper repair. M8R verified a dev-command owner run path for the existing NullForge Tauri desktop app, recorded frontend build PASS, observed
+ullforge-desktop.exe during bounded 	auri dev, confirmed the static M7 flow viewer and existing ngine.cli_help_smoke button by source, added owner runbook/checklist/helper artifacts, and classified the current state as ready for owner dev trial. M8R does not prove a packaged executable, installer/signing/updater, owner-validation results, product validation, private alpha, release readiness, real ResearchCore Engine workflow execution, real data import, market edge, trading validity, or financial advice.
 ## Status Summary
 
 MB-T002 is complete with fresh audit `PASS` and human acceptance recorded in `reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md`. M1 is closed only as a narrow desktop bridge proof: project-local ResearchCore CLI-help readiness, minimal app-local Windows/Tauri shell scaffold, process-level launch evidence, one fixed temporary dev-only bridge command `engine.cli_help_smoke`, and one read-only display of bridge-returned `result.artifacts`. The closeout preserves DA-T003 as a historical `HOLD`, treats DA-T003-RESUME as the separate resumed scaffold proof, and classifies DA-T004/WB-T001 as narrow first-bridge/read-only-result proof. MB-T002 does not create new proof, does not rerun app/build/runtime commands, does not start M2, and does not promote broader product/release/data/trading/legal claims.
