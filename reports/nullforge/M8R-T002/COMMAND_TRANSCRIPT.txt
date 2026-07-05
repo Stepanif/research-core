@@ -1,0 +1,80 @@
+M8R-T002 Command Transcript
+Date: 2026-07-05
+
+Command:
+  pnpm --dir apps/nullforge-desktop build
+
+Exit code:
+  0
+
+Sanitized output excerpt:
+  $ tsc --noEmit && vite build
+  vite v7.3.5 building client environment for production...
+  transforming...
+  31 modules transformed.
+  rendering chunks...
+  computing gzip size...
+  dist/index.html                 0.39 kB | gzip:  0.27 kB
+  dist/assets/index-CUXFMdaI.css 16.26 kB | gzip:  2.94 kB
+  dist/assets/index-BJmlMfmv.js  223.65 kB | gzip: 67.71 kB
+  built in 628ms
+
+Command:
+  pnpm --dir apps/nullforge-desktop tauri --version
+
+Exit code:
+  0
+
+Output:
+  tauri-cli 2.11.2
+  $ tauri "--version"
+
+Command:
+  pnpm --dir apps/nullforge-desktop tauri dev
+
+Execution mode:
+  Bounded process-level smoke through PowerShell Start-Process with stdout/stderr capture.
+
+Log dir:
+  C:\Users\Filip\AppData\Local\Temp\m8r_tauri_dev_20260705_010053
+
+Process observation:
+  Parent PID: 11868
+  Parent exited before cleanup: False
+  nullforge-desktop process observed: YES
+  Observed PID: 29928
+  Observed path: C:\Users\Filip\Desktop\Repos\research-core\apps\nullforge-desktop\src-tauri\target\debug\nullforge-desktop.exe
+
+Cleanup:
+  STOPPED_NULLFORGE_PID=29928
+  STOPPED_PARENT_PID=11868
+
+Stdout excerpt:
+  VITE v7.3.5 ready in 285 ms
+  Local: http://127.0.0.1:1420/
+  [ELIFECYCLE] Command failed with exit code 4294967295.
+
+Stderr excerpt:
+  $ tauri "dev"
+  Running BeforeDevCommand (`pnpm dev`)
+  $ vite --host 127.0.0.1
+  Running DevCommand (`cargo run --no-default-features --color always --`)
+  Info Watching C:\Users\Filip\Desktop\Repos\research-core\apps\nullforge-desktop\src-tauri for changes...
+  Compiling nullforge-desktop v0.0.0 (C:\Users\Filip\Desktop\Repos\research-core\apps\nullforge-desktop\src-tauri)
+  Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.58s
+  Running `target\debug\nullforge-desktop.exe`
+  error: process didn't exit successfully: `target\debug\nullforge-desktop.exe` (exit code: 0xffffffff)
+
+Wrapper warning:
+  Cannot overwrite variable PID because it is read-only or constant.
+
+Follow-up process checks:
+  Get-Process -Name nullforge-desktop -ErrorAction SilentlyContinue
+  Result: no process returned.
+
+  Get-CimInstance Win32_Process filtered for app-local nullforge/tauri/vite command lines
+  Result: no remaining app-local process except the query process itself.
+
+Git status after checks:
+  git status --short --untracked-files=all
+  Result: clean.
