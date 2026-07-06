@@ -29,3 +29,9 @@ This ledger records accepted and pending NullForge source-of-truth decisions. Ac
 | Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
 |---|---|---|---|---|---|---|
 | `NF-D0010` | `2026-07-06` | Owner UI review ready | Close M8S as a bounded evidence-first workbench UI repair with low-glare default theme, theme selector, Evidence Operating System layout, guided placeholders, and preserved proof boundaries; owner validation results remain unrecorded and no packaged executable is proven. | [M8S Handoff](milestones/M8S/M8S_HANDOFF.md), [MB-T012 audit report](../../audits/nullforge/MB-T012/AUDIT_REPORT.md), [M8S Theme System](milestones/M8S/M8S_THEME_SYSTEM.md), [M8S Owner UI Review Checklist](milestones/M8S/M8S_OWNER_UI_REVIEW_CHECKLIST.md) | Human-gated repair if owner UI review finds run, layout, readability, theme, or boundary defects. | `MB-T012`, owner UI review |
+
+## M8T Ledger Addendum
+
+| Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
+|---|---|---|---|---|---|---|
+| `NF-D0011` | `2026-07-06` | Owner product UI review ready | Close M8T as a bounded workbench shell/navigation and visual polish repair: the side rail now controls focused pages, the low-glare theme system is preserved, and proof boundaries remain visible; owner validation results remain unrecorded and no packaged executable is proven. | [M8T Handoff](milestones/M8T/M8T_HANDOFF.md), [MB-T013 audit report](../../audits/nullforge/MB-T013/AUDIT_REPORT.md), [M8T Owner UI Review Checklist](milestones/M8T/M8T_OWNER_UI_REVIEW_CHECKLIST.md) | Human-gated repair if owner UI review finds navigation, readability, production-value, theme, or boundary defects. | `MB-T013`, owner product UI review |

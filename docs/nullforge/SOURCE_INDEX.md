@@ -624,3 +624,14 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8S Owner UI Review Checklist](milestones/M8S/M8S_OWNER_UI_REVIEW_CHECKLIST.md) | Owner visual review checklist for the repaired dev app. | Owner review template only; owner validation results not recorded. |
 | [M8S Visual Proof Not Captured](milestones/M8S/VISUAL_PROOF_NOT_CAPTURED.md) | Records why Codex screenshot proof was not captured. | Browser backend unavailable; owner visual review required. |
 | [MB-T012 Audit](../../audits/nullforge/MB-T012/AUDIT_REPORT.md) | M8S closeout audit. | PASS. |
+
+## M8T Product-Grade Workbench Shell Navigation artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8T Handoff](milestones/M8T/M8T_HANDOFF.md) | M8T closeout handoff and owner product UI review state. | Active M8T source; UI shell/navigation repair only; no packaged executable or product-validation claim. |
+| [M8T Owner UI Review Checklist](milestones/M8T/M8T_OWNER_UI_REVIEW_CHECKLIST.md) | Owner checklist for reviewing navigation, focused pages, production feel, theme, boundaries, and bridge smoke. | Owner review template only; owner validation results not recorded. |
+| [M8T Limitations And Non-Claims](milestones/M8T/M8T_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8T Milestone Brief](../../milestones/M8T-product-grade-ui-shell/MILESTONE_BRIEF.md) | M8T owner feedback and bounded scope. | Milestone source; no broad app build authorization. |
+| [M8T Acceptance](../../milestones/M8T-product-grade-ui-shell/ACCEPTANCE.md) | Acceptance criteria for page navigation, theme, boundaries, and build/scan closeout. | Milestone acceptance source. |
+| [MB-T013 Audit](../../audits/nullforge/MB-T013/AUDIT_REPORT.md) | M8T closeout audit. | PASS after checks at closeout. |

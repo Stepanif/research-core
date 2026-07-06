@@ -2,6 +2,26 @@
 
 Date: `2026-07-06`
 
+Active phase: `M8T_PASS_READY_FOR_OWNER_PRODUCT_UI_REVIEW`
+
+Active ticket: `MB-T013 M8T product-grade workbench shell closeout`
+
+State: M8T_PASS_READY_FOR_OWNER_PRODUCT_UI_REVIEW pending final commit, return ZIP, and owner launch.
+
+M8T status: Completed as a bounded Product-Grade Workbench Shell Navigation + UI Polish milestone. The current dev app now uses page-state navigation for Workbench Home, Dataset Studio, Logic Factory, Visual Replay, Evidence Cards, Engine Bridge, and Package / Readiness. The repair addresses the owner M8S feedback that the app felt like one giant backend/dev page and needed separate page surfaces from the side panel.
+
+Theme status: Low-glare slate remains the default non-white theme; Amber desk and Graphite remain selectable using React state, CSS variables, and localStorage only.
+
+Owner-review status: OWNER_PRODUCT_UI_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Next action: Filip should review the M8T dev app using `docs/nullforge/milestones/M8T/M8T_OWNER_UI_REVIEW_CHECKLIST.md` and the existing dev path `pnpm --dir apps/nullforge-desktop build` then `pnpm --dir apps/nullforge-desktop tauri dev`. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---# NullForge Current Status
+
+Date: `2026-07-06`
+
 Active phase: `M8S_PASS_READY_FOR_OWNER_UI_REVIEW`
 
 Active ticket: `MB-T012 M8S evidence-first workbench UI repair closeout`
