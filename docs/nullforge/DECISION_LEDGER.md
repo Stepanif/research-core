@@ -23,3 +23,9 @@ This ledger records accepted and pending NullForge source-of-truth decisions. Ac
 - Accepted entries above do not authorize implementation code.
 - Pending ADR entries are placeholders for downstream decision work and must not be cited as completed architecture decisions.
 - ResearchCore Engine docs remain authoritative for current engine behavior until a later audited decision explicitly changes that boundary.
+
+## M8S Ledger Addendum
+
+| Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
+|---|---|---|---|---|---|---|
+| `NF-D0010` | `2026-07-06` | Owner UI review ready | Close M8S as a bounded evidence-first workbench UI repair with low-glare default theme, theme selector, Evidence Operating System layout, guided placeholders, and preserved proof boundaries; owner validation results remain unrecorded and no packaged executable is proven. | [M8S Handoff](milestones/M8S/M8S_HANDOFF.md), [MB-T012 audit report](../../audits/nullforge/MB-T012/AUDIT_REPORT.md), [M8S Theme System](milestones/M8S/M8S_THEME_SYSTEM.md), [M8S Owner UI Review Checklist](milestones/M8S/M8S_OWNER_UI_REVIEW_CHECKLIST.md) | Human-gated repair if owner UI review finds run, layout, readability, theme, or boundary defects. | `MB-T012`, owner UI review |

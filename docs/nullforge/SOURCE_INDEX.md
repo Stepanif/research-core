@@ -612,3 +612,15 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `M8` Owner Trial / Validation | Owner-validation protocol milestone. | Protocol ready; human trial pending; owner validation not complete. |
 | `M9` Private Alpha | Future downstream milestone if separately authorized. | Paused; package generation, execution, and private alpha not authorized. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
+
+## M8S Evidence-First Workbench UI Repair artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8S Handoff](milestones/M8S/M8S_HANDOFF.md) | M8S closeout handoff and owner UI review state. | Active M8S source; UI repair only; no packaged executable or product validation claim. |
+| [M8S Theme System](milestones/M8S/M8S_THEME_SYSTEM.md) | Theme token and selector implementation summary. | Active M8S source; React/CSS/localStorage only; no dependency or Tauri permission change. |
+| [M8S Evidence Matrix](milestones/M8S/M8S_EVIDENCE_MATRIX.md) | M8S proof/non-proof matrix. | Build proof and localhost proof recorded; screenshot visual proof not captured by Codex. |
+| [M8S Limitations And Non-Claims](milestones/M8S/M8S_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8S Owner UI Review Checklist](milestones/M8S/M8S_OWNER_UI_REVIEW_CHECKLIST.md) | Owner visual review checklist for the repaired dev app. | Owner review template only; owner validation results not recorded. |
+| [M8S Visual Proof Not Captured](milestones/M8S/VISUAL_PROOF_NOT_CAPTURED.md) | Records why Codex screenshot proof was not captured. | Browser backend unavailable; owner visual review required. |
+| [MB-T012 Audit](../../audits/nullforge/MB-T012/AUDIT_REPORT.md) | M8S closeout audit. | PASS. |

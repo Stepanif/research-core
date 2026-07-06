@@ -1,5 +1,26 @@
 # NullForge Current Status
 
+Date: `2026-07-06`
+
+Active phase: `M8S_PASS_READY_FOR_OWNER_UI_REVIEW`
+
+Active ticket: `MB-T012 M8S evidence-first workbench UI repair closeout`
+
+State: M8S_PASS_READY_FOR_OWNER_UI_REVIEW
+
+M8S status: Completed as a bounded Evidence-First Workbench UI Repair + Theme System milestone. The current dev app now uses a low-glare non-white default, has a theme selector implemented with existing React/CSS/localStorage only, presents an Evidence Operating System / Local Desktop Workbench structure, and keeps guided placeholders and proof boundaries visible.
+
+Owner-trial status: OWNER_UI_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Visual proof status: VISUAL_PROOF_NOT_CAPTURED_BY_CODEX; Browser backend unavailable in this session; owner visual review checklist added.
+
+Next action: Filip should run the owner UI review using `docs/nullforge/milestones/M8S/M8S_OWNER_UI_REVIEW_CHECKLIST.md` and the existing dev path `pnpm --dir apps/nullforge-desktop build` then `pnpm --dir apps/nullforge-desktop tauri dev`. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---
+# NullForge Current Status
+
 Date: `2026-07-05`
 
 Active phase: `M8R_OWNER_RUNNABILITY_AUDIT_PASS_READY_FOR_OWNER_DEV_TRIAL`
