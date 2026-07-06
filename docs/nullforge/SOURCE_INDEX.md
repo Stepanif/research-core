@@ -659,3 +659,17 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8V Milestone Brief](../../milestones/M8V-customer-facing-product-shell/MILESTONE_BRIEF.md) | M8V owner feedback and bounded scope. | Milestone source; no functional expansion authorization. |
 | [M8V Acceptance](../../milestones/M8V-customer-facing-product-shell/ACCEPTANCE.md) | Acceptance criteria for customer-facing copy, page model, empty states, diagnostics separation, theme, build, scans, and return ZIP. | Milestone acceptance source. |
 | [MB-T015 Audit](../../audits/nullforge/MB-T015/AUDIT_REPORT.md) | M8V closeout audit. | PASS after checks at closeout. |
+
+
+## M8W Visual System Page Surface artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8W Handoff](milestones/M8W/M8W_HANDOFF.md) | M8W closeout handoff and owner visual system review state. | Active M8W source; UI-only visual/page-surface work; no packaged executable or product-validation claim. |
+| [M8W Owner Visual System Review Checklist](milestones/M8W/M8W_OWNER_VISUAL_SYSTEM_REVIEW_CHECKLIST.md) | Owner checklist for reviewing the visual system, focused pages, no-fake-data surfaces, theme, and engine check. | Owner review template only; owner validation results not recorded. |
+| [M8W Limitations And Non-Claims](milestones/M8W/M8W_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8W App Copy Scan](milestones/M8W/M8W_APP_COPY_SCAN.md) | Required app-source internal-label, unsafe-claim, and fake-preview content scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8W Design Direction Summary](milestones/M8W/M8W_DESIGN_DIRECTION_SUMMARY.md) | Records how preview direction was translated without fake data. | Design-memory interpretation record; written specs governed implementation. |
+| [M8W Milestone Brief](../../milestones/M8W-visual-system-page-surfaces/MILESTONE_BRIEF.md) | M8W owner feedback, extracted pack context, and bounded scope. | Milestone source; no functional expansion authorization. |
+| [M8W Acceptance](../../milestones/M8W-visual-system-page-surfaces/ACCEPTANCE.md) | Acceptance criteria for visual system, page surfaces, theme, scans, build, ZIP, and launch. | Milestone acceptance source. |
+| [MB-T016 Audit](../../audits/nullforge/MB-T016/AUDIT_REPORT.md) | M8W closeout audit. | PASS after app-source scans and build. |

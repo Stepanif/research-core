@@ -2,6 +2,28 @@
 
 Date: 2026-07-06
 
+Active phase: M8W_PASS_READY_FOR_OWNER_VISUAL_SYSTEM_REVIEW
+
+Active ticket: MB-T016 M8W visual system page surface closeout
+
+State: M8W_PASS_READY_FOR_OWNER_VISUAL_SYSTEM_REVIEW pending final commit, return ZIP, and owner launch.
+
+M8W status: Completed as a bounded Visual Direction Lock + No-Fake-Data Page Surface Spec implementation. The current local dev app keeps focused Home, Data, Logic, Replay, Evidence, Engine, and Readiness pages, upgrades the visual system toward a premium low-glare intelligence workbench, and avoids fake metrics, fake providers, internal surface labels, or expanded capability claims.
+
+Theme status: Low-glare slate remains the default non-white theme; Amber desk and Graphite remain selectable using React state, CSS variables, and localStorage only.
+
+Owner-review status: OWNER_VISUAL_SYSTEM_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Next action: Filip should review the M8W dev app using docs/nullforge/milestones/M8W/M8W_OWNER_VISUAL_SYSTEM_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---
+
+# NullForge Current Status
+
+Date: 2026-07-06
+
 Active phase: M8V_PASS_READY_FOR_OWNER_CUSTOMER_GRADE_UI_REVIEW
 
 Active ticket: MB-T015 M8V customer-facing product shell closeout

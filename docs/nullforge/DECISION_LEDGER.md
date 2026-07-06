@@ -47,3 +47,10 @@ This ledger records accepted and pending NullForge source-of-truth decisions. Ac
 | Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
 |---|---|---|---|---|---|---|
 | NF-D0013 | 2026-07-06 | Owner customer-grade UI review ready | Close M8V as a bounded customer-facing product shell hardening repair: internal milestone/ticket/demo language is removed from the app surface, product-facing pages and readiness states are used, the engine check places command details in diagnostics, and low-glare theme behavior is preserved; owner validation results remain unrecorded and no packaged executable is proven. | [M8V Handoff](milestones/M8V/M8V_HANDOFF.md), [MB-T015 audit report](../../audits/nullforge/MB-T015/AUDIT_REPORT.md), [M8V Owner Customer-Grade UI Review Checklist](milestones/M8V/M8V_OWNER_CUSTOMER_GRADE_UI_REVIEW_CHECKLIST.md) | Human-gated repair if owner UI review finds remaining internal labels, weak customer-grade feel, readability, navigation, theme, diagnostics, or boundary defects. | MB-T015, owner customer-grade UI review |
+
+
+## M8W Ledger Addendum
+
+| Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
+|---|---|---|---|---|---|---|
+| NF-D0014 | 2026-07-06 | Owner visual system review ready | Close M8W as a bounded visual system and no-fake-data page surface implementation: the app shell uses a premium low-glare workbench direction, focused pages, honest empty states, a Research Profile, preserved theme selector, and the existing constrained engine check only; owner validation results remain unrecorded and no packaged executable is proven. | [M8W Handoff](milestones/M8W/M8W_HANDOFF.md), [MB-T016 audit report](../../audits/nullforge/MB-T016/AUDIT_REPORT.md), [M8W Owner Visual System Review Checklist](milestones/M8W/M8W_OWNER_VISUAL_SYSTEM_REVIEW_CHECKLIST.md) | Human-gated repair if owner UI review finds visual quality, copy, page-surface, theme, no-fake-data, or boundary defects. | MB-T016, owner visual system review |
