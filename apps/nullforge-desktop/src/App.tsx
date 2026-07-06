@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 type BridgeStatus = "OK" | "ERROR" | "TIMEOUT" | "BLOCKED";
 type ThemeId = "slate" | "amber" | "graphite";
-type PageId = "home" | "dataset" | "logic" | "replay" | "evidence" | "engine" | "package";
+type PageId = "home" | "data" | "logic" | "replay" | "evidence" | "engine" | "readiness";
+type StatusTone = "available" | "pending" | "blocked" | "neutral";
 
 type BridgeSmokeResponse = {
   request_id: string;
@@ -28,21 +29,28 @@ type Page = {
   title: string;
   summary: string;
   status: string;
+  tone: StatusTone;
+  primaryAction: string;
+  primaryDisabled?: boolean;
   next: string;
-  blocked: string;
 };
 
-type Panel = {
+type WorkCard = {
   id: string;
-  label: string;
+  title: string;
   status: string;
+  tone: StatusTone;
   detail: string;
   action: string;
-  tone?: "ready" | "blocked" | "warn";
+  disabled?: boolean;
 };
 
-type Signal = { label: string; value: string; status: string };
-type ProofRow = { id: string; label: string; state: string; source: string };
+type ReadinessItem = {
+  area: string;
+  status: string;
+  tone: StatusTone;
+  detail: string;
+};
 
 const themeOptions: Array<{ id: ThemeId; label: string }> = [
   { id: "slate", label: "Low-glare slate" },
@@ -53,139 +61,309 @@ const themeOptions: Array<{ id: ThemeId; label: string }> = [
 const pages: Page[] = [
   {
     id: "home",
-    label: "Workbench Home",
+    label: "Home",
     short: "Home",
-    eyebrow: "Local command center",
-    title: "Research desk, not a slide deck",
-    summary: "A quieter shell for checking readiness, blocked work, and owner-review tasks without activating new capabilities.",
-    status: "Ready for owner review",
-    next: "Review premium UI flow",
-    blocked: "Workspace gate is still outside this milestone."
+    eyebrow: "Local workbench",
+    title: "NullForge Workbench",
+    summary: "A focused desktop shell for checking local readiness before any real research workflow is connected.",
+    status: "Local only",
+    tone: "neutral",
+    primaryAction: "Review workspace state",
+    next: "Start with the workspace readiness panel."
   },
   {
-    id: "dataset",
-    label: "Dataset Studio",
-    short: "Dataset",
-    eyebrow: "Workspace gate",
-    title: "Dataset Studio",
-    summary: "Prepare the intake surface while keeping local files and private data disconnected.",
-    status: "Workspace not connected",
-    next: "Next: workspace gate",
-    blocked: "Dataset import is not authorized in M8U."
+    id: "data",
+    label: "Data",
+    short: "Data",
+    eyebrow: "Dataset Studio",
+    title: "Prepare local data",
+    summary: "Set up the place where datasets will be reviewed once workspace access is available.",
+    status: "Needs workspace",
+    tone: "blocked",
+    primaryAction: "Choose workspace",
+    primaryDisabled: true,
+    next: "Requires workspace access before dataset intake."
   },
   {
     id: "logic",
-    label: "Logic Factory",
+    label: "Logic",
     short: "Logic",
-    eyebrow: "Logic desk",
-    title: "Logic Factory",
-    summary: "Keep logic drafting, compiler posture, and control requirements separated from evidence claims.",
-    status: "Compile pass is not evidence",
-    next: "Review compiler boundary",
-    blocked: "No engine workflow is connected here."
+    eyebrow: "Logic Factory",
+    title: "Structure research ideas",
+    summary: "Keep hypotheses, controls, and compile readiness organized before tests can run.",
+    status: "Not connected",
+    tone: "blocked",
+    primaryAction: "Create logic",
+    primaryDisabled: true,
+    next: "Requires a connected research workflow."
   },
   {
     id: "replay",
-    label: "Visual Replay",
+    label: "Replay",
     short: "Replay",
-    eyebrow: "Case review",
-    title: "Visual Replay",
-    summary: "Hold the replay surface as a case-review workspace with clear limits and no live artifact loading.",
-    status: "Replay explains one case",
-    next: "Inspect blocked replay states",
-    blocked: "Interactive replay controls are not connected."
+    eyebrow: "Visual Replay",
+    title: "Inspect run examples",
+    summary: "Replay will help examine individual cases after run artifacts exist.",
+    status: "Evidence pending",
+    tone: "pending",
+    primaryAction: "Open replay",
+    primaryDisabled: true,
+    next: "No research run is available for replay."
   },
   {
     id: "evidence",
-    label: "Evidence Cards",
+    label: "Evidence",
     short: "Evidence",
-    eyebrow: "Evidence register",
-    title: "Evidence Cards",
-    summary: "Show evidence readiness, missing aggregate support, and source receipts in a compact review register.",
-    status: "Aggregate evidence not recorded",
-    next: "Review evidence gaps",
-    blocked: "No real run recorded."
+    eyebrow: "Evidence Cards",
+    title: "Review evidence status",
+    summary: "Track what evidence is present, missing, or blocked before any decision is made.",
+    status: "Evidence pending",
+    tone: "pending",
+    primaryAction: "Review evidence",
+    primaryDisabled: true,
+    next: "No aggregate evidence has been recorded."
   },
   {
     id: "engine",
-    label: "Engine Bridge",
+    label: "Engine",
     short: "Engine",
-    eyebrow: "Bridge smoke",
-    title: "Engine Bridge",
-    summary: "Run the existing bridge smoke only; no broader ResearchCore Engine workflow is exposed.",
-    status: "Bridge smoke available",
-    next: "Run bridge smoke",
-    blocked: "Only engine.cli_help_smoke is available."
+    eyebrow: "ResearchCore Engine",
+    title: "Check local engine availability",
+    summary: "Run the existing local availability check without opening broader engine actions.",
+    status: "Check available",
+    tone: "available",
+    primaryAction: "Check ResearchCore Engine",
+    next: "Use the check to confirm the local bridge can answer."
   },
   {
-    id: "package",
-    label: "Package / Readiness",
-    short: "Package",
+    id: "readiness",
+    label: "Readiness",
+    short: "Ready",
     eyebrow: "Readiness",
-    title: "Package / Readiness",
-    summary: "Separate dev-command runnable status from packaged executable work that has not been created.",
-    status: "Package not created",
-    next: "Review package boundary",
-    blocked: "Package work requires a separate gate."
+    title: "See what is available now",
+    summary: "Separate the current local preview from capabilities that require a later build step.",
+    status: "No package yet",
+    tone: "pending",
+    primaryAction: "Review readiness",
+    next: "Desktop packaging remains outside this build."
   }
 ];
 
-const scopeSignals: Signal[] = [
-  { label: "Run mode", value: "Local dev app", status: "Dev-command runnable" },
-  { label: "Workspace", value: "Disconnected", status: "Workspace not connected" },
-  { label: "Evidence", value: "Unrecorded", status: "No real run recorded" },
-  { label: "Package", value: "Not created", status: "Package not created" }
+const readinessSignals: ReadinessItem[] = [
+  { area: "Preview", status: "Local only", tone: "neutral", detail: "Runs from the local development command path." },
+  { area: "Workspace", status: "Needs workspace", tone: "blocked", detail: "No local workspace selector is connected." },
+  { area: "Research runs", status: "Evidence pending", tone: "pending", detail: "No research run has been recorded." },
+  { area: "Desktop package", status: "No package yet", tone: "pending", detail: "No packaged executable exists." }
 ];
 
-const panelsByPage: Record<PageId, Panel[]> = {
+const cardsByPage: Record<PageId, WorkCard[]> = {
   home: [
-    { id: "01", label: "Owner review lane", status: "Ready for owner review", detail: "Use this shell to judge navigation, density, theme, and page quality.", action: "Open review checklist", tone: "ready" },
-    { id: "02", label: "Workspace gate", status: "Workspace not connected", detail: "The shell is prepared for local work, but no chooser or file access exists.", action: "Blocked: workspace gate", tone: "blocked" },
-    { id: "03", label: "Evidence posture", status: "No real run recorded", detail: "The product surface stays honest about absent runtime evidence.", action: "Review proof register", tone: "warn" }
+    {
+      id: "01",
+      title: "Workspace readiness",
+      status: "Needs workspace",
+      tone: "blocked",
+      detail: "No local workspace is selected. Workspace access is required before data intake or artifact review.",
+      action: "Choose workspace",
+      disabled: true
+    },
+    {
+      id: "02",
+      title: "Engine availability",
+      status: "Check available",
+      tone: "available",
+      detail: "A narrow ResearchCore Engine availability check is available on the Engine page.",
+      action: "Go to Engine"
+    },
+    {
+      id: "03",
+      title: "Readiness overview",
+      status: "Local only",
+      tone: "neutral",
+      detail: "The shell is ready for local review of navigation, states, theme, and clarity.",
+      action: "Open Readiness"
+    }
   ],
-  dataset: [
-    { id: "D1", label: "Workspace intake", status: "Workspace not connected", detail: "No local path picker, file scan, import, or dataset mutation is available.", action: "Connect workspace", tone: "blocked" },
-    { id: "D2", label: "Capability map", status: "Capability not connected", detail: "Static reference posture only; runtime dataset capability is not connected.", action: "Review capability gap", tone: "warn" },
-    { id: "D3", label: "Data boundary", status: "No real run recorded", detail: "Private/raw data remains outside this local UI polish milestone.", action: "Keep blocked", tone: "blocked" }
+  data: [
+    {
+      id: "D1",
+      title: "No workspace selected",
+      status: "Needs workspace",
+      tone: "blocked",
+      detail: "Choose a local workspace before importing or reviewing datasets.",
+      action: "Choose workspace",
+      disabled: true
+    },
+    {
+      id: "D2",
+      title: "Dataset intake",
+      status: "Not connected",
+      tone: "blocked",
+      detail: "File selection, scanning, import, and mutation are not connected in this build.",
+      action: "Requires next build step",
+      disabled: true
+    },
+    {
+      id: "D3",
+      title: "Capability view",
+      status: "Evidence pending",
+      tone: "pending",
+      detail: "Dataset capability will remain empty until a workspace and dataset source are available.",
+      action: "Review readiness"
+    }
   ],
   logic: [
-    { id: "L1", label: "Logic workspace", status: "Capability not connected", detail: "Drafting and generation controls are intentionally unavailable.", action: "Create logic", tone: "blocked" },
-    { id: "L2", label: "Compiler posture", status: "Compile pass is not evidence", detail: "Compile feedback is structural only and is not a run result.", action: "Review compiler notes", tone: "warn" },
-    { id: "L3", label: "Control requirements", status: "Evidence pending", detail: "Null and ablation controls remain required before evidence interpretation.", action: "Review required controls", tone: "warn" }
+    {
+      id: "L1",
+      title: "Idea workspace",
+      status: "Not connected",
+      tone: "blocked",
+      detail: "Logic creation is not connected yet, so this page only shows the intended working surface.",
+      action: "Create logic",
+      disabled: true
+    },
+    {
+      id: "L2",
+      title: "Compile readiness",
+      status: "Requires next build step",
+      tone: "pending",
+      detail: "Structural checks can help later, but they will not be treated as evidence.",
+      action: "Review requirement"
+    },
+    {
+      id: "L3",
+      title: "Controls",
+      status: "Evidence pending",
+      tone: "pending",
+      detail: "Null and ablation controls remain required before interpretation.",
+      action: "Keep visible"
+    }
   ],
   replay: [
-    { id: "R1", label: "Replay case", status: "Replay explains one case", detail: "One case can explain sequence and ambiguity; it does not create aggregate support.", action: "Open case review", tone: "warn" },
-    { id: "R2", label: "Timeline controls", status: "Capability not connected", detail: "Scrubbing, artifact loading, and candle inspection are not connected.", action: "Blocked: replay gate", tone: "blocked" },
-    { id: "R3", label: "Interpretation guard", status: "No real run recorded", detail: "Known-at-time and OHLC ambiguity remain visible boundaries.", action: "Review guard", tone: "warn" }
+    {
+      id: "R1",
+      title: "No run artifacts",
+      status: "Evidence pending",
+      tone: "pending",
+      detail: "Replay needs recorded run artifacts before an example can be inspected.",
+      action: "Open replay",
+      disabled: true
+    },
+    {
+      id: "R2",
+      title: "Timeline controls",
+      status: "Not connected",
+      tone: "blocked",
+      detail: "Scrubbing, candle inspection, and artifact loading are not connected.",
+      action: "Requires next build step",
+      disabled: true
+    },
+    {
+      id: "R3",
+      title: "Case limits",
+      status: "Local only",
+      tone: "neutral",
+      detail: "A single replay can explain one case, but it cannot stand in for aggregate evidence.",
+      action: "Review evidence status"
+    }
   ],
   evidence: [
-    { id: "E1", label: "Evidence inbox", status: "No real run recorded", detail: "There are no recorded real runs to review in this app state.", action: "Await evidence", tone: "blocked" },
-    { id: "E2", label: "Aggregate support", status: "Aggregate evidence not recorded", detail: "Aggregate metrics are absent and should stay visibly absent.", action: "Review gap", tone: "warn" },
-    { id: "E3", label: "Decision gate", status: "Evidence pending", detail: "Owner observations can inform UI repair, not product-validation claims.", action: "Continue review", tone: "warn" }
+    {
+      id: "E1",
+      title: "No research run yet",
+      status: "Evidence pending",
+      tone: "pending",
+      detail: "Evidence Cards will remain empty until a real run produces reviewable output.",
+      action: "Await run output",
+      disabled: true
+    },
+    {
+      id: "E2",
+      title: "Aggregate support",
+      status: "Evidence pending",
+      tone: "pending",
+      detail: "Aggregate metrics and control comparisons have not been recorded.",
+      action: "Review readiness"
+    },
+    {
+      id: "E3",
+      title: "Decision posture",
+      status: "Local only",
+      tone: "neutral",
+      detail: "This screen can organize review state, but it does not make product or market claims.",
+      action: "Keep boundaries visible"
+    }
   ],
   engine: [
-    { id: "B1", label: "Bridge smoke", status: "Bridge smoke available", detail: "The accepted smoke command can be run from this page only.", action: "Run smoke", tone: "ready" },
-    { id: "B2", label: "Engine workflow", status: "Capability not connected", detail: "Structured ResearchCore Engine workflows remain outside this milestone.", action: "Blocked: engine gate", tone: "blocked" },
-    { id: "B3", label: "Artifacts", status: "Evidence pending", detail: "Returned artifact metadata is shown only if the smoke command returns it.", action: "Await smoke result", tone: "warn" }
+    {
+      id: "G1",
+      title: "Engine check",
+      status: "Check available",
+      tone: "available",
+      detail: "Run the existing ResearchCore Engine availability check from this page.",
+      action: "Check ResearchCore Engine"
+    },
+    {
+      id: "G2",
+      title: "Research workflow",
+      status: "Not connected",
+      tone: "blocked",
+      detail: "Structured research runs are not exposed in this shell.",
+      action: "Requires next build step",
+      disabled: true
+    },
+    {
+      id: "G3",
+      title: "Returned artifacts",
+      status: "Evidence pending",
+      tone: "pending",
+      detail: "Artifact metadata appears only if the availability check returns it.",
+      action: "Await check result",
+      disabled: true
+    }
   ],
-  package: [
-    { id: "P1", label: "Dev run path", status: "Dev-command runnable", detail: "Owner review uses the existing pnpm build and Tauri dev commands.", action: "Run local dev", tone: "ready" },
-    { id: "P2", label: "Executable", status: "Package not created", detail: "No packaged executable or public distribution artifact exists.", action: "Blocked: package gate", tone: "blocked" },
-    { id: "P3", label: "Release boundary", status: "Capability not connected", detail: "Packaging and release work require a separate authorization path.", action: "Keep gated", tone: "blocked" }
+  readiness: [
+    {
+      id: "P1",
+      title: "Local preview",
+      status: "Local only",
+      tone: "neutral",
+      detail: "This build supports local review of the product shell and disconnected states.",
+      action: "Review current state"
+    },
+    {
+      id: "P2",
+      title: "Desktop package",
+      status: "No package yet",
+      tone: "pending",
+      detail: "There is no packaged executable, installer, signing, or update flow.",
+      action: "Requires next build step",
+      disabled: true
+    },
+    {
+      id: "P3",
+      title: "Connected workspace",
+      status: "Needs workspace",
+      tone: "blocked",
+      detail: "Workspace selection, file access, and dataset import remain unconnected.",
+      action: "Requires workspace access build",
+      disabled: true
+    }
   ]
 };
-const proofRows: ProofRow[] = [
-  { id: "M2", label: "Dataset Studio", state: "Capability not connected", source: "DatasetCapabilityMap reference" },
-  { id: "M3", label: "Logic Factory", state: "Compile pass is not evidence", source: "Dry-run compiler posture" },
-  { id: "M4", label: "Visual Replay", state: "Replay explains one case", source: "Single case review" },
-  { id: "M5", label: "Evidence Cards", state: "Aggregate evidence not recorded", source: "EvidenceCard fixture posture" },
-  { id: "M7", label: "Workbench flow", state: "No real run recorded", source: "Integrated flow reference" }
+
+const evidenceRows: ReadinessItem[] = [
+  { area: "Data", status: "Needs workspace", tone: "blocked", detail: "No workspace or dataset source is connected." },
+  { area: "Logic", status: "Not connected", tone: "blocked", detail: "No research logic has been created in this shell." },
+  { area: "Replay", status: "Evidence pending", tone: "pending", detail: "No run artifact is available for replay." },
+  { area: "Evidence", status: "Evidence pending", tone: "pending", detail: "No aggregate evidence is recorded." },
+  { area: "Readiness", status: "Local only", tone: "neutral", detail: "Current state is a local preview build only." }
 ];
 
 const boundaryNotes = [
-  "Bridge surface is limited to engine.cli_help_smoke.",
-  "Workspace, dataset import, package, and engine workflows remain gated.",
-  "No real run, aggregate evidence, package, or release claim is recorded."
+  "Workspace selection, dataset import, and package creation are not connected in this build.",
+  "ResearchCore Engine access is limited to the availability check on the Engine page.",
+  "No research run, aggregate evidence, desktop package, or release claim is recorded."
 ];
 
 function getStoredTheme(): ThemeId {
@@ -197,25 +375,25 @@ function statusClass(status: string) {
   return status.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-function StatusBadge({ status }: { status: string }) {
-  return <span className={`status-badge status-badge--${statusClass(status)}`}>{status}</span>;
+function StatusBadge({ status, tone }: { status: string; tone?: StatusTone }) {
+  return <span className={`status-badge status-badge--${tone ?? statusClass(status)}`}>{status}</span>;
 }
 
 function SignalStrip() {
   return (
     <section className="signal-strip" aria-label="Current workbench state">
-      {scopeSignals.map((signal) => (
-        <div key={signal.label}>
-          <span>{signal.label}</span>
-          <strong>{signal.value}</strong>
-          <StatusBadge status={signal.status} />
+      {readinessSignals.map((signal) => (
+        <div key={signal.area}>
+          <span>{signal.area}</span>
+          <strong>{signal.status}</strong>
+          <small>{signal.detail}</small>
         </div>
       ))}
     </section>
   );
 }
 
-function PageHeader({ page }: { page: Page }) {
+function PageHeader({ page, onPrimary }: { page: Page; onPrimary: () => void }) {
   return (
     <header className="page-header">
       <div className="page-header__copy">
@@ -223,59 +401,72 @@ function PageHeader({ page }: { page: Page }) {
         <h1>{page.title}</h1>
         <p>{page.summary}</p>
       </div>
-      <aside className="next-action" aria-label="Next action">
-        <StatusBadge status={page.status} />
+      <aside className="next-action" aria-label="Current page action">
+        <StatusBadge status={page.status} tone={page.tone} />
         <div>
           <strong>{page.next}</strong>
-          <span>{page.blocked}</span>
+          <button type="button" className="primary-action" onClick={onPrimary} disabled={page.primaryDisabled}>
+            {page.primaryAction}
+          </button>
         </div>
       </aside>
     </header>
   );
 }
 
-function PanelCard({ panel }: { panel: Panel }) {
-  const isBlocked = panel.tone === "blocked";
+function WorkCardView({ card, onAction }: { card: WorkCard; onAction?: () => void }) {
   return (
-    <article className={`panel-card panel-card--${panel.tone ?? "warn"}`}>
-      <div className="panel-card__topline">
-        <span className="node-id">{panel.id}</span>
-        <StatusBadge status={panel.status} />
+    <article className={`work-card work-card--${card.tone}`}>
+      <div className="work-card__topline">
+        <span className="node-id">{card.id}</span>
+        <StatusBadge status={card.status} tone={card.tone} />
       </div>
-      <h3>{panel.label}</h3>
-      <p>{panel.detail}</p>
-      <button type="button" className={isBlocked ? "quiet-action" : "secondary-action"} disabled={isBlocked}>
-        {panel.action}
+      <h3>{card.title}</h3>
+      <p>{card.detail}</p>
+      <button
+        type="button"
+        className={card.disabled ? "quiet-action" : "secondary-action"}
+        disabled={card.disabled}
+        onClick={onAction}
+      >
+        {card.action}
       </button>
     </article>
   );
 }
 
-function PanelGrid({ pageId }: { pageId: PageId }) {
+function WorkGrid({ pageId, onNavigate, onEngineCheck }: { pageId: PageId; onNavigate: (page: PageId) => void; onEngineCheck?: () => void }) {
   return (
-    <section className="panel-grid" aria-label="Page actions">
-      {panelsByPage[pageId].map((panel) => (
-        <PanelCard panel={panel} key={panel.id} />
-      ))}
+    <section className="work-grid" aria-label="Page actions">
+      {cardsByPage[pageId].map((card) => {
+        const action =
+          card.title === "Engine check" ? onEngineCheck
+          : card.title === "Engine availability" ? () => onNavigate("engine")
+          : card.title === "Readiness overview" || card.action === "Review readiness" ? () => onNavigate("readiness")
+          : card.action === "Review evidence status" ? () => onNavigate("evidence")
+          : undefined;
+        return <WorkCardView card={card} key={card.id} onAction={action} />;
+      })}
     </section>
   );
 }
 
-function ProofRegister() {
+function EvidenceRegister() {
   return (
-    <section className="proof-register" aria-label="Proof boundary register">
+    <section className="evidence-register" aria-label="Evidence status register">
       <div className="section-heading section-heading--compact">
-        <span className="eyebrow">Evidence register</span>
-        <h2>Compact proof boundary</h2>
-        <p>Source posture stays visible without turning the page into a proof memo.</p>
+        <div>
+          <span className="eyebrow">Evidence status</span>
+          <h2>Readiness register</h2>
+        </div>
+        <p>Only connected, reviewable outputs should appear as evidence.</p>
       </div>
-      <div className="proof-table" role="table" aria-label="Current proof rows">
-        {proofRows.map((row) => (
-          <div className="proof-row" role="row" key={row.id}>
-            <span>{row.id}</span>
-            <strong>{row.label}</strong>
-            <StatusBadge status={row.state} />
-            <small>{row.source}</small>
+      <div className="evidence-table" role="table" aria-label="Current evidence readiness rows">
+        {evidenceRows.map((row) => (
+          <div className="evidence-row" role="row" key={row.area}>
+            <strong>{row.area}</strong>
+            <StatusBadge status={row.status} tone={row.tone} />
+            <small>{row.detail}</small>
           </div>
         ))}
       </div>
@@ -283,13 +474,15 @@ function ProofRegister() {
   );
 }
 
-function BoundaryPanel() {
+function ReadinessPanel() {
   return (
-    <section className="boundary-panel" aria-label="Scope boundaries">
+    <section className="readiness-panel" aria-label="Readiness status">
       <div className="section-heading section-heading--compact">
-        <span className="eyebrow">Scope</span>
-        <h2>Local review only</h2>
-        <p>Premium polish does not expand authority.</p>
+        <div>
+          <span className="eyebrow">Readiness status</span>
+          <h2>Current limits</h2>
+        </div>
+        <p>Clear limits keep the local preview honest without turning the product surface into a report.</p>
       </div>
       <ul>
         {boundaryNotes.map((note) => (
@@ -302,14 +495,14 @@ function BoundaryPanel() {
 
 function EmptyState({ page }: { page: Page }) {
   return (
-    <section className="empty-state" aria-label="Blocked action reason">
+    <section className="empty-state" aria-label="Unavailable state">
       <div>
-        <StatusBadge status={page.status} />
-        <h2>{page.blocked}</h2>
-        <p>Next implementation work must start from a separate scoped gate. This screen only prepares the review surface.</p>
+        <StatusBadge status={page.status} tone={page.tone} />
+        <h2>{page.next}</h2>
+        <p>This area is shaped as a real work surface, but the required capability is not connected yet.</p>
       </div>
       <button type="button" className="quiet-action" disabled>
-        Capability not connected
+        Requires next build step
       </button>
     </section>
   );
@@ -329,6 +522,7 @@ function Section({ title, eyebrow, summary, children }: { title: string; eyebrow
     </section>
   );
 }
+
 export function App() {
   const [theme, setTheme] = useState<ThemeId>(() => getStoredTheme());
   const [activePage, setActivePage] = useState<PageId>("home");
@@ -347,7 +541,7 @@ export function App() {
   );
   const active = pages.find((page) => page.id === activePage) ?? pages[0];
 
-  async function runBridgeSmoke() {
+  async function runEngineCheck() {
     setIsRunning(true);
     setInvokeError(null);
     try {
@@ -359,24 +553,45 @@ export function App() {
     }
   }
 
+  function handlePrimaryAction() {
+    if (activePage === "engine") {
+      void runEngineCheck();
+    } else if (activePage === "home") {
+      setActivePage("readiness");
+    }
+  }
+
   function renderEnginePage() {
     return (
       <div className="page-stack">
-        <Section title="Bridge smoke console" eyebrow="Existing command" summary="One local smoke command is available for owner review.">
-          <div className="bridge-console">
+        <Section title="Engine availability" eyebrow="Local check" summary="One constrained check is available. Broader research actions stay closed.">
+          <div className="engine-console">
             <div>
-              <h3>engine.cli_help_smoke</h3>
-              <p>Runs the accepted bridge smoke only. No additional command surface is exposed.</p>
+              <h3>ResearchCore Engine check</h3>
+              <p>Confirms that the local bridge can reach the engine help surface.</p>
             </div>
-            <button type="button" className="primary-action" onClick={runBridgeSmoke} disabled={isRunning}>
-              {isRunning ? "Running" : "Run smoke"}
+            <button type="button" className="primary-action" onClick={runEngineCheck} disabled={isRunning}>
+              {isRunning ? "Checking" : "Check ResearchCore Engine"}
             </button>
           </div>
+          <details className="diagnostics">
+            <summary>Diagnostics</summary>
+            <dl>
+              <div>
+                <dt>Command ID</dt>
+                <dd>engine.cli_help_smoke</dd>
+              </div>
+              <div>
+                <dt>Bridge action</dt>
+                <dd>run_engine_cli_help_smoke</dd>
+              </div>
+            </dl>
+          </details>
           {invokeError ? <p className="invoke-error">{invokeError}</p> : null}
           {result ? (
-            <div className="bridge-result" aria-live="polite">
-              <dl className="bridge-metrics">
-                <div><dt>Status</dt><dd><StatusBadge status={result.status} /></dd></div>
+            <div className="engine-result" aria-live="polite">
+              <dl className="engine-metrics">
+                <div><dt>Status</dt><dd><StatusBadge status={result.status} tone={result.status === "OK" ? "available" : "pending"} /></dd></div>
                 <div><dt>Duration</dt><dd>{result.duration_ms} ms</dd></div>
                 <div><dt>Exit code</dt><dd>{result.exit_code ?? "n/a"}</dd></div>
                 <div><dt>Bridge</dt><dd>{result.bridge_version}</dd></div>
@@ -388,15 +603,15 @@ export function App() {
               <section className="artifact-metadata">
                 <div><span className="eyebrow">Artifacts</span><h3>Returned metadata</h3></div>
                 <span className="artifact-count">{result.artifacts.length}</span>
-                {result.artifacts.length > 0 ? <ul>{result.artifacts.map((artifact, index) => <li key={`${artifact}-${index}`}>{artifact}</li>)}</ul> : <p>No artifacts were returned by this bridge smoke.</p>}
+                {result.artifacts.length > 0 ? <ul>{result.artifacts.map((artifact, index) => <li key={`${artifact}-${index}`}>{artifact}</li>)}</ul> : <p>No artifacts were returned by this check.</p>}
               </section>
               {result.warnings.length > 0 ? <ul className="note-list">{result.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : null}
               {result.errors.length > 0 ? <ul className="error-list">{result.errors.map((error) => <li key={error.code}><strong>{error.code}</strong><span>{error.message}</span></li>)}</ul> : null}
             </div>
-          ) : <div className="bridge-empty"><StatusBadge status="Evidence pending" /><p>Bridge smoke has not been run in this view.</p></div>}
+          ) : <div className="engine-empty"><StatusBadge status="Evidence pending" tone="pending" /><p>The engine check has not been run in this view.</p></div>}
         </Section>
-        <PanelGrid pageId="engine" />
-        <BoundaryPanel />
+        <WorkGrid pageId="engine" onNavigate={setActivePage} onEngineCheck={runEngineCheck} />
+        <ReadinessPanel />
       </div>
     );
   }
@@ -406,27 +621,27 @@ export function App() {
       <div className="page-stack">
         <section className="home-hero">
           <div>
-            <span className="eyebrow">Premium polish pass</span>
-            <h2>Focused pages, compact boundaries, fewer explanations.</h2>
-            <p>Use the rail to inspect one surface at a time. Missing capabilities are shown as blocked work, not filler copy.</p>
+            <span className="eyebrow">First run</span>
+            <h2>A local research workbench with honest readiness states.</h2>
+            <p>Use the rail to inspect each workspace surface. Unavailable actions explain what is missing without exposing internal build scaffolding.</p>
           </div>
           <div className="home-hero__status">
-            <StatusBadge status="Ready for owner review" />
+            <StatusBadge status="Local only" tone="neutral" />
             <strong>Low-glare slate</strong>
-            <span>Theme persists locally. No added package or permission.</span>
+            <span>Theme persists on this machine with no added package or permission.</span>
           </div>
         </section>
-        <PanelGrid pageId="home" />
+        <WorkGrid pageId="home" onNavigate={setActivePage} />
         <section className="page-map" aria-label="Workbench pages">
           {pages.filter((page) => page.id !== "home").map((page) => (
             <button type="button" className="page-jump" key={page.id} onClick={() => setActivePage(page.id)}>
               <span>{page.eyebrow}</span>
               <strong>{page.label}</strong>
-              <StatusBadge status={page.status} />
+              <StatusBadge status={page.status} tone={page.tone} />
             </button>
           ))}
         </section>
-        <BoundaryPanel />
+        <ReadinessPanel />
       </div>
     );
   }
@@ -436,9 +651,9 @@ export function App() {
     if (activePage === "home") return renderHomePage();
     return (
       <div className="page-stack">
-        <PanelGrid pageId={activePage} />
-        {activePage === "evidence" ? <ProofRegister /> : <EmptyState page={active} />}
-        {activePage === "package" ? <BoundaryPanel /> : null}
+        <WorkGrid pageId={activePage} onNavigate={setActivePage} />
+        {activePage === "evidence" ? <EvidenceRegister /> : <EmptyState page={active} />}
+        {activePage === "readiness" ? <ReadinessPanel /> : null}
       </div>
     );
   }
@@ -464,8 +679,8 @@ export function App() {
         </section>
       </aside>
       <section className="workbench-main">
-        <div className="top-strip"><span>M8U Premium Polish</span><span>Local dev app</span><span>Bridge smoke available</span></div>
-        <PageHeader page={active} />
+        <div className="top-strip"><span>NullForge Workbench</span><span>Local preview build</span><span>Engine check available</span></div>
+        <PageHeader page={active} onPrimary={handlePrimaryAction} />
         <SignalStrip />
         <section className="active-page"><h2 className="sr-only">{active.label}</h2>{renderPage()}</section>
       </section>

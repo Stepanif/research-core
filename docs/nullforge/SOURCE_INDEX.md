@@ -647,3 +647,15 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8U Milestone Brief](../../milestones/M8U-product-content-premium-ui/MILESTONE_BRIEF.md) | M8U owner feedback and bounded scope. | Milestone source; no broad app build authorization. |
 | [M8U Acceptance](../../milestones/M8U-product-content-premium-ui/ACCEPTANCE.md) | Acceptance criteria for content hygiene, premium polish, theme, boundaries, build, and return ZIP. | Milestone acceptance source. |
 | [MB-T014 Audit](../../audits/nullforge/MB-T014/AUDIT_REPORT.md) | M8U closeout audit. | PASS after checks at closeout. |
+
+## M8V Customer-Facing Product Shell Hardening artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8V Handoff](milestones/M8V/M8V_HANDOFF.md) | M8V closeout handoff and owner customer-grade UI review state. | Active M8V source; product-surface hardening only; no packaged executable or product-validation claim. |
+| [M8V Owner Customer-Grade UI Review Checklist](milestones/M8V/M8V_OWNER_CUSTOMER_GRADE_UI_REVIEW_CHECKLIST.md) | Owner checklist for customer-facing shell language, page model, readiness states, theme, and engine-check diagnostics. | Owner review template only; owner validation results not recorded. |
+| [M8V Limitations And Non-Claims](milestones/M8V/M8V_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8V App Copy Scan](milestones/M8V/M8V_APP_COPY_SCAN.md) | Required app-source internal-label and unsafe-claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8V Milestone Brief](../../milestones/M8V-customer-facing-product-shell/MILESTONE_BRIEF.md) | M8V owner feedback and bounded scope. | Milestone source; no functional expansion authorization. |
+| [M8V Acceptance](../../milestones/M8V-customer-facing-product-shell/ACCEPTANCE.md) | Acceptance criteria for customer-facing copy, page model, empty states, diagnostics separation, theme, build, scans, and return ZIP. | Milestone acceptance source. |
+| [MB-T015 Audit](../../audits/nullforge/MB-T015/AUDIT_REPORT.md) | M8V closeout audit. | PASS after checks at closeout. |

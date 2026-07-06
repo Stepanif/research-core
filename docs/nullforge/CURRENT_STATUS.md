@@ -1,5 +1,27 @@
 # NullForge Current Status
 
+Date: 2026-07-06
+
+Active phase: M8V_PASS_READY_FOR_OWNER_CUSTOMER_GRADE_UI_REVIEW
+
+Active ticket: MB-T015 M8V customer-facing product shell closeout
+
+State: M8V_PASS_READY_FOR_OWNER_CUSTOMER_GRADE_UI_REVIEW pending final commit, return ZIP, and owner launch.
+
+M8V status: Completed as a bounded Customer-Facing Product Shell Hardening + Internal Scaffolding Purge milestone. The current dev app removes internal milestone/ticket/demo language from the customer-facing app surface, uses product-facing pages for Home, Data, Logic, Replay, Evidence, Engine, and Readiness, and keeps unavailable capabilities visible as professional readiness states.
+
+Theme status: Low-glare slate remains the default non-white theme; Amber desk and Graphite remain selectable using React state, CSS variables, and localStorage only.
+
+Owner-review status: OWNER_CUSTOMER_GRADE_UI_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Next action: Filip should review the M8V dev app using docs/nullforge/milestones/M8V/M8V_OWNER_CUSTOMER_GRADE_UI_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---
+
+# NullForge Current Status
+
 Date: `2026-07-06`
 
 Active phase: `M8U_PASS_READY_FOR_OWNER_PREMIUM_UI_REVIEW`
@@ -18,7 +40,8 @@ Executable/package status: NO_PACKAGED_EXECUTABLE.
 
 Next action: Filip should review the M8U dev app using `docs/nullforge/milestones/M8U/M8U_OWNER_PREMIUM_UI_REVIEW_CHECKLIST.md` and the existing dev path `pnpm --dir apps/nullforge-desktop build` then `pnpm --dir apps/nullforge-desktop tauri dev`. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
 
----# NullForge Current Status
+---
+# NullForge Current Status
 
 Date: `2026-07-06`
 
