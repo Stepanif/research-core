@@ -29,10 +29,20 @@ type Page = {
   summary: string;
   status: string;
   next: string;
+  blocked: string;
 };
 
-type Card = { id: string; label: string; status: string; source: string; detail: string };
-type Metric = { label: string; value: string; note: string };
+type Panel = {
+  id: string;
+  label: string;
+  status: string;
+  detail: string;
+  action: string;
+  tone?: "ready" | "blocked" | "warn";
+};
+
+type Signal = { label: string; value: string; status: string };
+type ProofRow = { id: string; label: string; state: string; source: string };
 
 const themeOptions: Array<{ id: ThemeId; label: string }> = [
   { id: "slate", label: "Low-glare slate" },
@@ -41,91 +51,141 @@ const themeOptions: Array<{ id: ThemeId; label: string }> = [
 ];
 
 const pages: Page[] = [
-  ["home", "Workbench Home", "Home", "Product shell", "Workbench command center", "Focused local desktop shell with page-level workbench surfaces instead of one stacked page.", "Ready for owner UI review", "Review navigation, theme switching, and proof-boundary clarity."],
-  ["dataset", "Dataset Studio", "Dataset", "M2 proof slice", "Dataset Studio", "Synthetic DatasetCapabilityMap posture and data capability boundaries without local import.", "Synthetic proof only", "Confirm the page explains what exists, what is blocked, and why import is unavailable."],
-  ["logic", "Logic Factory", "Logic", "M3 proof slice", "Logic Factory", "LogicCard and compile-proof posture as a controlled design surface, not executable strategy behavior.", "Compile pass  not evidence", "Check that compile status is framed as proof boundary language only."],
-  ["replay", "Visual Replay", "Replay", "M4 proof slice", "Visual Replay", "Single synthetic replay case with known-at-time framing and unresolved ambiguity visible.", "Replay explains one case", "Confirm replay copy does not imply aggregate evidence or exact intrabar truth."],
-  ["evidence", "Evidence Cards", "Evidence", "M5 proof slice", "Evidence Cards", "Synthetic EvidenceCard receipt model, missing aggregate metrics, and decision-gate placeholders.", "Aggregate evidence not recorded", "Review whether evidence gaps are visible before any owner claim is made."],
-  ["engine", "Engine Bridge", "Engine", "Existing bridge", "Engine Bridge", "The accepted engine.cli_help_smoke action remains isolated as the only bridge surface.", "Local-only", "Run the smoke check only if local dev bridge confirmation is needed."],
-  ["package", "Package / Readiness", "Package", "Readiness boundary", "Package / Readiness", "Local dev status, open gates, and explicit absence of packaged executable proof.", "No packaged executable", "Use this page to decide whether the next repair is UI iteration or a separately authorized package task."]
-].map(([id, label, short, eyebrow, title, summary, status, next]) => ({ id: id as PageId, label, short, eyebrow, title, summary, status, next }));
-
-const proofLane: Card[] = [
-  { id: "M2", label: "DatasetCapabilityMap", status: "Synthetic proof only", source: "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json", detail: "Tiny synthetic OHLCV capability map with visible limits; no runtime dataset import." },
-  { id: "M3", label: "Logic Factory compiler path", status: "Compile pass  not evidence", source: "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json", detail: "Handwritten candidate, dry-run compiled spec, and controls declared but not executed." },
-  { id: "M4", label: "Visual Replay render state", status: "Replay explains one case", source: "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json", detail: "One synthetic replay episode with known-at-time notes and OHLC ambiguity preserved." },
-  { id: "M5", label: "EvidenceCard fixture", status: "Aggregate evidence not recorded", source: "fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json", detail: "Audit-card fixture surfaces traceability, missing real run, missing aggregate metrics, and gaps." },
-  { id: "M7", label: "Integrated workbench flow", status: "Synthetic proof only", source: "fixtures/nullforge/m7/mvp_trace/m7_synthetic_end_to_end_trace_manifest.json", detail: "Read-only sequence tying M2-M5 proof slices together for owner inspection." }
+  {
+    id: "home",
+    label: "Workbench Home",
+    short: "Home",
+    eyebrow: "Local command center",
+    title: "Research desk, not a slide deck",
+    summary: "A quieter shell for checking readiness, blocked work, and owner-review tasks without activating new capabilities.",
+    status: "Ready for owner review",
+    next: "Review premium UI flow",
+    blocked: "Workspace gate is still outside this milestone."
+  },
+  {
+    id: "dataset",
+    label: "Dataset Studio",
+    short: "Dataset",
+    eyebrow: "Workspace gate",
+    title: "Dataset Studio",
+    summary: "Prepare the intake surface while keeping local files and private data disconnected.",
+    status: "Workspace not connected",
+    next: "Next: workspace gate",
+    blocked: "Dataset import is not authorized in M8U."
+  },
+  {
+    id: "logic",
+    label: "Logic Factory",
+    short: "Logic",
+    eyebrow: "Logic desk",
+    title: "Logic Factory",
+    summary: "Keep logic drafting, compiler posture, and control requirements separated from evidence claims.",
+    status: "Compile pass is not evidence",
+    next: "Review compiler boundary",
+    blocked: "No engine workflow is connected here."
+  },
+  {
+    id: "replay",
+    label: "Visual Replay",
+    short: "Replay",
+    eyebrow: "Case review",
+    title: "Visual Replay",
+    summary: "Hold the replay surface as a case-review workspace with clear limits and no live artifact loading.",
+    status: "Replay explains one case",
+    next: "Inspect blocked replay states",
+    blocked: "Interactive replay controls are not connected."
+  },
+  {
+    id: "evidence",
+    label: "Evidence Cards",
+    short: "Evidence",
+    eyebrow: "Evidence register",
+    title: "Evidence Cards",
+    summary: "Show evidence readiness, missing aggregate support, and source receipts in a compact review register.",
+    status: "Aggregate evidence not recorded",
+    next: "Review evidence gaps",
+    blocked: "No real run recorded."
+  },
+  {
+    id: "engine",
+    label: "Engine Bridge",
+    short: "Engine",
+    eyebrow: "Bridge smoke",
+    title: "Engine Bridge",
+    summary: "Run the existing bridge smoke only; no broader ResearchCore Engine workflow is exposed.",
+    status: "Bridge smoke available",
+    next: "Run bridge smoke",
+    blocked: "Only engine.cli_help_smoke is available."
+  },
+  {
+    id: "package",
+    label: "Package / Readiness",
+    short: "Package",
+    eyebrow: "Readiness",
+    title: "Package / Readiness",
+    summary: "Separate dev-command runnable status from packaged executable work that has not been created.",
+    status: "Package not created",
+    next: "Review package boundary",
+    blocked: "Package work requires a separate gate."
+  }
 ];
 
-const cardsByPage: Record<Exclude<PageId, "home" | "engine" | "package">, Card[]> = {
-  dataset: [
-    { id: "D1", label: "Capability map", status: "Synthetic proof only", source: "M2 Dataset Studio proof", detail: "Dedicated view for the tiny synthetic capability map." },
-    { id: "D2", label: "Import control", status: "Blocked by data capability", source: "Data gate", detail: "No chooser, file read, workspace permission, dataset import, or private-data path is added." },
-    { id: "D3", label: "Empty state", status: "Placeholder only", source: "M8T focused page UX", detail: "Explains why import is unavailable without pretending a workflow exists." }
-  ],
-  logic: [
-    { id: "L1", label: "LogicCard contract", status: "Synthetic proof only", source: "M3 Logic Factory proof", detail: "Displays the design posture for handwritten LogicCard fixtures." },
-    { id: "L2", label: "Compile status", status: "Compile pass  not evidence", source: "M3 dry-run proof", detail: "Frames compile output as structural proof only, not strategy evidence." },
-    { id: "L3", label: "Control lane", status: "Evidence pending", source: "M3 control policy", detail: "Null and ablation controls remain declared but not executed." }
-  ],
-  replay: [
-    { id: "R1", label: "Known-at-time notes", status: "Replay explains one case", source: "M4 Visual Replay proof", detail: "Replay content is framed as a single synthetic explanation surface." },
-    { id: "R2", label: "Frame inspector", status: "Placeholder only", source: "M8T page placeholder", detail: "Future inspector controls are represented as an empty state, not implemented tooling." },
-    { id: "R3", label: "Ambiguity callout", status: "Evidence pending", source: "M4 non-claim policy", detail: "OHLC-only ambiguity remains visible instead of hidden under polished copy." }
-  ],
-  evidence: [
-    { id: "E1", label: "EvidenceCard receipt", status: "Synthetic proof only", source: "M5 EvidenceCard proof", detail: "Shows traceability, source artifact posture, required panels, and missing real-run fields." },
-    { id: "E2", label: "Aggregate status", status: "Aggregate evidence not recorded", source: "M5 limitation", detail: "No aggregate metrics are implied or presented as complete." },
-    { id: "E3", label: "Decision summary", status: "Evidence pending", source: "M8 owner protocol", detail: "Owner evidence and product-validation results are not recorded by this UI milestone." }
-  ]
-};
+const scopeSignals: Signal[] = [
+  { label: "Run mode", value: "Local dev app", status: "Dev-command runnable" },
+  { label: "Workspace", value: "Disconnected", status: "Workspace not connected" },
+  { label: "Evidence", value: "Unrecorded", status: "No real run recorded" },
+  { label: "Package", value: "Not created", status: "Package not created" }
+];
 
-const metricsByPage: Partial<Record<PageId, Metric[]>> = {
+const panelsByPage: Record<PageId, Panel[]> = {
+  home: [
+    { id: "01", label: "Owner review lane", status: "Ready for owner review", detail: "Use this shell to judge navigation, density, theme, and page quality.", action: "Open review checklist", tone: "ready" },
+    { id: "02", label: "Workspace gate", status: "Workspace not connected", detail: "The shell is prepared for local work, but no chooser or file access exists.", action: "Blocked: workspace gate", tone: "blocked" },
+    { id: "03", label: "Evidence posture", status: "No real run recorded", detail: "The product surface stays honest about absent runtime evidence.", action: "Review proof register", tone: "warn" }
+  ],
   dataset: [
-    { label: "Dataset source", value: "Synthetic", note: "No raw or private data read by the app." },
-    { label: "Capability view", value: "Static", note: "Source refs only; no runtime fixture loading." },
-    { label: "Import status", value: "Blocked", note: "Data capability remains gated." }
+    { id: "D1", label: "Workspace intake", status: "Workspace not connected", detail: "No local path picker, file scan, import, or dataset mutation is available.", action: "Connect workspace", tone: "blocked" },
+    { id: "D2", label: "Capability map", status: "Capability not connected", detail: "Static reference posture only; runtime dataset capability is not connected.", action: "Review capability gap", tone: "warn" },
+    { id: "D3", label: "Data boundary", status: "No real run recorded", detail: "Private/raw data remains outside this local UI polish milestone.", action: "Keep blocked", tone: "blocked" }
   ],
   logic: [
-    { label: "LogicCard mode", value: "Handwritten", note: "No generator or model activation." },
-    { label: "Compiler proof", value: "Dry run", note: "Compile pass  not evidence." },
-    { label: "Controls", value: "Declared", note: "Null and ablation controls are not executed here." }
+    { id: "L1", label: "Logic workspace", status: "Capability not connected", detail: "Drafting and generation controls are intentionally unavailable.", action: "Create logic", tone: "blocked" },
+    { id: "L2", label: "Compiler posture", status: "Compile pass is not evidence", detail: "Compile feedback is structural only and is not a run result.", action: "Review compiler notes", tone: "warn" },
+    { id: "L3", label: "Control requirements", status: "Evidence pending", detail: "Null and ablation controls remain required before evidence interpretation.", action: "Review required controls", tone: "warn" }
   ],
   replay: [
-    { label: "Replay scope", value: "One case", note: "Replay explains one case." },
-    { label: "Data posture", value: "Synthetic", note: "No real run or private dataset." },
-    { label: "Ambiguity", value: "Visible", note: "OHLC intrabar limits remain explicit." }
+    { id: "R1", label: "Replay case", status: "Replay explains one case", detail: "One case can explain sequence and ambiguity; it does not create aggregate support.", action: "Open case review", tone: "warn" },
+    { id: "R2", label: "Timeline controls", status: "Capability not connected", detail: "Scrubbing, artifact loading, and candle inspection are not connected.", action: "Blocked: replay gate", tone: "blocked" },
+    { id: "R3", label: "Interpretation guard", status: "No real run recorded", detail: "Known-at-time and OHLC ambiguity remain visible boundaries.", action: "Review guard", tone: "warn" }
   ],
   evidence: [
-    { label: "EvidenceCard", value: "Fixture", note: "Synthetic proof only." },
-    { label: "Aggregate metrics", value: "Missing", note: "Aggregate evidence not recorded." },
-    { label: "Decision gate", value: "Pending", note: "Evidence pending until owner-approved evidence exists." }
+    { id: "E1", label: "Evidence inbox", status: "No real run recorded", detail: "There are no recorded real runs to review in this app state.", action: "Await evidence", tone: "blocked" },
+    { id: "E2", label: "Aggregate support", status: "Aggregate evidence not recorded", detail: "Aggregate metrics are absent and should stay visibly absent.", action: "Review gap", tone: "warn" },
+    { id: "E3", label: "Decision gate", status: "Evidence pending", detail: "Owner observations can inform UI repair, not product-validation claims.", action: "Continue review", tone: "warn" }
+  ],
+  engine: [
+    { id: "B1", label: "Bridge smoke", status: "Bridge smoke available", detail: "The accepted smoke command can be run from this page only.", action: "Run smoke", tone: "ready" },
+    { id: "B2", label: "Engine workflow", status: "Capability not connected", detail: "Structured ResearchCore Engine workflows remain outside this milestone.", action: "Blocked: engine gate", tone: "blocked" },
+    { id: "B3", label: "Artifacts", status: "Evidence pending", detail: "Returned artifact metadata is shown only if the smoke command returns it.", action: "Await smoke result", tone: "warn" }
   ],
   package: [
-    { label: "Run mode", value: "Dev app", note: "Owner review path uses pnpm and Tauri dev." },
-    { label: "Package", value: "Absent", note: "No packaged executable." },
-    { label: "Authority", value: "Local-only", note: "No new permissions, bridge commands, or release work." }
+    { id: "P1", label: "Dev run path", status: "Dev-command runnable", detail: "Owner review uses the existing pnpm build and Tauri dev commands.", action: "Run local dev", tone: "ready" },
+    { id: "P2", label: "Executable", status: "Package not created", detail: "No packaged executable or public distribution artifact exists.", action: "Blocked: package gate", tone: "blocked" },
+    { id: "P3", label: "Release boundary", status: "Capability not connected", detail: "Packaging and release work require a separate authorization path.", action: "Keep gated", tone: "blocked" }
   ]
 };
-
-const readinessCards: Card[] = [
-  { id: "P1", label: "Owner review path", status: "Ready for owner UI review", source: "pnpm --dir apps/nullforge-desktop tauri dev", detail: "The app opens as a local dev review surface after build proof passes." },
-  { id: "P2", label: "Package status", status: "No packaged executable", source: "M8R/M8S carryforward", detail: "No packaged executable or release artifact is created." },
-  { id: "P3", label: "Next scope", status: "Evidence pending", source: "M8T owner review", detail: "The next decision should be based on owner UI review, not promoted claims." }
-];
-
-const homeCards: Card[] = [
-  { id: "IA", label: "Navigation must change the page", status: "Repair required", source: "M8S owner feedback", detail: "The left rail now controls the active page, heading, content, status, and next action." },
-  { id: "PV", label: "Production value must rise", status: "Ready for owner UI review", source: "M8T product-grade UI shell", detail: "Spacing, hierarchy, density, active states, and empty states are rebuilt around a desktop workbench model." },
-  { id: "PB", label: "Proof boundaries stay visible", status: "Local-only", source: "M8S carryforward", detail: "The repair changes presentation only; it does not expand bridge, workspace, dataset, package, or engine behavior." }
+const proofRows: ProofRow[] = [
+  { id: "M2", label: "Dataset Studio", state: "Capability not connected", source: "DatasetCapabilityMap reference" },
+  { id: "M3", label: "Logic Factory", state: "Compile pass is not evidence", source: "Dry-run compiler posture" },
+  { id: "M4", label: "Visual Replay", state: "Replay explains one case", source: "Single case review" },
+  { id: "M5", label: "Evidence Cards", state: "Aggregate evidence not recorded", source: "EvidenceCard fixture posture" },
+  { id: "M7", label: "Workbench flow", state: "No real run recorded", source: "Integrated flow reference" }
 ];
 
 const boundaryNotes = [
-  "Only apps/nullforge-desktop/src/App.tsx and apps/nullforge-desktop/src/styles.css change app behavior.",
-  "The existing engine.cli_help_smoke action remains the only bridge command surface.",
-  "Static proof content remains hardcoded in the app; no fixture files, datasets, or private paths are read at runtime.",
-  "Owner validation results are not recorded by this milestone, and product validation is not claimed."
+  "Bridge surface is limited to engine.cli_help_smoke.",
+  "Workspace, dataset import, package, and engine workflows remain gated.",
+  "No real run, aggregate evidence, package, or release claim is recorded."
 ];
 
 function getStoredTheme(): ThemeId {
@@ -141,34 +201,134 @@ function StatusBadge({ status }: { status: string }) {
   return <span className={`status-badge status-badge--${statusClass(status)}`}>{status}</span>;
 }
 
-function WorkbenchCard({ item }: { item: Card }) {
+function SignalStrip() {
   return (
-    <article className="workbench-card">
-      <div className="workbench-card__topline"><span className="node-id">{item.id}</span><StatusBadge status={item.status} /></div>
-      <h3>{item.label}</h3>
-      <p>{item.detail}</p>
-      <strong>{item.source}</strong>
-    </article>
+    <section className="signal-strip" aria-label="Current workbench state">
+      {scopeSignals.map((signal) => (
+        <div key={signal.label}>
+          <span>{signal.label}</span>
+          <strong>{signal.value}</strong>
+          <StatusBadge status={signal.status} />
+        </div>
+      ))}
+    </section>
   );
-}
-
-function MetricStrip({ metrics }: { metrics: Metric[] }) {
-  return <dl className="metric-strip">{metrics.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd><span>{metric.note}</span></div>)}</dl>;
-}
-
-function EmptySurface({ title, status, children }: { title: string; status: string; children: ReactNode }) {
-  return <section className="empty-surface"><StatusBadge status={status} /><h3>{title}</h3><p>{children}</p></section>;
 }
 
 function PageHeader({ page }: { page: Page }) {
   return (
     <header className="page-header">
-      <div className="page-header__copy"><span className="eyebrow">{page.eyebrow}</span><h1>{page.title}</h1><p>{page.summary}</p></div>
-      <aside className="next-action"><StatusBadge status={page.status} /><strong>Next action</strong><span>{page.next}</span></aside>
+      <div className="page-header__copy">
+        <span className="eyebrow">{page.eyebrow}</span>
+        <h1>{page.title}</h1>
+        <p>{page.summary}</p>
+      </div>
+      <aside className="next-action" aria-label="Next action">
+        <StatusBadge status={page.status} />
+        <div>
+          <strong>{page.next}</strong>
+          <span>{page.blocked}</span>
+        </div>
+      </aside>
     </header>
   );
 }
 
+function PanelCard({ panel }: { panel: Panel }) {
+  const isBlocked = panel.tone === "blocked";
+  return (
+    <article className={`panel-card panel-card--${panel.tone ?? "warn"}`}>
+      <div className="panel-card__topline">
+        <span className="node-id">{panel.id}</span>
+        <StatusBadge status={panel.status} />
+      </div>
+      <h3>{panel.label}</h3>
+      <p>{panel.detail}</p>
+      <button type="button" className={isBlocked ? "quiet-action" : "secondary-action"} disabled={isBlocked}>
+        {panel.action}
+      </button>
+    </article>
+  );
+}
+
+function PanelGrid({ pageId }: { pageId: PageId }) {
+  return (
+    <section className="panel-grid" aria-label="Page actions">
+      {panelsByPage[pageId].map((panel) => (
+        <PanelCard panel={panel} key={panel.id} />
+      ))}
+    </section>
+  );
+}
+
+function ProofRegister() {
+  return (
+    <section className="proof-register" aria-label="Proof boundary register">
+      <div className="section-heading section-heading--compact">
+        <span className="eyebrow">Evidence register</span>
+        <h2>Compact proof boundary</h2>
+        <p>Source posture stays visible without turning the page into a proof memo.</p>
+      </div>
+      <div className="proof-table" role="table" aria-label="Current proof rows">
+        {proofRows.map((row) => (
+          <div className="proof-row" role="row" key={row.id}>
+            <span>{row.id}</span>
+            <strong>{row.label}</strong>
+            <StatusBadge status={row.state} />
+            <small>{row.source}</small>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function BoundaryPanel() {
+  return (
+    <section className="boundary-panel" aria-label="Scope boundaries">
+      <div className="section-heading section-heading--compact">
+        <span className="eyebrow">Scope</span>
+        <h2>Local review only</h2>
+        <p>Premium polish does not expand authority.</p>
+      </div>
+      <ul>
+        {boundaryNotes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function EmptyState({ page }: { page: Page }) {
+  return (
+    <section className="empty-state" aria-label="Blocked action reason">
+      <div>
+        <StatusBadge status={page.status} />
+        <h2>{page.blocked}</h2>
+        <p>Next implementation work must start from a separate scoped gate. This screen only prepares the review surface.</p>
+      </div>
+      <button type="button" className="quiet-action" disabled>
+        Capability not connected
+      </button>
+    </section>
+  );
+}
+
+function Section({ title, eyebrow, summary, children }: { title: string; eyebrow: string; summary: string; children: ReactNode }) {
+  return (
+    <section className="section-band">
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">{eyebrow}</span>
+          <h2>{title}</h2>
+        </div>
+        <p>{summary}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
 export function App() {
   const [theme, setTheme] = useState<ThemeId>(() => getStoredTheme());
   const [activePage, setActivePage] = useState<PageId>("home");
@@ -181,7 +341,10 @@ export function App() {
     window.localStorage.setItem("nullforge-theme", theme);
   }, [theme]);
 
-  const selectedThemeLabel = useMemo(() => themeOptions.find((option) => option.id === theme)?.label ?? "Low-glare slate", [theme]);
+  const selectedThemeLabel = useMemo(
+    () => themeOptions.find((option) => option.id === theme)?.label ?? "Low-glare slate",
+    [theme]
+  );
   const active = pages.find((page) => page.id === activePage) ?? pages[0];
 
   async function runBridgeSmoke() {
@@ -199,55 +362,113 @@ export function App() {
   function renderEnginePage() {
     return (
       <div className="page-stack">
-        <section className="bridge-panel">
-          <div className="bridge-panel__header">
-            <div><span className="eyebrow">Existing command</span><h2>engine.cli_help_smoke</h2><p>Fixed dev-only smoke surface from the accepted bridge behavior. It may return OK, BLOCKED, ERROR, or TIMEOUT.</p></div>
-            <button type="button" className="primary-action" onClick={runBridgeSmoke} disabled={isRunning}>{isRunning ? "Running" : "Run smoke"}</button>
+        <Section title="Bridge smoke console" eyebrow="Existing command" summary="One local smoke command is available for owner review.">
+          <div className="bridge-console">
+            <div>
+              <h3>engine.cli_help_smoke</h3>
+              <p>Runs the accepted bridge smoke only. No additional command surface is exposed.</p>
+            </div>
+            <button type="button" className="primary-action" onClick={runBridgeSmoke} disabled={isRunning}>
+              {isRunning ? "Running" : "Run smoke"}
+            </button>
           </div>
           {invokeError ? <p className="invoke-error">{invokeError}</p> : null}
           {result ? (
             <div className="bridge-result" aria-live="polite">
-              <dl className="bridge-metrics"><div><dt>Status</dt><dd><StatusBadge status={result.status} /></dd></div><div><dt>Duration</dt><dd>{result.duration_ms} ms</dd></div><div><dt>Exit code</dt><dd>{result.exit_code ?? "n/a"}</dd></div><div><dt>Bridge</dt><dd>{result.bridge_version}</dd></div></dl>
-              <section className="artifact-metadata"><div><span className="eyebrow">Artifacts</span><h3>Read-only metadata</h3></div><span className="artifact-count">{result.artifacts.length}</span>{result.artifacts.length > 0 ? <ul>{result.artifacts.map((artifact, index) => <li key={`${artifact}-${index}`}>{artifact}</li>)}</ul> : <p>No artifacts were returned by this bridge smoke.</p>}</section>
-              <div className="output-grid"><section><h3>stdout</h3><pre>{result.stdout_excerpt || "No stdout captured."}</pre></section><section><h3>stderr</h3><pre>{result.stderr_excerpt || "No stderr captured."}</pre></section></div>
+              <dl className="bridge-metrics">
+                <div><dt>Status</dt><dd><StatusBadge status={result.status} /></dd></div>
+                <div><dt>Duration</dt><dd>{result.duration_ms} ms</dd></div>
+                <div><dt>Exit code</dt><dd>{result.exit_code ?? "n/a"}</dd></div>
+                <div><dt>Bridge</dt><dd>{result.bridge_version}</dd></div>
+              </dl>
+              <div className="output-grid">
+                <section><h3>stdout</h3><pre>{result.stdout_excerpt || "No stdout captured."}</pre></section>
+                <section><h3>stderr</h3><pre>{result.stderr_excerpt || "No stderr captured."}</pre></section>
+              </div>
+              <section className="artifact-metadata">
+                <div><span className="eyebrow">Artifacts</span><h3>Returned metadata</h3></div>
+                <span className="artifact-count">{result.artifacts.length}</span>
+                {result.artifacts.length > 0 ? <ul>{result.artifacts.map((artifact, index) => <li key={`${artifact}-${index}`}>{artifact}</li>)}</ul> : <p>No artifacts were returned by this bridge smoke.</p>}
+              </section>
               {result.warnings.length > 0 ? <ul className="note-list">{result.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : null}
               {result.errors.length > 0 ? <ul className="error-list">{result.errors.map((error) => <li key={error.code}><strong>{error.code}</strong><span>{error.message}</span></li>)}</ul> : null}
             </div>
           ) : <div className="bridge-empty"><StatusBadge status="Evidence pending" /><p>Bridge smoke has not been run in this view.</p></div>}
+        </Section>
+        <PanelGrid pageId="engine" />
+        <BoundaryPanel />
+      </div>
+    );
+  }
+
+  function renderHomePage() {
+    return (
+      <div className="page-stack">
+        <section className="home-hero">
+          <div>
+            <span className="eyebrow">Premium polish pass</span>
+            <h2>Focused pages, compact boundaries, fewer explanations.</h2>
+            <p>Use the rail to inspect one surface at a time. Missing capabilities are shown as blocked work, not filler copy.</p>
+          </div>
+          <div className="home-hero__status">
+            <StatusBadge status="Ready for owner review" />
+            <strong>Low-glare slate</strong>
+            <span>Theme persists locally. No added package or permission.</span>
+          </div>
         </section>
-        <EmptySurface title="No additional bridge controls are implemented" status="Local-only">The Engine Bridge page does not add commands, process behavior, workspace access, or engine workflow execution.</EmptySurface>
+        <PanelGrid pageId="home" />
+        <section className="page-map" aria-label="Workbench pages">
+          {pages.filter((page) => page.id !== "home").map((page) => (
+            <button type="button" className="page-jump" key={page.id} onClick={() => setActivePage(page.id)}>
+              <span>{page.eyebrow}</span>
+              <strong>{page.label}</strong>
+              <StatusBadge status={page.status} />
+            </button>
+          ))}
+        </section>
+        <BoundaryPanel />
       </div>
     );
   }
 
   function renderPage() {
     if (activePage === "engine") return renderEnginePage();
-    if (activePage === "home") {
-      return <div className="page-stack"><section className="home-hero"><div><span className="eyebrow">M8T shell repair</span><h2>Seven focused workbench pages, one proof-bound shell</h2><p>The left rail now behaves like navigation. Each click changes the page, heading, content, and next action.</p></div><div className="home-hero__status"><StatusBadge status="Ready for owner UI review" /><strong>Default theme: Low-glare slate</strong><span>Non-white background, localStorage persistence, no theme dependency.</span></div></section><section className="receipt-strip">{["Local-only", "Synthetic proof only", "Evidence pending", "No packaged executable", "Placeholder only"].map((receipt) => <span key={receipt}>{receipt}</span>)}</section><Section title="M8S issues translated into UI repairs" eyebrow="Owner feedback import" summary="Information architecture, production value, and proof-boundary preservation without broad app work."><CardGrid cards={homeCards} /></Section><section className="page-map"><div className="section-heading"><span className="eyebrow">Pages</span><h2>Focused surfaces in the shell</h2><p>Use the rail to open one workbench surface at a time.</p></div><div className="page-map__grid">{pages.filter((page) => page.id !== "home").map((page) => <button type="button" className="page-jump" key={page.id} onClick={() => setActivePage(page.id)}><span>{page.eyebrow}</span><strong>{page.label}</strong><small>{page.status}</small></button>)}</div></section></div>;
-    }
-    if (activePage === "package") {
-      return <div className="page-stack"><MetricStrip metrics={metricsByPage.package ?? []} /><Section title="Local dev review, not a packaged product" eyebrow="Readiness posture" summary="Runnable path and current limitations without release or product-validation claims."><CardGrid cards={readinessCards} /></Section><section className="boundary-list"><div className="section-heading"><span className="eyebrow">Proof boundaries</span><h2>Authority that remains unchanged</h2><p>These limits are part of the UI repair, not hidden release notes.</p></div><ul>{boundaryNotes.map((note) => <li key={note}>{note}</li>)}</ul></section></div>;
-    }
-    const cards = cardsByPage[activePage as keyof typeof cardsByPage];
-    return <div className="page-stack"><MetricStrip metrics={metricsByPage[activePage] ?? []} /><Section title={active.title === "Dataset Studio" ? "Synthetic capability map, no import workflow" : active.title === "Logic Factory" ? "Compiler proof without strategy promotion" : active.title === "Visual Replay" ? "A single-case explanation surface" : "Traceable cards with visible gaps"} eyebrow={`${active.short} posture`} summary={active.summary}><CardGrid cards={cards} /></Section>{activePage === "evidence" ? <Section title="Accepted slices at a glance" eyebrow="Proof lane" summary="Static, read-only source references. No runtime fixture reads or new app capabilities."><CardGrid cards={proofLane} wide /></Section> : <EmptySurface title={`${active.label} runtime workflow is not implemented`} status="Placeholder only">This focused page is a designed placeholder surface inside the local UI shell; it does not add runtime capability.</EmptySurface>}</div>;
+    if (activePage === "home") return renderHomePage();
+    return (
+      <div className="page-stack">
+        <PanelGrid pageId={activePage} />
+        {activePage === "evidence" ? <ProofRegister /> : <EmptyState page={active} />}
+        {activePage === "package" ? <BoundaryPanel /> : null}
+      </div>
+    );
   }
 
   return (
     <main className="workbench-shell">
       <aside className="context-rail" aria-label="NullForge workbench navigation">
-        <div className="brand-lockup"><span className="brand-mark">NF</span><div><strong>NullForge</strong><span>Local Desktop Workbench</span></div></div>
-        <nav className="rail-nav" aria-label="Workbench pages">{pages.map((page) => <button type="button" key={page.id} className={page.id === activePage ? "rail-nav__item rail-nav__item--active" : "rail-nav__item"} aria-current={page.id === activePage ? "page" : undefined} onClick={() => setActivePage(page.id)}><span>{page.short}</span><small>{page.status}</small></button>)}</nav>
-        <section className="theme-panel"><div><span className="eyebrow">Theme</span><h2>{selectedThemeLabel}</h2></div><label htmlFor="theme-select">Workbench colors</label><select id="theme-select" value={theme} onChange={(event) => setTheme(event.target.value as ThemeId)}>{themeOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}</select></section>
+        <div className="brand-lockup"><span className="brand-mark">NF</span><div><strong>NullForge</strong><span>Local Workbench</span></div></div>
+        <nav className="rail-nav" aria-label="Workbench pages">
+          {pages.map((page) => (
+            <button type="button" key={page.id} className={page.id === activePage ? "rail-nav__item rail-nav__item--active" : "rail-nav__item"} aria-current={page.id === activePage ? "page" : undefined} onClick={() => setActivePage(page.id)}>
+              <span>{page.short}</span>
+              <small>{page.status}</small>
+            </button>
+          ))}
+        </nav>
+        <section className="theme-panel" aria-labelledby="theme-panel-title">
+          <div><span className="eyebrow">Theme</span><h2 id="theme-panel-title">{selectedThemeLabel}</h2></div>
+          <label htmlFor="theme-select">Workbench colors</label>
+          <select id="theme-select" value={theme} onChange={(event) => setTheme(event.target.value as ThemeId)}>
+            {themeOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+          </select>
+        </section>
       </aside>
-      <section className="workbench-main"><div className="top-strip"><span>M8T Product-Grade Workbench Shell</span><span>Local-only</span><span>Theme selector enabled</span></div><PageHeader page={active} /><section className="active-page"><h2 className="sr-only">{active.label}</h2>{renderPage()}</section></section>
+      <section className="workbench-main">
+        <div className="top-strip"><span>M8U Premium Polish</span><span>Local dev app</span><span>Bridge smoke available</span></div>
+        <PageHeader page={active} />
+        <SignalStrip />
+        <section className="active-page"><h2 className="sr-only">{active.label}</h2>{renderPage()}</section>
+      </section>
     </main>
   );
-}
-
-function Section({ title, eyebrow, summary, children }: { title: string; eyebrow: string; summary: string; children: ReactNode }) {
-  return <section className="section-band"><div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2><p>{summary}</p></div>{children}</section>;
-}
-
-function CardGrid({ cards, wide = false }: { cards: Card[]; wide?: boolean }) {
-  return <div className={wide ? "card-grid card-grid--five" : "card-grid card-grid--three"}>{cards.map((card) => <WorkbenchCard item={card} key={card.id} />)}</div>;
 }

@@ -635,3 +635,15 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8T Milestone Brief](../../milestones/M8T-product-grade-ui-shell/MILESTONE_BRIEF.md) | M8T owner feedback and bounded scope. | Milestone source; no broad app build authorization. |
 | [M8T Acceptance](../../milestones/M8T-product-grade-ui-shell/ACCEPTANCE.md) | Acceptance criteria for page navigation, theme, boundaries, and build/scan closeout. | Milestone acceptance source. |
 | [MB-T013 Audit](../../audits/nullforge/MB-T013/AUDIT_REPORT.md) | M8T closeout audit. | PASS after checks at closeout. |
+
+## M8U Product Content Hygiene + Premium Workbench Polish artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8U Handoff](milestones/M8U/M8U_HANDOFF.md) | M8U closeout handoff and owner premium UI review state. | Active M8U source; UI/content/design polish only; no packaged executable or product-validation claim. |
+| [M8U Owner Premium UI Review Checklist](milestones/M8U/M8U_OWNER_PREMIUM_UI_REVIEW_CHECKLIST.md) | Owner checklist for reviewing premium polish, content hygiene, page states, theme, boundaries, and bridge smoke. | Owner review template only; owner validation results not recorded. |
+| [M8U Limitations And Non-Claims](milestones/M8U/M8U_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8U Content Inventory](milestones/M8U/M8U_CONTENT_INVENTORY.md) | M8U content pressure points and repair summary. | Active M8U content hygiene record. |
+| [M8U Milestone Brief](../../milestones/M8U-product-content-premium-ui/MILESTONE_BRIEF.md) | M8U owner feedback and bounded scope. | Milestone source; no broad app build authorization. |
+| [M8U Acceptance](../../milestones/M8U-product-content-premium-ui/ACCEPTANCE.md) | Acceptance criteria for content hygiene, premium polish, theme, boundaries, build, and return ZIP. | Milestone acceptance source. |
+| [MB-T014 Audit](../../audits/nullforge/MB-T014/AUDIT_REPORT.md) | M8U closeout audit. | PASS after checks at closeout. |
