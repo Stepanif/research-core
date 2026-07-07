@@ -1,5 +1,5 @@
-﻿import { profileRows } from "../data/appModel";
-import { StatusChip } from "../ui/StatusChip";
+﻿import { profileRows } from "../app/appState";
+import { Badge } from "../ui/Badge";
 
 export function ResearchProfileDock() {
   return (
@@ -9,14 +9,17 @@ export function ResearchProfileDock() {
           <strong>Research Profile</strong>
           <small>No workspace selected</small>
         </span>
-        <StatusChip status="Closed" tone="neutral" />
+        <Badge label="Local" tone="neutral" />
       </summary>
       <div className="profile-dock__body">
         {profileRows.map((row) => (
-          <div className="profile-row" key={row.label}>
-            <span>{row.label}</span>
-            <strong className={"tone-" + row.tone}>{row.value}</strong>
-          </div>
+          <article className="profile-line" key={row.label}>
+            <div>
+              <strong>{row.label}</strong>
+              <p>{row.detail}</p>
+            </div>
+            <Badge label={row.state} tone={row.tone} />
+          </article>
         ))}
       </div>
     </details>

@@ -1,26 +1,28 @@
-﻿import type { PageDefinition, PageId } from "../data/appModel";
-import { artifactRequirements } from "../data/appModel";
-import { decisionStates, evidenceCards } from "../data/pageContent";
-import { DisclosurePanel } from "../ui/DisclosurePanel";
-import { CardGrid, PageHero, RequirementList } from "./pageParts";
+﻿import { Badge } from "../ui/Badge";
+import { Disclosure } from "../ui/Disclosure";
+import { EmptyState } from "../ui/EmptyState";
+import { Panel } from "../ui/Panel";
+import { PageCanvas } from "./PageCanvas";
 
-export function EvidencePage({ page, onNavigate }: { page: PageDefinition; onNavigate: (page: PageId) => void }) {
+const evidenceInputs = ["Run output", "Controls", "Limitations", "Review decision"];
+
+export function EvidencePage() {
   return (
-    <div className="page-stack">
-      <PageHero page={page} />
-      <DisclosurePanel eyebrow="Evidence actions" title="Evidence card requirements" summary="Decision support remains available as detail, not as unearned output.">
-        <CardGrid cards={evidenceCards} onNavigate={onNavigate} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Requirements" title="Decision inputs" summary="Every evidence card should be backed by reviewable artifacts.">
-        <RequirementList items={artifactRequirements} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Decision states" title="Review outcomes remain closed" summary="Available labels describe workflow posture, not performance or product quality.">
-        <div className="decision-strip">
-          {decisionStates.map((state) => (
-            <span key={state}>{state}</span>
-          ))}
+    <PageCanvas page="evidence">
+      <section className="split-surface split-surface--evidence">
+        <Panel variant="glass" className="focus-card">
+          <span className="eyebrow">Evidence readiness</span>
+          <h2>No evidence card exists.</h2>
+          <p>Evidence will appear only after ResearchCore artifacts, controls, and limitations are available.</p>
+          <Badge label="Awaiting artifacts" tone="waiting" />
+        </Panel>
+        <EmptyState title="No evidence to review" detail="This shell does not invent results, provider data, model output, or decision quality." status="Evidence pending" />
+      </section>
+      <Disclosure title="Decision inputs" summary="Inputs stay visible as requirements, not as results.">
+        <div className="evidence-inputs">
+          {evidenceInputs.map((item) => <span key={item}>{item}</span>)}
         </div>
-      </DisclosurePanel>
-    </div>
+      </Disclosure>
+    </PageCanvas>
   );
 }

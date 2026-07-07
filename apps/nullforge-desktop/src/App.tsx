@@ -1,5 +1,5 @@
-﻿import { AppShell } from "./shell/AppShell";
+﻿import { NullForgeApp } from "./app/NullForgeApp";
 
 export function App() {
-  return <AppShell />;
+  return <NullForgeApp />;
 }

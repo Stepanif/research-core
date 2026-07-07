@@ -1,24 +1,35 @@
-﻿import type { PageDefinition, PageId } from "../data/appModel";
-import { artifactRequirements } from "../data/appModel";
-import { dataCards } from "../data/pageContent";
-import { DisclosurePanel } from "../ui/DisclosurePanel";
+﻿import { setupRequirements } from "../app/appState";
+import { Badge } from "../ui/Badge";
+import { Disclosure } from "../ui/Disclosure";
 import { EmptyState } from "../ui/EmptyState";
-import { CardGrid, PageHero, QuietNote, RequirementList } from "./pageParts";
+import { Panel } from "../ui/Panel";
+import { PageCanvas } from "./PageCanvas";
 
-export function DataPage({ page, onNavigate }: { page: PageDefinition; onNavigate: (page: PageId) => void }) {
+export function DataPage() {
   return (
-    <div className="page-stack">
-      <PageHero page={page} />
-      <DisclosurePanel eyebrow="Dataset path" title="Workspace setup path" summary="The data path remains visible while unavailable actions stay below the primary surface.">
-        <CardGrid cards={dataCards} onNavigate={onNavigate} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Capability map" title="Waiting for accepted metadata" summary="Capability mapping should be derived from actual dataset metadata after intake exists.">
-        <RequirementList items={artifactRequirements.slice(0, 2)} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Intake tasks" title="No active tasks" summary="No import, scan, or mutation task is running in this local state.">
-        <EmptyState title="No dataset selected" detail="Dataset intake waits for workspace access and a connected import path." action="Workspace required" status="Waiting for data" />
-        <QuietNote>Data intake remains unavailable until workspace behavior is explicitly connected.</QuietNote>
-      </DisclosurePanel>
-    </div>
+    <PageCanvas page="data">
+      <section className="split-surface">
+        <Panel variant="glass" className="focus-card">
+          <span className="eyebrow">Workspace gate</span>
+          <h2>No dataset surface opens before workspace access.</h2>
+          <p>NullForge is not showing file lists, provider feeds, or imported metadata because that behavior is not connected.</p>
+          <Badge label="Dataset intake closed" tone="closed" />
+        </Panel>
+        <EmptyState title="No dataset selected" detail="Connect workspace behavior before intake, metadata review, or capability mapping can appear." status="Waiting for data" />
+      </section>
+      <Disclosure title="Data requirements" summary="Secondary requirements are available here without crowding the page.">
+        <div className="requirement-list">
+          {setupRequirements.slice(0, 2).map((item) => (
+            <article className="requirement-row" key={item.label}>
+              <div>
+                <strong>{item.label}</strong>
+                <p>{item.detail}</p>
+              </div>
+              <Badge label={item.state} tone={item.tone} />
+            </article>
+          ))}
+        </div>
+      </Disclosure>
+    </PageCanvas>
   );
 }

@@ -1,32 +1,45 @@
-﻿import type { PageDefinition, PageId } from "../data/appModel";
-import { artifactRequirements } from "../data/appModel";
-import { logicCards, logicNodes } from "../data/pageContent";
-import { DisclosurePanel } from "../ui/DisclosurePanel";
-import { CardGrid, PageHero, QuietNote, RequirementList } from "./pageParts";
+﻿import { Badge } from "../ui/Badge";
+import { Disclosure } from "../ui/Disclosure";
+import { Panel } from "../ui/Panel";
+import { PageCanvas } from "./PageCanvas";
 
-export function LogicPage({ page, onNavigate }: { page: PageDefinition; onNavigate: (page: PageId) => void }) {
+const logicPath = [
+  { label: "Idea", state: "Empty" },
+  { label: "Controls", state: "Required" },
+  { label: "Test plan", state: "Unavailable" },
+  { label: "Artifacts", state: "Waiting" }
+];
+
+export function LogicPage() {
   return (
-    <div className="page-stack">
-      <PageHero page={page} />
-      <DisclosurePanel eyebrow="Logic canvas" title="Builder structure" summary="The builder shape is preserved as secondary detail, not as an active workflow.">
-        <div className="logic-map" aria-label="Logic structure">
-          {logicNodes.map((node) => (
-            <article className="logic-node" key={node.label}>
-              <strong>{node.label}</strong>
-              <span>{node.status}</span>
+    <PageCanvas page="logic">
+      <Panel variant="glass" className="logic-composer">
+        <div>
+          <span className="eyebrow">Logic path</span>
+          <h2>No research idea is active.</h2>
+          <p>The page shows structure without opening generation, compile, or runtime behavior.</p>
+        </div>
+        <div className="logic-path" aria-label="Logic structure">
+          {logicPath.map((item) => (
+            <article className="logic-path__node" key={item.label}>
+              <strong>{item.label}</strong>
+              <span>{item.state}</span>
             </article>
           ))}
         </div>
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Action detail" title="Logic actions and boundaries" summary="Unavailable setup actions stay reachable without occupying the primary surface.">
-        <CardGrid cards={logicCards} onNavigate={onNavigate} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Builder requirements" title="What must exist before a run" summary="Structure comes before execution; execution is not connected here.">
-        <RequirementList items={artifactRequirements.slice(1, 5)} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Details" title="LogicCard boundary" summary="Logic should become a reviewable card before compile and test-plan steps are exposed.">
-        <QuietNote>No generated logic, model output, or run result is shown in this shell.</QuietNote>
-      </DisclosurePanel>
-    </div>
+      </Panel>
+      <Disclosure title="Builder requirements" summary="Creation, compile, and execution remain unavailable until prior context exists.">
+        <div className="requirement-list">
+          <article className="requirement-row">
+            <div><strong>Workspace and data context</strong><p>Logic needs accepted local context before a card can be created.</p></div>
+            <Badge label="Required" tone="waiting" />
+          </article>
+          <article className="requirement-row">
+            <div><strong>Compiler path</strong><p>Compile and test-plan actions are intentionally closed in this shell.</p></div>
+            <Badge label="Not connected" tone="closed" />
+          </article>
+        </div>
+      </Disclosure>
+    </PageCanvas>
   );
 }

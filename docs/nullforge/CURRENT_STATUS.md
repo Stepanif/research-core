@@ -2,6 +2,26 @@
 
 Date: 2026-07-07
 
+Active phase: M8Z_PASS_READY_FOR_OWNER_CLEAN_ROOM_UI_REVIEW
+
+Active ticket: MB-T018 M8Z clean-room premium frontend shell closeout
+
+State: M8Z_PASS_READY_FOR_OWNER_CLEAN_ROOM_UI_REVIEW pending final return ZIP and owner launch.
+
+M8Z status: Completed as a bounded clean-room premium frontend shell rebuild. The current local dev app displays the owner-provided NullForge logo reference directly, replaces the active M8Y shell scaffold with a new app/shell/page/ui/style structure, keeps primary navigation only in the rail, hides appearance selection in Settings, collapses Research Profile into the lower-left rail dock, removes duplicate page chrome, composes each page around one primary job, moves secondary detail into disclosure/context surfaces, preserves the existing constrained engine availability check, and avoids fake metrics/providers/model inventories/claims.
+
+Theme status: Low-glare slate remains the default selectable theme; Amber desk and Graphite remain selectable through Settings using React state, CSS variables, and localStorage only.
+
+Owner-review status: OWNER_CLEAN_ROOM_UI_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Next action: Filip should review the M8Z dev app using docs/nullforge/milestones/M8Z/M8Z_OWNER_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---# NullForge Current Status
+
+Date: 2026-07-07
+
 Active phase: M8Y_PASS_READY_FOR_OWNER_PREMIUM_SHELL_REVIEW
 
 Active ticket: MB-T017 M8Y premium shell rebuild closeout

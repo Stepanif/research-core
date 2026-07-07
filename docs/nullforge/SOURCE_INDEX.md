@@ -701,3 +701,17 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8Y Handoff](milestones/M8Y/M8Y_HANDOFF.md) | M8Y closeout handoff and owner premium shell review state. | Active M8Y source; UI-only rebuild; no packaged executable or product-validation claim. |
 | [MB-T017 M8Y Test Results Summary](../../reports/nullforge/MB-T017/M8Y_TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
 | [MB-T017 M8Y Audit](../../audits/nullforge/MB-T017/M8Y_AUDIT_REPORT.md) | M8Y milestone closeout audit. | PASS. |
+## M8Z Clean-Room Premium Frontend Shell Rebuild artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8Z Source Context And Owner Rejection](milestones/M8Z/M8Z_SOURCE_CONTEXT_AND_OWNER_REJECTION.md) | Records extracted pack, preflight, and owner rejection context. | Active M8Z source context; UI-only rebuild authority. |
+| [M8Z Logo Gate](milestones/M8Z/M8Z_LOGO_GATE.md) | Records owner logo asset path and implementation. | Active M8Z brand source; owner raster displayed directly. |
+| [M8Z Clean-Room Frontend Rebuild](milestones/M8Z/M8Z_CLEAN_ROOM_FRONTEND_REBUILD.md) | Records new active source structure and removed old imports. | Active M8Z implementation source; no dependency/Tauri/bridge expansion. |
+| [M8Z App Copy Scan](milestones/M8Z/M8Z_APP_COPY_SCAN.md) | Required old-import, internal, fake-data, and unsafe-claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8Z Owner Review Checklist](milestones/M8Z/M8Z_OWNER_REVIEW_CHECKLIST.md) | Owner checklist for reviewing logo, shell, pages, and boundaries. | Owner review template only; owner validation results not recorded. |
+| [M8Z Evidence Matrix](milestones/M8Z/M8Z_EVIDENCE_MATRIX.md) | Proof/non-proof matrix for M8Z. | UI rebuild evidence only. |
+| [M8Z Limitations And Non-Claims](milestones/M8Z/M8Z_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8Z Handoff](milestones/M8Z/M8Z_HANDOFF.md) | M8Z closeout handoff and owner clean-room UI review state. | Active M8Z source; UI-only rebuild; no packaged executable or product-validation claim. |
+| [MB-T018 Test Results Summary](../../reports/nullforge/MB-T018/TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
+| [MB-T018 Audit](../../audits/nullforge/MB-T018/AUDIT_REPORT.md) | M8Z milestone closeout audit. | PASS. |

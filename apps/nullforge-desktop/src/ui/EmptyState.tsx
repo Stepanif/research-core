@@ -1,31 +1,25 @@
-﻿import { Button } from "./Button";
-import { StatusChip } from "./StatusChip";
-import type { StatusTone } from "../data/appModel";
+﻿import type { Tone } from "../app/appState";
+import { Badge } from "./Badge";
 
 export function EmptyState({
   title,
   detail,
-  action,
   status,
-  tone = "pending"
+  tone = "waiting"
 }: {
   title: string;
   detail: string;
-  action: string;
   status: string;
-  tone?: StatusTone;
+  tone?: Tone;
 }) {
   return (
     <section className="empty-state" aria-label={title}>
-      <span className="empty-state__mark" aria-hidden="true" />
+      <span className="empty-state__signal" aria-hidden="true" />
       <div>
-        <StatusChip status={status} tone={tone} />
-        <h2>{title}</h2>
+        <Badge label={status} tone={tone} />
+        <h3>{title}</h3>
         <p>{detail}</p>
       </div>
-      <Button variant="quiet" disabled>
-        {action}
-      </Button>
     </section>
   );
 }

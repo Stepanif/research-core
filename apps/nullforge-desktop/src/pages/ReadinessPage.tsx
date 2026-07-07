@@ -1,27 +1,36 @@
-﻿import type { PageDefinition, PageId } from "../data/appModel";
-import { readinessRequirements, setupFlow } from "../data/appModel";
-import { nextReadinessSteps, readinessCards } from "../data/pageContent";
-import { DisclosurePanel } from "../ui/DisclosurePanel";
-import { CardGrid, FlowList, PageHero, RequirementList } from "./pageParts";
+﻿import { setupRequirements } from "../app/appState";
+import { Badge } from "../ui/Badge";
+import { Disclosure } from "../ui/Disclosure";
+import { Panel } from "../ui/Panel";
+import { PageCanvas } from "./PageCanvas";
 
-export function ReadinessPage({ page, onNavigate }: { page: PageDefinition; onNavigate: (page: PageId) => void }) {
+export function ReadinessPage() {
   return (
-    <div className="page-stack">
-      <PageHero page={page} />
-      <DisclosurePanel eyebrow="Readiness map" title="Current setup sequence" summary="The current state remains transparent without filling the primary surface with every dependency.">
-        <FlowList items={setupFlow} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Local state" title="Readiness actions" summary="Local preview and closed package or workspace states remain available for review.">
-        <CardGrid cards={readinessCards} onNavigate={onNavigate} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Required areas" title="What must be connected" summary="These areas stay visible so the app does not overstate current capability.">
-        <RequirementList items={readinessRequirements} />
-      </DisclosurePanel>
-      <DisclosurePanel eyebrow="Next steps" title="Make one capability real at a time" summary="Workspace setup should precede data intake, logic, replay, and evidence surfaces.">
-        <div className="next-step-list">
-          {nextReadinessSteps.map((item) => <p key={item}>{item}</p>)}
+    <PageCanvas page="readiness">
+      <Panel variant="glass" className="readiness-map">
+        <div>
+          <span className="eyebrow">State map</span>
+          <h2>Local shell review is available. Product capabilities remain gated.</h2>
+          <p>This page keeps current availability clear without claiming workspace, data, evidence, package, or release readiness.</p>
         </div>
-      </DisclosurePanel>
-    </div>
+        <div className="readiness-key">
+          <Badge label="Local only" tone="neutral" />
+          <Badge label="No package yet" tone="waiting" />
+        </div>
+      </Panel>
+      <Disclosure title="Closed capabilities" summary="A compact record of what must be connected later." defaultOpen>
+        <div className="requirement-list">
+          {setupRequirements.map((item) => (
+            <article className="requirement-row" key={item.label}>
+              <div>
+                <strong>{item.label}</strong>
+                <p>{item.detail}</p>
+              </div>
+              <Badge label={item.state} tone={item.tone} />
+            </article>
+          ))}
+        </div>
+      </Disclosure>
+    </PageCanvas>
   );
 }
