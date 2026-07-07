@@ -673,3 +673,17 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8W Milestone Brief](../../milestones/M8W-visual-system-page-surfaces/MILESTONE_BRIEF.md) | M8W owner feedback, extracted pack context, and bounded scope. | Milestone source; no functional expansion authorization. |
 | [M8W Acceptance](../../milestones/M8W-visual-system-page-surfaces/ACCEPTANCE.md) | Acceptance criteria for visual system, page surfaces, theme, scans, build, ZIP, and launch. | Milestone acceptance source. |
 | [MB-T016 Audit](../../audits/nullforge/MB-T016/AUDIT_REPORT.md) | M8W closeout audit. | PASS after app-source scans and build. |
+
+## M8X Calm Pro Shell + Brand Restoration + Progressive Disclosure artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8X Source Context And Owner Critique](milestones/M8X/M8X_SOURCE_CONTEXT_AND_OWNER_CRITIQUE.md) | Records owner problem, prompt-as-source-pack handling, missing expected bundle paths, and M8W baseline. | Active M8X source context; does not invent missing screenshots/assets. |
+| [M8X Brand And Disclosure Implementation](milestones/M8X/M8X_BRAND_AND_DISCLOSURE_IMPLEMENTATION.md) | Records brand, shell density, and disclosure implementation summary. | Active M8X implementation source; UI-only. |
+| [M8X App Copy Scan](milestones/M8X/M8X_APP_COPY_SCAN.md) | Required app-source internal-label, fake-preview, and unsafe-claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8X Owner Calm Pro UI Review Checklist](milestones/M8X/M8X_OWNER_CALM_PRO_UI_REVIEW_CHECKLIST.md) | Owner checklist for reviewing logo, calm density, disclosure, trust boundaries, theme, and engine check. | Owner review template only; owner validation results not recorded. |
+| [M8X Evidence Matrix](milestones/M8X/M8X_EVIDENCE_MATRIX.md) | Proof/non-proof matrix for M8X. | UI repair evidence only. |
+| [M8X Limitations And Non-Claims](milestones/M8X/M8X_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8X Handoff](milestones/M8X/M8X_HANDOFF.md) | M8X closeout handoff and owner calm-pro UI review state. | Active M8X source; UI-only repair; no packaged executable or product-validation claim. |
+| [MB-T017 Test Results Summary](../../reports/nullforge/MB-T017/TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
+| [MB-T017 Audit](../../audits/nullforge/MB-T017/AUDIT_REPORT.md) | M8X milestone closeout audit. | PASS. |

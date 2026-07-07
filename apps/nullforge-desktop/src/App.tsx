@@ -78,12 +78,12 @@ const pages: Page[] = [
     label: "Home",
     short: "Home",
     eyebrow: "Local workbench",
-    title: "Good morning, Filip",
-    summary: "See the current local workspace state, what is available now, and what needs setup before research work can begin.",
-    status: "Local only",
+    title: "Start with one local readiness action",
+    summary: "NullForge is quiet until a real workspace exists. Review what is available now and what remains gated before research work begins.",
+    status: "No workspace selected",
     tone: "neutral",
     primaryAction: "Review readiness",
-    next: "Start with workspace readiness and the engine check."
+    next: "Confirm the current local preview state."
   },
   {
     id: "data",
@@ -158,7 +158,8 @@ const pages: Page[] = [
     summary: "Separate the current local preview from capabilities that require later implementation and review.",
     status: "No package yet",
     tone: "pending",
-    primaryAction: "Review current state",
+    primaryAction: "Current state",
+    primaryDisabled: true,
     next: "This is a local preview build with no packaged executable."
   }
 ];
@@ -400,6 +401,28 @@ function ActionButton({ children, disabled, onClick, variant = "primary" }: { ch
   );
 }
 
+function NullForgeLogo() {
+  return (
+    <div className="nullforge-logo" aria-label="NullForge">
+      <svg className="nullforge-logo__mark" viewBox="0 0 48 48" role="img" aria-label="NullForge mark">
+        <defs>
+          <linearGradient id="nf-mark-gradient" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="var(--accent-cyan)" />
+            <stop offset="0.55" stopColor="var(--accent)" />
+            <stop offset="1" stopColor="var(--accent-strong)" />
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="40" height="40" rx="10" fill="var(--mark-bg)" />
+        <path d="M15 34V14l18 20V14" fill="none" stroke="url(#nf-mark-gradient)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5" />
+        <path d="M35 11l5-4M38 17h6M35 23l5 4" fill="none" stroke="var(--accent-strong)" strokeLinecap="round" strokeWidth="2.5" />
+      </svg>
+      <div className="nullforge-logo__wordmark">
+        <strong>NullForge</strong>
+        <span>Local research workbench</span>
+      </div>
+    </div>
+  );
+}
 function SectionPanel({ eyebrow, title, summary, children, className = "" }: { eyebrow: string; title: string; summary?: string; children: ReactNode; className?: string }) {
   const panelClass = ("section-panel " + className).trim();
   return (
@@ -416,6 +439,38 @@ function SectionPanel({ eyebrow, title, summary, children, className = "" }: { e
   );
 }
 
+function DisclosurePanel({ eyebrow, title, summary, children, className = "", defaultOpen = false }: { eyebrow?: string; title: string; summary: string; children: ReactNode; className?: string; defaultOpen?: boolean }) {
+  const panelClass = ("disclosure-panel " + className).trim();
+  return (
+    <details className={panelClass} open={defaultOpen}>
+      <summary>
+        <span className="disclosure-summary-copy">
+          {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
+          <strong>{title}</strong>
+          <small>{summary}</small>
+        </span>
+        <span className="disclosure-icon" aria-hidden="true" />
+      </summary>
+      <div className="disclosure-body">{children}</div>
+    </details>
+  );
+}
+
+function FocusPanel({ eyebrow, title, detail, status, tone, children }: { eyebrow: string; title: string; detail: string; status: string; tone: StatusTone; children?: ReactNode }) {
+  return (
+    <section className="focus-panel" aria-label={title}>
+      <div>
+        <span className="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{detail}</p>
+      </div>
+      <aside className="focus-panel__state">
+        <StatusBadge status={status} tone={tone} />
+        {children ? <span>{children}</span> : null}
+      </aside>
+    </section>
+  );
+}
 function ResearchProfile() {
   return (
     <section className="research-profile" aria-label="Research Profile">
@@ -424,20 +479,19 @@ function ResearchProfile() {
           <span className="eyebrow">Research Profile</span>
           <h2>Local / Market Research</h2>
         </div>
-        <span className="profile-mark">N</span>
+        <StatusBadge status="No workspace selected" tone="blocked" />
       </div>
-      <div className="profile-orbit" aria-hidden="true">
-        <span />
-        <strong>NF</strong>
-      </div>
-      <div className="profile-rows">
-        {profileRows.map((row) => (
-          <div className="profile-row" key={row.label}>
-            <span>{row.label}</span>
-            <strong className={"tone-" + row.tone}>{row.value}</strong>
-          </div>
-        ))}
-      </div>
+      <details className="profile-details">
+        <summary>Current state</summary>
+        <div className="profile-rows">
+          {profileRows.map((row) => (
+            <div className="profile-row" key={row.label}>
+              <span>{row.label}</span>
+              <strong className={"tone-" + row.tone}>{row.value}</strong>
+            </div>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
@@ -446,11 +500,7 @@ function SideRail({ activePage, onNavigate, theme, selectedThemeLabel, onThemeCh
   return (
     <aside className="side-rail" aria-label="NullForge navigation">
       <div className="brand-lockup">
-        <span className="brand-mark">N</span>
-        <div>
-          <strong>NullForge</strong>
-          <span>Intelligence Workbench</span>
-        </div>
+        <NullForgeLogo />
       </div>
       <nav className="rail-nav" aria-label="Workbench pages">
         {pages.map((page) => (
@@ -462,7 +512,7 @@ function SideRail({ activePage, onNavigate, theme, selectedThemeLabel, onThemeCh
             onClick={() => onNavigate(page.id)}
           >
             <span>{page.label}</span>
-            <small>{page.status}</small>
+            {page.id === activePage ? <small>{page.status}</small> : null}
           </button>
         ))}
       </nav>
@@ -486,10 +536,10 @@ function SideRail({ activePage, onNavigate, theme, selectedThemeLabel, onThemeCh
 function TopBar({ active, onNavigate }: { active: Page; onNavigate: (page: PageId) => void }) {
   return (
     <div className="top-bar">
-      <button type="button" className="search-command" disabled aria-label="Search workspace is not connected">
-        <span>Search workspace</span>
-        <kbd>Ctrl K</kbd>
-      </button>
+      <div className="top-context" aria-label="Workspace state">
+        <span>Workspace</span>
+        <strong>No workspace selected</strong>
+      </div>
       <div className="top-status" aria-label="Current local state">
         <StatusBadge status="Local only" tone="neutral" />
         <StatusBadge status="No package yet" tone="pending" />
@@ -608,56 +658,59 @@ function EmptySurface({ title, detail, action, status, tone = "pending" }: { tit
 
 function HomePage({ onNavigate, onEngineCheck }: { onNavigate: (page: PageId) => void; onEngineCheck: () => void }) {
   return (
-    <div className="page-stack">
-      <section className="home-overview">
-        <div className="home-overview__lead">
-          <span className="eyebrow">Workspace summary</span>
-          <h2>Ready to review. Waiting for workspace setup.</h2>
-          <p>The shell is intentionally quiet until real local work is connected. Start with the readiness map or run the engine availability check.</p>
-        </div>
-        <div className="home-overview__actions">
-          <ActionButton onClick={() => onNavigate("readiness")}>Review readiness</ActionButton>
-          <ActionButton variant="secondary" onClick={onEngineCheck}>Check ResearchCore Engine</ActionButton>
-        </div>
-      </section>
-      <SurfaceGrid cards={homeCards} onNavigate={onNavigate} onEngineCheck={onEngineCheck} />
-      <SectionPanel eyebrow="Setup sequence" title="Work surfaces unlock in order" summary="No counts or operational claims appear until the app has real workspace artifacts.">
+    <div className="page-stack page-stack--calm">
+      <FocusPanel
+        eyebrow="Workspace summary"
+        title="No workspace selected"
+        detail="The primary surface stays focused on readiness. Data, logic, replay, and evidence remain visible as paths, but detailed requirements are collapsed until needed."
+        status="Needs setup"
+        tone="blocked"
+      >
+        Engine check available from the Engine page.
+      </FocusPanel>
+      <DisclosurePanel eyebrow="Setup sequence" title="Work surfaces unlock in order" summary="Workspace first; artifacts and evidence only after real ResearchCore outputs exist.">
         <FlowMap />
-      </SectionPanel>
-      <section className="page-launchpad" aria-label="Workbench pages">
-        {pages.filter((page) => page.id !== "home").map((page) => (
-          <button type="button" key={page.id} className="launch-tile" onClick={() => onNavigate(page.id)}>
-            <span>{page.eyebrow}</span>
-            <strong>{page.label}</strong>
-            <StatusBadge status={page.status} tone={page.tone} />
-          </button>
-        ))}
-      </section>
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Workbench areas" title="Secondary surfaces" summary="Data, logic, replay, evidence, engine, and readiness remain reachable without crowding the home surface.">
+        <section className="page-launchpad" aria-label="Workbench pages">
+          {pages.filter((page) => page.id !== "home").map((page) => (
+            <button type="button" key={page.id} className="launch-tile" onClick={() => onNavigate(page.id)}>
+              <span>{page.eyebrow}</span>
+              <strong>{page.label}</strong>
+              <StatusBadge status={page.status} tone={page.tone} />
+            </button>
+          ))}
+        </section>
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Action detail" title="Current reachable actions" summary="Workspace setup, engine check, and readiness remain reviewable from the correct layer.">
+        <SurfaceGrid cards={homeCards} onNavigate={onNavigate} onEngineCheck={onEngineCheck} />
+      </DisclosurePanel>
     </div>
   );
 }
 
 function DataPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   return (
-    <div className="page-stack page-grid-two">
-      <SectionPanel eyebrow="Dataset library" title="No dataset selected" summary="Local dataset surfaces remain empty until workspace access and intake are available." className="span-wide">
-        <EmptySurface title="Workspace not configured" detail="Choose a local workspace before importing datasets, mapping capability, or reviewing file metadata." action="Requires workspace setup" status="Needs setup" tone="blocked" />
-      </SectionPanel>
-      <SurfaceGrid cards={dataCards} onNavigate={onNavigate} />
-      <SectionPanel eyebrow="Capability map" title="Waiting for accepted metadata" summary="Capability mapping should be derived from actual dataset metadata, not copied from previews.">
+    <div className="page-stack page-stack--calm">
+      <FocusPanel eyebrow="Dataset library" title="Workspace not configured" detail="Dataset intake waits for workspace access. No file picker, import task, or dataset inventory is implied by this preview." status="Needs setup" tone="blocked" />
+      <DisclosurePanel eyebrow="Dataset details" title="Workspace setup path" summary="The page keeps the data path visible while disabled actions stay below the primary surface.">
+        <SurfaceGrid cards={dataCards} onNavigate={onNavigate} />
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Capability map" title="Waiting for accepted metadata" summary="Capability mapping should be derived from actual dataset metadata, not copied from previews.">
         <RequirementList items={artifactRequirements.slice(0, 2)} />
-      </SectionPanel>
-      <SectionPanel eyebrow="Ingestion tasks" title="No active tasks" summary="No import, scan, or mutation task is running in this local preview.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Ingestion tasks" title="No active tasks" summary="No import, scan, or mutation task is running in this local preview.">
         <div className="quiet-note">Data intake will stay disabled until workspace behavior is explicitly connected.</div>
-      </SectionPanel>
+      </DisclosurePanel>
     </div>
   );
 }
 
 function LogicPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   return (
-    <div className="page-stack page-grid-two">
-      <SectionPanel eyebrow="Logic canvas" title="No research idea selected" summary="The page is shaped as a builder, but no compiler or runtime behavior is exposed." className="span-wide">
+    <div className="page-stack page-stack--calm">
+      <FocusPanel eyebrow="Logic setup" title="No research idea selected" detail="The logic path is present, but creation, compilation, test-plan generation, and runtime execution are not connected in this shell." status="Not connected" tone="blocked" />
+      <DisclosurePanel eyebrow="Logic canvas" title="Builder structure" summary="The builder shape is preserved as secondary detail, not as an active workflow.">
         <div className="logic-canvas" aria-label="Logic structure preview">
           {[
             { label: "Idea", status: "Empty" },
@@ -671,22 +724,24 @@ function LogicPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
             </div>
           ))}
         </div>
-      </SectionPanel>
-      <SurfaceGrid cards={logicCards} onNavigate={onNavigate} />
-      <SectionPanel eyebrow="Builder requirements" title="What must exist before a run" summary="Structure comes before execution; execution is not connected here.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Action detail" title="Logic actions and boundaries" summary="Disabled setup actions stay reachable without occupying the primary surface.">
+        <SurfaceGrid cards={logicCards} onNavigate={onNavigate} />
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Builder requirements" title="What must exist before a run" summary="Structure comes before execution; execution is not connected here.">
         <RequirementList items={artifactRequirements.slice(1, 5)} />
-      </SectionPanel>
-      <SectionPanel eyebrow="Details" title="LogicCard boundary" summary="Logic should become a reviewable card before compile and test-plan steps are exposed.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Details" title="LogicCard boundary" summary="Logic should become a reviewable card before compile and test-plan steps are exposed.">
         <div className="quiet-note">No generated logic, model output, or run result is shown in this shell.</div>
-      </SectionPanel>
+      </DisclosurePanel>
     </div>
   );
 }
 
 function ReplayPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   return (
-    <div className="page-stack page-grid-two">
-      <SectionPanel eyebrow="Replay viewer" title="Awaiting run artifacts" summary="Replay is reserved for explaining one recorded case after artifacts exist." className="span-wide">
+    <div className="page-stack page-stack--calm">
+      <SectionPanel eyebrow="Replay viewer" title="Awaiting run artifacts" summary="Replay is reserved for explaining one recorded case after artifacts exist.">
         <div className="replay-viewer" aria-label="Replay viewer empty state">
           <div className="timeline-track"><span /></div>
           <div className="timeline-labels">
@@ -697,53 +752,55 @@ function ReplayPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
           <p>No replay session is selected.</p>
         </div>
       </SectionPanel>
-      <SurfaceGrid cards={replayCards} onNavigate={onNavigate} />
-      <SectionPanel eyebrow="Selected replay" title="No case selected" summary="Case inspection appears only after a ResearchCore run produces replayable output.">
+      <DisclosurePanel eyebrow="Replay actions" title="Artifact requirements" summary="Replay actions stay visible in detail until real run artifacts exist.">
+        <SurfaceGrid cards={replayCards} onNavigate={onNavigate} />
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Selected replay" title="No case selected" summary="Case inspection appears only after a ResearchCore run produces replayable output.">
         <EmptySurface title="No replay available" detail="Run artifacts are required before the viewer can show time, decision, and outcome context." action="Requires run artifacts" status="Waiting for artifacts" />
-      </SectionPanel>
-      <SectionPanel eyebrow="Boundary" title="Replay explains one case" summary="Aggregate evidence remains the decision surface.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Boundary" title="Replay explains one case" summary="Aggregate evidence remains the decision surface.">
         <RequirementList items={artifactRequirements.slice(2, 5)} />
-      </SectionPanel>
+      </DisclosurePanel>
     </div>
   );
 }
 
 function EvidencePage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   return (
-    <div className="page-stack page-grid-two">
-      <SectionPanel eyebrow="Evidence cards" title="Evidence awaiting ResearchCore artifacts" summary="Evidence surfaces stay empty until actual run outputs and controls are available." className="span-wide">
-        <EmptySurface title="No evidence card selected" detail="Evidence review needs aggregate results, comparison controls, limitations, and audit status before any decision state is useful." action="Await artifacts" status="Evidence pending" />
-      </SectionPanel>
-      <SurfaceGrid cards={evidenceCards} onNavigate={onNavigate} />
-      <SectionPanel eyebrow="Requirements" title="Decision inputs" summary="Every evidence card should be backed by reviewable artifacts.">
+    <div className="page-stack page-stack--calm">
+      <FocusPanel eyebrow="Evidence cards" title="Evidence awaiting ResearchCore artifacts" detail="Evidence appears after real ResearchCore artifacts exist. The shell does not invent evidence cards, results, or review decisions." status="Evidence pending" tone="pending" />
+      <DisclosurePanel eyebrow="Evidence actions" title="Evidence card requirements" summary="Decision support remains available as detail, not as unearned proof.">
+        <SurfaceGrid cards={evidenceCards} onNavigate={onNavigate} />
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Requirements" title="Decision inputs" summary="Every evidence card should be backed by reviewable artifacts.">
         <RequirementList items={artifactRequirements} />
-      </SectionPanel>
-      <SectionPanel eyebrow="Decision states" title="Review outcomes remain gated" summary="Available labels describe workflow posture, not performance or product quality.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Decision states" title="Review outcomes remain gated" summary="Available labels describe workflow posture, not performance or product quality.">
         <div className="decision-strip">
           {['Continue testing', 'Repair', 'Archive', 'Quarantine'].map((state) => (
             <span key={state}>{state}</span>
           ))}
         </div>
-      </SectionPanel>
+      </DisclosurePanel>
     </div>
   );
 }
 
 function EnginePage({ result, invokeError, isRunning, onEngineCheck, onNavigate }: { result: BridgeSmokeResponse | null; invokeError: string | null; isRunning: boolean; onEngineCheck: () => void; onNavigate: (page: PageId) => void }) {
+  const currentStatus = isRunning ? "Checking" : result ? result.status : "Not checked";
+  const currentTone = isRunning ? "pending" : result ? bridgeTone(result.status) : "pending";
   return (
-    <div className="page-stack page-grid-two">
-      <SectionPanel eyebrow="Local check" title="ResearchCore Engine availability" summary="One allowlisted check is available. Broader research commands remain closed." className="span-wide">
+    <div className="page-stack page-stack--calm">
+      <SectionPanel eyebrow="Local check" title="ResearchCore Engine availability" summary="One allowlisted check is available. Broader research commands remain closed.">
         <div className="engine-check-card">
           <div>
-            <StatusBadge status={result ? result.status : "Not checked"} tone={result ? bridgeTone(result.status) : "pending"} />
-            <h2>{result ? "Latest check result" : "Engine check has not run"}</h2>
-            <p>{result ? "The local bridge returned a response for the constrained availability check." : "Run the check to confirm whether the local engine help surface can answer."}</p>
+            <StatusBadge status={currentStatus} tone={currentTone} />
+            <h2>{isRunning ? "Checking engine availability" : result ? "Latest check result" : "Engine check has not run"}</h2>
+            <p>{isRunning ? "Waiting for the local bridge response." : result ? "The local bridge returned a response for the constrained availability check." : "Use the page action to confirm whether the local engine help surface can answer."}</p>
           </div>
-          <ActionButton onClick={onEngineCheck} disabled={isRunning}>{isRunning ? "Checking" : "Check ResearchCore Engine"}</ActionButton>
         </div>
         {invokeError ? <p className="invoke-error">{invokeError}</p> : null}
-        <details className="diagnostics">
-          <summary>Diagnostics</summary>
+        <DisclosurePanel className="diagnostics-panel" eyebrow="Diagnostics" title="Bridge command details" summary="Command and bridge identifiers are kept in tertiary detail.">
           <dl>
             <div>
               <dt>Command ID</dt>
@@ -758,9 +815,9 @@ function EnginePage({ result, invokeError, isRunning, onEngineCheck, onNavigate 
               <dd>Availability check only</dd>
             </div>
           </dl>
-        </details>
+        </DisclosurePanel>
         {result ? (
-          <div className="engine-result" aria-live="polite">
+          <DisclosurePanel className="engine-result" eyebrow="Latest result" title="Returned engine check details" summary="Output excerpts and returned metadata from the constrained availability check." defaultOpen>
             <dl className="metric-grid">
               <div><dt>Status</dt><dd><StatusBadge status={result.status} tone={bridgeTone(result.status)} /></dd></div>
               <div><dt>Duration</dt><dd>{result.duration_ms} ms</dd></div>
@@ -785,48 +842,53 @@ function EnginePage({ result, invokeError, isRunning, onEngineCheck, onNavigate 
             </section>
             {result.warnings.length > 0 ? <ul className="note-list">{result.warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : null}
             {result.errors.length > 0 ? <ul className="error-list">{result.errors.map((error) => <li key={error.code}><strong>{error.code}</strong><span>{error.message}</span></li>)}</ul> : null}
-          </div>
+          </DisclosurePanel>
         ) : null}
       </SectionPanel>
-      <SurfaceGrid cards={[{
-        label: "G1",
-        title: "Current bridge",
-        status: "Engine check available",
-        tone: "available",
-        detail: "The check can confirm local help-surface reachability only.",
-        action: "Check engine"
-      }, {
-        label: "G2",
-        title: "Research workflow",
-        status: "Not connected",
-        tone: "blocked",
-        detail: "No general engine workflow, sidecar, workspace access, or research run action is exposed.",
-        action: "Requires next build step",
-        disabled: true
-      }, {
-        label: "G3",
-        title: "Readiness",
-        status: "Local only",
-        tone: "neutral",
-        detail: "Engine details belong in diagnostics so the normal workflow stays clean.",
-        action: "Open readiness",
-        target: "readiness"
-      }]} onNavigate={onNavigate} onEngineCheck={onEngineCheck} />
+      <DisclosurePanel eyebrow="Engine scope" title="Available and gated engine surfaces" summary="The check remains reachable while broader engine actions stay closed.">
+        <SurfaceGrid cards={[{
+          label: "G1",
+          title: "ResearchCore Engine",
+          status: "Engine check available",
+          tone: "available",
+          detail: "The check can confirm local help-surface reachability only.",
+          action: "Check engine"
+        }, {
+          label: "G2",
+          title: "Research workflow",
+          status: "Not connected",
+          tone: "blocked",
+          detail: "No general engine workflow, sidecar, workspace access, or research run action is exposed.",
+          action: "Requires next build step",
+          disabled: true
+        }, {
+          label: "G3",
+          title: "Readiness",
+          status: "Local only",
+          tone: "neutral",
+          detail: "Engine details belong in diagnostics so the normal workflow stays clean.",
+          action: "Open readiness",
+          target: "readiness"
+        }]} onNavigate={onNavigate} onEngineCheck={onEngineCheck} />
+      </DisclosurePanel>
     </div>
   );
 }
 
 function ReadinessPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   return (
-    <div className="page-stack page-grid-two">
-      <SectionPanel eyebrow="Overview" title="Local preview, not a package" summary="The workbench shell is reviewable. Real work still needs workspace, data, logic, artifacts, and evidence connections." className="span-wide">
+    <div className="page-stack page-stack--calm">
+      <FocusPanel eyebrow="Overview" title="Local preview, not a package" detail="The workbench shell is reviewable. Real work still needs workspace, data, logic, artifacts, and evidence connections." status="No package yet" tone="pending" />
+      <DisclosurePanel eyebrow="Readiness map" title="Current setup sequence" summary="The current state remains transparent without filling the primary surface with every dependency.">
         <FlowMap items={setupFlow} />
-      </SectionPanel>
-      <SurfaceGrid cards={readinessCards} onNavigate={onNavigate} />
-      <SectionPanel eyebrow="Required areas" title="What must be connected" summary="These areas are intentionally visible so the app does not overstate current capability.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Preview state" title="Readiness actions" summary="Local preview and blocked package/workspace states remain available for review.">
+        <SurfaceGrid cards={readinessCards} onNavigate={onNavigate} />
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Required areas" title="What must be connected" summary="These areas are intentionally visible so the app does not overstate current capability.">
         <RequirementList items={readinessRequirements} />
-      </SectionPanel>
-      <SectionPanel eyebrow="Next best steps" title="Make one capability real at a time" summary="The next product step should connect workspace selection before data intake, logic, replay, or evidence surfaces.">
+      </DisclosurePanel>
+      <DisclosurePanel eyebrow="Next best steps" title="Make one capability real at a time" summary="The next product step should connect workspace selection before data intake, logic, replay, or evidence surfaces.">
         <div className="next-step-list">
           {[
             "Connect workspace setup with explicit local access rules.",
@@ -835,7 +897,7 @@ function ReadinessPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
             "Keep package, installer, signing, and update work separate."
           ].map((item) => <p key={item}>{item}</p>)}
         </div>
-      </SectionPanel>
+      </DisclosurePanel>
     </div>
   );
 }

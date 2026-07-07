@@ -1,5 +1,26 @@
 # NullForge Current Status
 
+Date: 2026-07-07
+
+Active phase: M8X_PASS_READY_FOR_OWNER_CALM_PRO_UI_REVIEW
+
+Active ticket: MB-T017 M8X calm pro shell closeout
+
+State: M8X_PASS_READY_FOR_OWNER_CALM_PRO_UI_REVIEW pending final return ZIP and owner launch.
+
+M8X status: Completed as a bounded Calm Pro Shell + Brand Restoration + Progressive Disclosure repair. The current local dev app restores a visible NullForge rail logo and wordmark, reduces first-screen density, moves page details into accordions/details surfaces, keeps engine diagnostics collapsed by default, preserves the existing constrained engine availability check, and avoids fake metrics/providers/model inventories/claims.
+
+Theme status: Low-glare slate remains the default selectable theme; Amber desk and Graphite remain selectable using React state, CSS variables, and localStorage only.
+
+Owner-review status: OWNER_CALM_PRO_UI_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Next action: Filip should review the M8X dev app using docs/nullforge/milestones/M8X/M8X_OWNER_CALM_PRO_UI_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---
+# NullForge Current Status
+
 Date: 2026-07-06
 
 Active phase: M8W_PASS_READY_FOR_OWNER_VISUAL_SYSTEM_REVIEW
