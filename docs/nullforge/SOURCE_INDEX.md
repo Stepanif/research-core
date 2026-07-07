@@ -687,3 +687,17 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8X Handoff](milestones/M8X/M8X_HANDOFF.md) | M8X closeout handoff and owner calm-pro UI review state. | Active M8X source; UI-only repair; no packaged executable or product-validation claim. |
 | [MB-T017 Test Results Summary](../../reports/nullforge/MB-T017/TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
 | [MB-T017 Audit](../../audits/nullforge/MB-T017/AUDIT_REPORT.md) | M8X milestone closeout audit. | PASS. |
+## M8Y Logo-Gated Premium Shell Rebuild artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8Y Source Context And Rebuild Decision](milestones/M8Y/M8Y_SOURCE_CONTEXT_AND_REBUILD_DECISION.md) | Records extracted pack, preflight, owner logo reference handling, and scaffold rebuild decision. | Active M8Y source context; UI-only rebuild authority. |
+| [M8Y Frontend Scaffold Rebuild](milestones/M8Y/M8Y_FRONTEND_SCAFFOLD_REBUILD.md) | Records modular app-local source structure and scope boundaries. | Active M8Y implementation source; no dependency/Tauri/bridge expansion. |
+| [M8Y Logo And Brand Integration](milestones/M8Y/M8Y_LOGO_AND_BRAND_INTEGRATION.md) | Records logo restoration approach and limitation. | Active M8Y brand source; app-local SVG/CSS only. |
+| [M8Y App Copy Scan](milestones/M8Y/M8Y_APP_COPY_SCAN.md) | Required app-source internal/fake/claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8Y Owner Premium Shell Review Checklist](milestones/M8Y/M8Y_OWNER_PREMIUM_SHELL_REVIEW_CHECKLIST.md) | Owner checklist for reviewing logo, shell, disclosure, operability, and boundaries. | Owner review template only; owner validation results not recorded. |
+| [M8Y Evidence Matrix](milestones/M8Y/M8Y_EVIDENCE_MATRIX.md) | Proof/non-proof matrix for M8Y. | UI rebuild evidence only. |
+| [M8Y Limitations And Non-Claims](milestones/M8Y/M8Y_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8Y Handoff](milestones/M8Y/M8Y_HANDOFF.md) | M8Y closeout handoff and owner premium shell review state. | Active M8Y source; UI-only rebuild; no packaged executable or product-validation claim. |
+| [MB-T017 M8Y Test Results Summary](../../reports/nullforge/MB-T017/M8Y_TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
+| [MB-T017 M8Y Audit](../../audits/nullforge/MB-T017/M8Y_AUDIT_REPORT.md) | M8Y milestone closeout audit. | PASS. |

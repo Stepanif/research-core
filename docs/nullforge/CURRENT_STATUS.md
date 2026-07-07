@@ -1,4 +1,24 @@
-# NullForge Current Status
+﻿# NullForge Current Status
+
+Date: 2026-07-07
+
+Active phase: M8Y_PASS_READY_FOR_OWNER_PREMIUM_SHELL_REVIEW
+
+Active ticket: MB-T017 M8Y premium shell rebuild closeout
+
+State: M8Y_PASS_READY_FOR_OWNER_PREMIUM_SHELL_REVIEW pending final return ZIP and owner launch.
+
+M8Y status: Completed as a bounded logo-gated premium shell rebuild. The current local dev app uses a modular brand/data/shell/pages/ui scaffold, restores a visible NullForge mark and wordmark in the left rail, moves appearance selection into Settings, collapses Research Profile into the lower-left rail dock, removes the duplicate top-right current-page button, keeps every page focused on one primary state/action, moves secondary detail into disclosures, keeps engine diagnostics collapsed, preserves the existing constrained engine availability check, and avoids fake metrics/providers/model inventories/claims.
+
+Theme status: Low-glare slate remains the default selectable theme; Amber desk and Graphite remain selectable through Settings using React state, CSS variables, and localStorage only.
+
+Owner-review status: OWNER_PREMIUM_SHELL_REVIEW_READY; OWNER_VALIDATION_RESULTS_NOT_RECORDED.
+
+Executable/package status: NO_PACKAGED_EXECUTABLE.
+
+Next action: Filip should review the M8Y dev app using docs/nullforge/milestones/M8Y/M8Y_OWNER_PREMIUM_SHELL_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---# NullForge Current Status
 
 Date: 2026-07-07
 
