@@ -1,0 +1,99 @@
+{
+  "manifest_id": "m7.synthetic_end_to_end_trace.v1",
+  "manifest_version": "m7.mvp_trace_manifest.v1",
+  "created_by_ticket": "MVP-T002",
+  "milestone": "M7 Narrow MVP Integration",
+  "authority_status": "SYNTHETIC_TRACE_ONLY",
+  "runtime_status": "NOT_EXECUTABLE",
+  "m8_status": "PAUSED",
+  "source_boundary": {
+    "real_researchcore_engine_run": false,
+    "real_dataset_import": false,
+    "es_zip_imported": false,
+    "es_derived_fixture_committed": false,
+    "private_data_used": false,
+    "bridge_expansion_authorized": false,
+    "sidecar_or_process_expansion_authorized": false,
+    "tauri_permission_expansion_authorized": false,
+    "workspace_filesystem_expansion_authorized": false,
+    "dependency_change_authorized": false,
+    "release_readiness_claim": false,
+    "owner_validation_claim": false,
+    "market_edge_claim": false,
+    "financial_advice_claim": false
+  },
+  "trace_steps": [
+    {
+      "step_id": "m2.dataset_capability",
+      "milestone": "M2",
+      "artifact_refs": [
+        "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+        "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json"
+      ],
+      "status": "ACCEPTED_SYNTHETIC_REFERENCE",
+      "claim_limit": "Synthetic dataset-capability proof only; no real data import or trading-validity claim."
+    },
+    {
+      "step_id": "m3.logic_and_testplan",
+      "milestone": "M3",
+      "artifact_refs": [
+        "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+        "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+        "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+        "fixtures/nullforge/m3/controls/required_controls_valid_breakout.json"
+      ],
+      "status": "ACCEPTED_DRY_RUN_REFERENCE",
+      "claim_limit": "Handwritten and dry-run references only; no executable TestPlan or engine run."
+    },
+    {
+      "step_id": "m4.visual_replay",
+      "milestone": "M4",
+      "artifact_refs": [
+        "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+        "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json"
+      ],
+      "status": "ACCEPTED_EXPLANATORY_REPLAY_REFERENCE",
+      "claim_limit": "Synthetic Visual Replay is explanatory only and not aggregate evidence."
+    },
+    {
+      "step_id": "m5.evidence_card",
+      "milestone": "M5",
+      "artifact_refs": [
+        "fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json",
+        "fixtures/nullforge/m5/evidence_cards/MANIFEST.json"
+      ],
+      "status": "ACCEPTED_SYNTHETIC_EVIDENCECARD_REFERENCE",
+      "claim_limit": "Synthetic EvidenceCard fixture only; not real evidence, product validation, or release readiness."
+    },
+    {
+      "step_id": "m7.integrated_viewer_input",
+      "milestone": "M7",
+      "artifact_refs": [
+        "docs/nullforge/milestones/M7/M7_END_TO_END_USER_FLOW_CONTRACT.md",
+        "docs/nullforge/milestones/M7/M7_SYNTHETIC_TRACE_MANIFEST.md"
+      ],
+      "status": "READY_FOR_READ_ONLY_VIEWER",
+      "claim_limit": "May be displayed statically; no file reads, bridge expansion, or runtime execution."
+    },
+    {
+      "step_id": "m8.owner_validation_hold",
+      "milestone": "M8",
+      "artifact_refs": [],
+      "status": "PAUSED_PENDING_SEPARATE_HUMAN_AUTHORIZATION",
+      "claim_limit": "No owner validation starts in M7."
+    }
+  ],
+  "non_claims": [
+    "not a ResearchCore Engine run",
+    "not a real backtest",
+    "not real aggregate evidence",
+    "not ES.zip support",
+    "not private data handling",
+    "not market edge",
+    "not trading validity",
+    "not financial advice",
+    "not owner validation",
+    "not private alpha readiness",
+    "not public release readiness"
+  ]
+}

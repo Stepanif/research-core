@@ -1,0 +1,47 @@
+{
+  "manifest_version": "m2.dataset_manifest.v1",
+  "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+  "dataset_name": "NullForge M2 Synthetic OHLCV Tiny Fixture",
+  "source_kind": "synthetic",
+  "source_reference": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.csv",
+  "provenance_note": "Synthetic fixture fabricated for M2 only. No ES.zip, ES-derived, private, broker, workspace, or local-user data was used.",
+  "instrument": "SYNTH-M2",
+  "timeframe": "1m",
+  "timezone": "UTC",
+  "session_model": "synthetic_regular_session",
+  "columns": [
+    { "name": "timestamp", "semantic_type": "datetime_utc", "required": true },
+    { "name": "open", "semantic_type": "decimal_price", "required": true },
+    { "name": "high", "semantic_type": "decimal_price", "required": true },
+    { "name": "low", "semantic_type": "decimal_price", "required": true },
+    { "name": "close", "semantic_type": "decimal_price", "required": true },
+    { "name": "volume", "semantic_type": "integer_volume", "required": true }
+  ],
+  "row_count": 8,
+  "quality_flags": [
+    "synthetic_only",
+    "tiny_fixture",
+    "not_market_valid",
+    "not_license_validation",
+    "not_strategy_evidence"
+  ],
+  "capability_inputs": {
+    "has_ohlcv": true,
+    "has_volume": true,
+    "has_intraday_bars": true,
+    "has_tick_data": false,
+    "has_bid_ask": false,
+    "has_corporate_actions": false,
+    "has_session_calendar": "approximate",
+    "row_count": 8
+  },
+  "non_claims": [
+    "does_not_prove_real_es_zip_import",
+    "does_not_use_es_derived_rows",
+    "does_not_use_private_or_local_data",
+    "does_not_prove_trading_validity",
+    "does_not_prove_financial_advice_safety",
+    "does_not_prove_data_license_clearance",
+    "does_not_prove_product_readiness"
+  ]
+}

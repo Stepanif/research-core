@@ -1,0 +1,86 @@
+{
+  "compiled_identity": {
+    "compiled_spec_id": "compiled.m3.synthetic.valid.breakout.dry_run.v1",
+    "compiled_spec_version": "m3.compiled_logic_spec.fixture.v1",
+    "compile_status": "COMPILE_PASS",
+    "compiler_contract_ref": "docs/nullforge/logic/COMPILER_VALIDATION_CONTRACT.md",
+    "source_logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+    "source_logic_card_ref": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+    "dry_run_fingerprint": "m3-dry-run-valid-breakout-v1"
+  },
+  "compile_context": {
+    "mode": "DRY_RUN_FIXTURE_ONLY",
+    "created_by_ticket": "LF-T004",
+    "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+    "dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+    "dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+    "provenance_status": "SYNTHETIC_ONLY",
+    "warnings": [
+      "one_minute_intraday_bars is APPROXIMATE in the M2 synthetic DatasetCapabilityMap",
+      "dry-run fixture only",
+      "not evidence",
+      "not an engine run"
+    ]
+  },
+  "compiled_logic": {
+    "signal_inputs": [
+      {
+        "name": "close",
+        "known_at": "bar_close"
+      },
+      {
+        "name": "prior_close_1",
+        "known_at": "before_decision_time"
+      },
+      {
+        "name": "prior_close_2",
+        "known_at": "before_decision_time"
+      },
+      {
+        "name": "volume",
+        "known_at": "bar_close"
+      },
+      {
+        "name": "prior_volume_1",
+        "known_at": "before_decision_time"
+      }
+    ],
+    "entry_rule": "close_t > close_t_minus_1 and close_t > close_t_minus_2 and volume_t > volume_t_minus_1",
+    "entry_timing": "next bar open after decision_time",
+    "exit_rule": "exit after one synthetic bar or at fixture end, whichever comes first",
+    "no_future_data_assertion": "All signal inputs are known at or before decision_time."
+  },
+  "controls": {
+    "required_nulls": [
+      "null.m3.synthetic.direction_flip.v1",
+      "null.m3.synthetic.delayed_entry.v1"
+    ],
+    "required_ablations": [
+      "ablation.m3.synthetic.remove_volume.v1"
+    ],
+    "control_status": "DECLARED_NOT_RUN"
+  },
+  "testplan_requirements": {
+    "testplan_id": "testplan.m3.synthetic.valid.breakout.dry_run.v1",
+    "target_metric": "fixture_contract_compile_status_only",
+    "split_policy": "No real train/validation/holdout split; fixture is too small and is used only for compiler-contract proof.",
+    "cost_assumptions": "Fixture-only placeholder; no cost, slippage, fill, or performance claim.",
+    "allowed_engine_command_class": "M3_DRY_RUN_NO_ENGINE_COMMAND_AUTHORIZED",
+    "execution_authority": "NONE_IN_M3"
+  },
+  "non_claims": [
+    "not evidence",
+    "not generated logic",
+    "not market edge",
+    "not profitability",
+    "not financial advice",
+    "not a real strategy",
+    "not a ResearchCore Engine run",
+    "not a backtest",
+    "not full ES.zip support",
+    "not private data handling",
+    "not product readiness",
+    "not public release readiness",
+    "not M4 readiness"
+  ]
+}

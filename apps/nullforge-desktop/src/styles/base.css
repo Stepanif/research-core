@@ -1,0 +1,157 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--app-bg);
+}
+
+button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.screen-reader-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.button--primary {
+  border-color: color-mix(in srgb, var(--teal) 68%, var(--brass));
+  background: linear-gradient(135deg, var(--teal), var(--cyan));
+  color: #061112;
+  box-shadow: 0 14px 26px rgb(101 198 180 / 18%);
+}
+
+.button--secondary {
+  background: var(--surface);
+  color: var(--text-strong);
+}
+
+.button--quiet {
+  background: color-mix(in srgb, var(--panel-soft) 86%, black);
+  color: var(--muted);
+}
+
+.button:hover:not(:disabled),
+.text-button:hover:not(:disabled),
+.theme-option:hover,
+.sidebar-nav__item:hover {
+  border-color: var(--cyan);
+}
+
+.button:disabled {
+  opacity: 0.62;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--text);
+  font-size: 0.69rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.badge--good,
+.badge--available {
+  border-color: color-mix(in srgb, var(--green) 58%, var(--line));
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.badge--waiting {
+  border-color: color-mix(in srgb, var(--amber) 60%, var(--line));
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.badge--closed {
+  border-color: color-mix(in srgb, var(--red) 58%, var(--line));
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.badge--neutral {
+  border-color: var(--line-strong);
+  background: var(--panel-soft);
+  color: var(--cyan);
+}
+
+.text-button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.text-button--block {
+  width: fit-content;
+  margin-top: 12px;
+}

@@ -1,0 +1,25 @@
+{
+  "manifest_id": "manifest.m4.render_states.v1",
+  "version": "m4.render_state_manifest.v1",
+  "created_by_ticket": "VR-T003",
+  "render_states": [
+    {
+      "render_state_id": "renderstate.m4.synthetic.breakout.v1",
+      "path": "fixtures/nullforge/m4/render_states/synthetic_breakout_render_state.json",
+      "source_replay_card_ref": "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+      "contract_ref": "docs/nullforge/visual_replay/REPLAY_RENDER_STATE_CONTRACT.md",
+      "provenance_status": "SYNTHETIC_ONLY",
+      "contains_real_market_data": false,
+      "contains_es_zip_data": false,
+      "contains_es_derived_rows": false,
+      "contains_private_data": false,
+      "runtime_renderer_claim": false
+    }
+  ],
+  "boundary_assertions": [
+    "Render-state fixtures are deterministic data snapshots.",
+    "Render-state fixtures do not require a chart library or dependency change.",
+    "Render-state fixtures do not authorize file access, workspace access, bridge expansion, sidecar behavior, or Tauri permission expansion.",
+    "Render-state fixtures are not aggregate evidence, not EvidenceCard, not a real backtest, not market edge, and not financial advice."
+  ]
+}

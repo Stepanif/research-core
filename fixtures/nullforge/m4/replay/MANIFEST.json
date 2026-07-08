@@ -1,0 +1,39 @@
+{
+  "manifest_id": "manifest.m4.synthetic.replay.v1",
+  "version": "m4.replay_manifest.v1",
+  "created_by_ticket": "VR-T002",
+  "fixtures": [
+    {
+      "fixture_id": "replaycard.m4.synthetic.breakout.v1",
+      "path": "fixtures/nullforge/m4/replay/synthetic_breakout_replay_card.json",
+      "provenance_status": "SYNTHETIC_ONLY",
+      "contains_real_market_data": false,
+      "contains_es_zip_data": false,
+      "contains_es_derived_rows": false,
+      "contains_private_data": false,
+      "purpose": "Single example replay fixture for M4 Visual Replay proof."
+    }
+  ],
+  "source_references": {
+    "m2_dataset_capability_map": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+    "m3_logic_card": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+    "m3_test_plan": "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+    "m4_contract": "docs/nullforge/visual_replay/VISUAL_REPLAY_CONTRACT.md"
+  },
+  "lineage_assertions": [
+    "Fixture is hand-authored and synthetic.",
+    "Fixture does not import ES.zip.",
+    "Fixture does not contain ES-derived rows.",
+    "Fixture does not contain private data.",
+    "Fixture does not represent real market data.",
+    "Fixture is not evidence, not EvidenceCard, not a backtest, and not market edge."
+  ],
+  "execution_assertions": {
+    "engine_run_status": "NOT_RUN",
+    "bridge_expansion_authorized": false,
+    "sidecar_expansion_authorized": false,
+    "tauri_permission_expansion_authorized": false,
+    "dependency_change_authorized": false,
+    "m5_authorized": false
+  }
+}

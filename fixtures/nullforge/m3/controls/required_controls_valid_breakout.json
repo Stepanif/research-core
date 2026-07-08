@@ -1,0 +1,77 @@
+{
+  "controls_manifest_id": "controls.m3.synthetic.valid.breakout.required.v1",
+  "version": "m3.controls.fixture.v1",
+  "status": "DECLARED_NOT_RUN",
+  "created_by_ticket": "LF-T005",
+  "policy_ref": "docs/nullforge/logic/NULL_ABLATION_POLICY.md",
+  "source_logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+  "source_logic_card_ref": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+  "source_compiled_spec_id": "compiled.m3.synthetic.valid.breakout.dry_run.v1",
+  "source_compiled_spec_ref": "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+  "source_testplan_id": "testplan.m3.synthetic.valid.breakout.dry_run.v1",
+  "source_testplan_ref": "fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json",
+  "execution_boundary": {
+    "controls_run_status": "NOT_RUN",
+    "engine_run_status": "NOT_RUN",
+    "bridge_command_id": "NONE",
+    "bridge_expansion_authorized": false,
+    "sidecar_expansion_authorized": false,
+    "tauri_permission_expansion_authorized": false,
+    "execution_authority": "NONE_IN_M3"
+  },
+  "nulls": [
+    {
+      "null_id": "null.m3.synthetic.direction_flip.v1",
+      "null_family": "direction_flip",
+      "parent_logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+      "purpose": "Check whether the candidate direction is arbitrary by inverting long-side intent to short-side test intent in a future scoped run.",
+      "preserves": [
+        "same synthetic dataset reference",
+        "same timing boundaries",
+        "same no-future-data rule"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    {
+      "null_id": "null.m3.synthetic.delayed_entry.v1",
+      "null_family": "delayed_entry",
+      "parent_logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+      "purpose": "Check sensitivity to shifting entry one additional synthetic bar later in a future scoped run.",
+      "preserves": [
+        "same signal definition",
+        "same synthetic dataset reference",
+        "same split and known-at boundaries"
+      ],
+      "run_status": "NOT_RUN"
+    }
+  ],
+  "ablations": [
+    {
+      "ablation_id": "ablation.m3.synthetic.remove_volume.v1",
+      "ablation_family": "remove_component",
+      "parent_logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+      "removes": "volume_t greater than volume_t_minus_1 confirmation",
+      "keeps": [
+        "close_t greater than close_t_minus_1",
+        "close_t greater than close_t_minus_2",
+        "next-bar-open timing"
+      ],
+      "run_status": "NOT_RUN"
+    }
+  ],
+  "non_claims": [
+    "not evidence",
+    "not generated logic",
+    "not market edge",
+    "not profitability",
+    "not financial advice",
+    "not a real strategy",
+    "not a ResearchCore Engine run",
+    "not a backtest",
+    "not full ES.zip support",
+    "not private data handling",
+    "not product readiness",
+    "not public release readiness",
+    "not M4 readiness"
+  ]
+}

@@ -1,8 +1,8 @@
 # NullForge Source Index
 
-Date: `2026-06-18`
+Date: `2026-07-05`
 
-Active phase: `M1_WB_T001_AUDIT_PASS`
+Active phase: `M8R_OWNER_RUNNABILITY_AUDIT_PASS_READY_FOR_OWNER_DEV_TRIAL`
 
 This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
 
@@ -13,11 +13,18 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status baseline after WB-T001 repo-local audit `PASS`; MB-T002 and downstream work are not started. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation after WB-T001 repo-local audit `PASS`; DA-T004 audit `PASS` remains the bridge-smoke authority, and WB-T001 adds only read-only display of returned artifact metadata. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T011 M8R closeout; owner dev trial ready with dev commands only; no packaged executable; M9/private alpha paused. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T011 M8R owner-runnability closeout; lists M2-M8R proof/protocol/runnability artifacts with M9/private alpha paused. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
+| [M1 Handoff](M1_HANDOFF.md) | M1 desktop shell and first bridge proof handoff summary. | Active MB-T002 closeout source after audit `PASS` and human acceptance; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Closeout Brief](milestones/M1/MILESTONE_CLOSEOUT_BRIEF.md) | M1 identity, purpose, direct evidence set, narrow claims, and non-goals. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Evidence And Proof Matrix](milestones/M1/M1_EVIDENCE_AND_PROOF_MATRIX.md) | Direct ticket proof/non-proof matrix and evidence-class summary. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Limitations And Non-Claims](milestones/M1/M1_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and downstream gate classification. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Dependency And Gate Status](milestones/M1/M1_DEPENDENCY_AND_GATE_STATUS.md) | M1 dependency spine and gates that remain closed. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 Closeout Acceptance](milestones/M1/M1_CLOSEOUT_ACCEPTANCE.md) | Repo-specific MB-T002 and M1 closeout acceptance checklist. | Active MB-T002 closeout source; PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [M1 To M1.5 Entry Gate](milestones/M1/M1_TO_M1_5_ENTRY_GATE.md) | Human-gated M1.5 planning/context entry criteria and authority model. | Active MB-T002 closeout source; M1.5 approved with carryforward as planning/context work only; M2 was later separately authorized and now has MB-T004 audit PASS with human gate pending. |
 | [Codex Role Loop](codex/CODEX_ROLE_LOOP.md) | NullForge-specific context curator, planner, implementor, auditor, repair, and human-gate workflow. | Active CX-T001 workflow source after CX-T001 audit `PASS`; not implementation proof. |
 | [QA Command Discovery](qa/COMMAND_DISCOVERY.md) | QA-T001 existing repo command and test discovery record. | Active QA-T001 discovery source after QA-T001 audit `PASS`; not implementation proof. |
 | [QA Environment Triage](qa/ENVIRONMENT_TRIAGE.md) | QA-T002 local Python environment and CLI/runtime blocker triage record. | Active QA-T002 triage source after audit `PASS`; not environment repair or implementation proof. |
@@ -37,6 +44,16 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [Blueprint Volume README](blueprint/volumes/README.md) | Volume folder authority and volume list. | Active PF-T001 source after audit `PASS`. |
 | [Volume Import Manifest](blueprint/volumes/VOLUME_IMPORT_MANIFEST.md) | Imported volume records, hashes, selected entries, and prompt exclusions. | Active PF-T001 source after audit `PASS`. |
 
+## M8R owner-runnability artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8R Owner Runbook](milestones/M8R/M8R_OWNER_RUNBOOK.md) | Owner-local dev app run path and expectations. | Active M8R owner dev-trial source; dev commands only; no packaged executable proof. |
+| [M8R Owner Trial Checklist](milestones/M8R/M8R_OWNER_TRIAL_CHECKLIST.md) | Owner observation checklist for running the dev app and bridge smoke. | Active M8R owner observation template; owner-validation results not recorded. |
+| [M8R Gap Classification](milestones/M8R/M8R_GAP_CLASSIFICATION.md) | Runnability gap classification. | Records `RUNNABLE_WITH_DEV_COMMANDS`, `NO_PACKAGED_EXECUTABLE`, and `M9_NOT_READY`. |
+| [M8R Next Milestone Recommendation](milestones/M8R/M8R_NEXT_MILESTONE_RECOMMENDATION.md) | Evidence-based next action. | Recommends `M8R_PASS_READY_FOR_OWNER_DEV_TRIAL`; M8S conditional only if owner run fails or more proof is separately authorized. |
+| [M8R Handoff](milestones/M8R/M8R_HANDOFF.md) | M8R closeout handoff. | Active MB-T011 handoff; owner dev trial ready, M9/private alpha paused. |
+| [M8R Limitations And Non-Claims](milestones/M8R/M8R_LIMITATIONS_AND_NON_CLAIMS.md) | M8R limitations and claim boundary. | No packaged executable, product validation, private alpha, release, real engine workflow, market-edge, trading-validity, or financial-advice claim. |
 ## Imported volumes
 
 | Volume | Repo-local file | Purpose | Truth status |
@@ -46,9 +63,91 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | 02 | [Planner, Implementor, Auditor Loop, QA Gates, Human Gates, Codex Execution System](blueprint/volumes/NullForge_Volume_02_Planner_Implementor_Auditor_Loop_QA_Gates_Human_Gates_Codex_Execution_System_v0_4.md) | Role loop, gates, QA, Codex execution model. | NullForge planning/workflow source; not engine implementation truth. |
 | 03 | [Windows Tauri Desktop Architecture, ResearchCore Engine Bridge, Sidecar Contract, Packaging Spike](blueprint/volumes/NullForge_Volume_03_Windows_Tauri_Desktop_Architecture_ResearchCore_Engine_Bridge_Sidecar_Contract_Packaging_Spike_v0_4.md) | Proposed desktop architecture and engine bridge context. | Proposed planning source only until later ADR or implementation audit. |
 | 04 | [Dataset Studio, ES Intake, Fixture Policy, DatasetCapabilityMap, Timeframe and Chart Rules](blueprint/volumes/NullForge_Volume_04_Dataset_Studio_ES_Intake_Fixture_Policy_DatasetCapabilityMap_Timeframe_Chart_Rules_v0_4.md) | Dataset studio and fixture policy context. | Proposed planning source only; raw/private data and ES fixtures remain gated. |
-| 05 | [Logic Factory, LogicCard Lifecycle, Compiler Contract, Generator/Null/Ablation Boundary, Test-Plan Bridge](blueprint/volumes/NullForge_Volume_05_Logic_Factory_LogicCard_Lifecycle_Compiler_Contract_Generator_Null_Ablation_TestPlan_Bridge_v0_4.md) | Logic Factory and test-plan bridge context. | Proposed planning source only until later audited work. |
+| 05 | [Logic Factory, LogicCard Lifecycle, Compiler Contract, Generator/Null/Ablation Boundary, Test-Plan Bridge](blueprint/volumes/NullForge_Volume_05_Logic_Factory_LogicCard_Lifecycle_Compiler_Contract_Generator_Null_Ablation_TestPlan_Bridge_v0_4.md) | Logic Factory and test-plan bridge context. | Planning source; M3 audited proof artifacts are listed separately below. |
 | 06 | [Visual Replay, Evidence Cards, Audit Decision UX, Result Interpretation Boundaries](blueprint/volumes/NullForge_Volume_06_Visual_Replay_Evidence_Cards_Audit_Decision_UX_Result_Interpretation_Boundaries_v0_4.md) | Evidence, audit, visual replay, and interpretation boundaries. | Proposed planning source only until later audited work. |
 | 07 | [Roadmap, Milestones, Ticket Backlog, Codex Prompt Packs, First Execution Batch](blueprint/volumes/NullForge_Volume_07_Roadmap_Milestones_Ticket_Backlog_Codex_Prompt_Packs_First_Execution_Batch_v0_4.md) | Roadmap, ticket sequence, and prompt pack context. | Planning source for sequence context; downstream tickets still require scoped role-loop execution. |
+
+## M1.5 planning/source refresh artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [FC-T001 Full Corpus Gap Audit](milestones/M1.5/FC_T001_FULL_CORPUS_GAP_AUDIT.md) | Source baseline and gap audit for moving from Volume 00-07 toward the M1.5 target. | M1.5 planning/source-alignment source; not implementation proof. |
+| [FC-T002 Volume Crosswalk](milestones/M1.5/M1_5_VOLUME_CROSSWALK.md) | Candidate Volume 00-07 to 15-volume crosswalk. | M1.5 planning source; additive/crosswalked; no silent supersession. |
+| [FC-T003 Full Corpus Map](milestones/M1.5/M1_5_FULL_CORPUS_MAP.md) | Candidate 15-volume map and generation/import order. | M1.5 planning source; does not authorize M2. |
+| [FC-T003 Prompt Index](milestones/M1.5/M1_5_EXPANDED_VOLUME_PROMPT_INDEX.md) | Drafting prompt index for expanded corpus candidates. | Prompt index only; prompts are not repo truth. |
+| [FC-T004 Draft Corpus README](blueprint/m1_5_full_corpus_drafts/README.md) | Entry point for draft expanded full-corpus candidate files. | `DRAFT_M1_5_EXPANSION_CANDIDATE`; `NOT_ACTIVE_SOURCE_UNTIL_AUDIT_AND_HUMAN_GATE`; not final active source. |
+| [VLT-T001 Vault Authority Boundary](vault/VAULT_AUTHORITY_BOUNDARY.md) | Vault authority and source-boundary rule. | M1.5 planning source; vault is design memory/navigation only, not repo truth. |
+| [VLT-T001 Vault Architecture](vault/VAULT_ARCHITECTURE.md) | Repo-side vault architecture plan. | Planning only; no external vault mutation. |
+| [VLT-T002 Vault Scaffold Plan](vault/VAULT_BASELINE_SCAFFOLD_PLAN.md) | Future vault scaffold plan. | Planning only; no external vault creation/mutation. |
+| [VLT-T002 Vault Note Templates](vault/VAULT_NOTE_TEMPLATES.md) | Future note templates with authority warnings. | Design memory/navigation templates only; not repo truth. |
+| [VLT-T002 Repo To Vault Link Map](vault/REPO_TO_VAULT_LINK_MAP.md) | Candidate repo-to-vault navigation map. | Link map only; not source replacement. |
+| [GPH-T001 Graphify Boundary](graphify/GRAPHIFY_BOUNDARY_AND_REFRESH_PLAN.md) | Graphify navigation boundary and future refresh plan. | Planning only; Graphify output is navigation/context only, not source truth. |
+| [PF-T003 Repo Import And Source Refresh Plan](milestones/M1.5/M1_5_REPO_IMPORT_AND_SOURCE_REFRESH_PLAN.md) | Navigation/status refresh plan for M1.5 outputs through GPH-T001. | M1.5 planning source; draft volumes not final active source; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [MB-T003 M1.5 Handoff](milestones/M1.5/M1_5_HANDOFF.md) | M1.5 closeout handoff and human-gate record. | Audit PASS; human accepted planning/context/source-alignment closeout; M2 package generation ready; implementation paused. |
+| [MB-T003 M1.5 Acceptance](milestones/M1.5/M1_5_ACCEPTANCE.md) | M1.5 audit and human acceptance summary. | Human accepted planning/context/source-alignment closeout; M2 implementation not authorized. |
+| [MB-T003 M1.5 Limitations And Non-Claims](milestones/M1.5/M1_5_LIMITATIONS_AND_NON_CLAIMS.md) | M1.5 limitations and non-claims. | Active limitation record; later M2 human accepted and M3 human accepted; no product/release/data/trading/legal claims. |
+| [MB-T003 Human Gate Decision](../../reports/nullforge/MB-T003/HUMAN_GATE_DECISION.md) | Human decision accepting M1.5 audit PASS and closeout boundaries. | Human gate record; M2 package generation authorized; implementation not authorized. |
+| [MB-T003 Human Gate Closeout Report](../../reports/nullforge/MB-T003/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records accepted planning/context/source-alignment closeout and M2 implementation hold. |
+| [MB-T003 Human Gate Test Results](../../reports/nullforge/MB-T003/HUMAN_GATE_TEST_RESULTS.md) | Docs/evidence checks for human gate record. | Docs-only check record; no implementation commands. |
+
+
+## M2 Dataset Studio proof artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M2 Dataset Studio Manifest Contract](milestones/M2/M2_DATASET_STUDIO_MANIFEST_CONTRACT.md) | Dataset Studio manifest/object contract. | M2 audit PASS source; contract proof only, not runtime import. |
+| [M2 Raw Data Exclusion And Synthetic Fixture Policy](milestones/M2/M2_RAW_DATA_EXCLUSION_AND_SYNTHETIC_FIXTURE_POLICY.md) | Raw/full ES.zip exclusion and synthetic-first fixture policy. | M2 audit PASS source; ES.zip and private data remain excluded. |
+| [M2 Synthetic Fixture Record](milestones/M2/M2_SYNTHETIC_FIXTURE_RECORD.md) | DS-T003 synthetic fixture record. | M2 audit PASS source; synthetic-only tiny fixture, not real market data. |
+| [M2 DatasetCapabilityMap Contract](milestones/M2/M2_DATASET_CAPABILITY_MAP_CONTRACT.md) | DatasetCapabilityMap contract. | M2 audit PASS source; not root schema/runtime behavior. |
+| [M2 DatasetCapabilityMap Schema](milestones/M2/M2_DATASET_CAPABILITY_MAP_SCHEMA.json) | Docs-local JSON schema for DCM proof artifacts. | M2 audit PASS source; docs-local only, no schema migration. |
+| [M2 Synthetic Fixture DatasetCapabilityMap](milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json) | DCM-T002 deterministic dry-run output. | M2 audit PASS source; synthetic fixture only, no trading-validity proof. |
+| [M2 DatasetCapabilityMap Dry Run](milestones/M2/M2_DATASET_CAPABILITY_MAP_DRY_RUN.md) | DCM-T002 dry-run explanation and non-claims. | M2 audit PASS source; no runtime import or engine pipeline. |
+| [M2 Read-only Dataset Studio Viewer](milestones/M2/M2_READ_ONLY_DATASET_STUDIO_VIEWER.md) | WB-T002 static desktop DCM viewer source note. | M2 audit PASS source; static read-only display only. |
+| [M2 Handoff](milestones/M2/M2_HANDOFF.md) | MB-T004 M2 closeout handoff. | Audit PASS; human accepted; later M3 human accepted; M4 package generation only authorized and implementation paused. |
+| [M2 Acceptance](milestones/M2/M2_ACCEPTANCE.md) | M2 audit acceptance summary. | Audit PASS; human accepted. |
+| [M2 Evidence Matrix](milestones/M2/M2_EVIDENCE_MATRIX.md) | M2 proof and non-proof matrix. | Audit PASS source; narrow synthetic fixture/DCM proof only. |
+| [M2 Limitations And Non-Claims](milestones/M2/M2_LIMITATIONS_AND_NON_CLAIMS.md) | M2 limitation and downstream gate record. | Active limitation record; no real data/product/release/trading/legal/data-license/M3 implementation claim. |
+| [DS-T001 Audit](../../audits/nullforge/DS-T001/AUDIT_REPORT.md) | DS-T001 audit. | PASS. |
+| [DS-T002 Audit](../../audits/nullforge/DS-T002/AUDIT_REPORT.md) | DS-T002 audit. | PASS. |
+| [DS-T003 Audit](../../audits/nullforge/DS-T003/AUDIT_REPORT.md) | DS-T003 audit. | PASS. |
+| [DCM-T001 Audit](../../audits/nullforge/DCM-T001/AUDIT_REPORT.md) | DCM-T001 audit. | PASS. |
+| [DCM-T002 Audit](../../audits/nullforge/DCM-T002/AUDIT_REPORT.md) | DCM-T002 audit. | PASS. |
+| [WB-T002 Audit](../../audits/nullforge/WB-T002/AUDIT_REPORT.md) | WB-T002 audit. | PASS. |
+| [MB-T004 Audit](../../audits/nullforge/MB-T004/AUDIT_REPORT.md) | MB-T004 audit. | PASS; human accepted. |
+| [MB-T004 Human Gate Decision](../../reports/nullforge/MB-T004/HUMAN_GATE_DECISION.md) | Human decision accepting M2 audit PASS and authorizing M3 package generation only. | Historical human gate record later followed by explicit M3 execution authorization, MB-T005 audit PASS, and M3 human acceptance; M4 package generation only authorized and implementation paused. |
+| [MB-T004 Human Gate Closeout Report](../../reports/nullforge/MB-T004/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M2 narrow closeout and M3 package-generation-only authorization. |
+| [MB-T004 Human Gate Test Results](../../reports/nullforge/MB-T004/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no implementation commands. |
+## M3 Logic Factory compiler proof artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M3 LogicCard Contract](logic/LOGICCARD_CONTRACT.md) | LogicCard lifecycle, required fields, status labels, and non-claims. | M3 audit PASS source; docs-only contract, not runnable strategy behavior. |
+| [M3 Compiler Validation Contract](logic/COMPILER_VALIDATION_CONTRACT.md) | Compiler validation checks, PASS/HOLD/REJECT semantics, no-leakage timing, DCM dependency, and failure codes. | M3 audit PASS source; docs-only contract, not runtime compiler. |
+| [M3 Null And Ablation Policy](logic/NULL_ABLATION_POLICY.md) | Required null/ablation controls policy. | M3 audit PASS source; controls are declared, not run. |
+| [M3 LogicCard Fixture Pack](milestones/M3/M3_LOGICCARD_FIXTURE_PACK.md) | Handwritten valid/HOLD/REJECT LogicCard fixture summary. | M3 audit PASS source; synthetic, handwritten, non-evidence fixtures. |
+| [M3 Compiled Spec And TestPlan Dry Run](milestones/M3/M3_COMPILED_SPEC_AND_TESTPLAN_DRY_RUN.md) | Dry-run CompiledLogicSpec and TestPlan bridge fixture summary. | M3 audit PASS source; not engine execution or bridge expansion. |
+| [M3 Null And Ablation Controls](milestones/M3/M3_NULL_ABLATION_CONTROLS.md) | Declared required controls linked to the M3 valid candidate/TestPlan fixture. | M3 audit PASS source; controls not run and not evidence. |
+| [M3 Read-only Logic Factory Viewer](milestones/M3/M3_READ_ONLY_LOGIC_FACTORY_VIEWER.md) | Static desktop Logic Factory proof viewer source note. | M3 audit PASS source; no file reads, compiler execution, TestPlan execution, bridge expansion, Tauri permission expansion, sidecar, or dependency change. |
+| [M3 Handoff](milestones/M3/M3_HANDOFF.md) | MB-T005 M3 closeout handoff. | Human accepted; later followed by explicit M4 execution authorization and MB-T006 audit PASS pending human gate. |
+| [M3 Acceptance](milestones/M3/M3_ACCEPTANCE.md) | M3 audit and human acceptance summary. | Human accepted; later followed by explicit M4 execution authorization and MB-T006 audit PASS pending human gate. |
+| [M3 Evidence Matrix](milestones/M3/M3_EVIDENCE_MATRIX.md) | M3 proof and non-proof matrix. | Audit PASS source; narrow Logic Factory compiler proof only. |
+| [M3 Limitations And Non-Claims](milestones/M3/M3_LIMITATIONS_AND_NON_CLAIMS.md) | M3 limitation and downstream gate record. | Active limitation record; generated logic is not evidence, compile pass is not market edge, fixture proof is not real dataset proof, and read-only viewer proof is not Visual Replay. Historical M4 pause was later superseded by explicit M4 execution authorization and MB-T006 audit PASS pending human gate. |
+| [M3 Valid LogicCard Fixture](../../fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json) | Handwritten synthetic valid LogicCard fixture. | Expected COMPILE_PASS; not evidence. |
+| [M3 HOLD LogicCard Fixture](../../fixtures/nullforge/m3/logiccards/hold_ambiguous_intrabar_logiccard.json) | Handwritten synthetic ambiguous intrabar LogicCard fixture. | Expected COMPILE_HOLD; not evidence. |
+| [M3 REJECT LogicCard Fixture](../../fixtures/nullforge/m3/logiccards/reject_future_leakage_logiccard.json) | Handwritten synthetic future-leakage LogicCard fixture. | Expected COMPILE_REJECT; not evidence. |
+| [M3 CompiledLogicSpec Fixture](../../fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json) | Dry-run CompiledLogicSpec fixture for valid LogicCard. | Dry-run only; not runtime compiler output or evidence. |
+| [M3 TestPlan Fixture](../../fixtures/nullforge/m3/testplans/testplan_valid_breakout_dry_run.json) | Dry-run TestPlan bridge fixture. | Not executable in M3; no engine run or bridge expansion. |
+| [M3 Required Controls Fixture](../../fixtures/nullforge/m3/controls/required_controls_valid_breakout.json) | Declared null/ablation required controls. | Declared not run; not evidence. |
+| [LF-T001 Audit](../../audits/nullforge/LF-T001/AUDIT_REPORT.md) | LF-T001 audit. | PASS. |
+| [LF-T002 Audit](../../audits/nullforge/LF-T002/AUDIT_REPORT.md) | LF-T002 audit. | PASS. |
+| [LF-T003 Audit](../../audits/nullforge/LF-T003/AUDIT_REPORT.md) | LF-T003 audit. | PASS. |
+| [LF-T004 Audit](../../audits/nullforge/LF-T004/AUDIT_REPORT.md) | LF-T004 audit. | PASS. |
+| [LF-T005 Audit](../../audits/nullforge/LF-T005/AUDIT_REPORT.md) | LF-T005 audit. | PASS. |
+| [WB-T003 Audit](../../audits/nullforge/WB-T003/AUDIT_REPORT.md) | WB-T003 audit. | PASS. |
+| [MB-T005 Audit](../../audits/nullforge/MB-T005/AUDIT_REPORT.md) | MB-T005 audit. | PASS; human accepted in MB-T005 human gate decision. |
+| [MB-T005 Human Gate Decision](../../reports/nullforge/MB-T005/HUMAN_GATE_DECISION.md) | Human decision accepting M3 audit PASS and authorizing M4 package generation only. | Historical human gate record; later followed by explicit M4 execution authorization and MB-T006 audit PASS pending human gate. |
+| [MB-T005 Human Gate Closeout Report](../../reports/nullforge/MB-T005/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M3 narrow closeout and historical M4 package-generation-only authorization, later superseded by explicit M4 execution authorization. |
+| [MB-T005 Human Gate Test Results](../../reports/nullforge/MB-T005/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M4 implementation commands. |
 
 ## Current ticket artifacts
 
@@ -292,6 +391,18 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [WB-T001 Audit Report](../../audits/nullforge/WB-T001/AUDIT_REPORT.md) | Repo-local audit report and disposition for WB-T001. | WB-T001 audit decision `PASS`; closes the read-only returned-artifact metadata viewer with explicit evidence limits. |
 | [WB-T001 Findings](../../audits/nullforge/WB-T001/FINDINGS.md) | Repo-local audit findings and observations for WB-T001. | No blocking or reject-level findings; records accepted evidence limits for no screenshot/button-click/Tauri dev/non-empty runtime artifact proof. |
 | [WB-T001 Repair Prompt](../../audits/nullforge/WB-T001/REPAIR_PROMPT.md) | Bounded repair prompt if later WB-T001 drift is found. | No blocking repair required for WB-T001 audit `PASS`. |
+| [MB-T002 Context Bundle](../../plans/nullforge/MB-T002/CONTEXT_BUNDLE.md) | Curated context for M1 closeout synthesis. | Repo-local plan artifact. |
+| [MB-T002 Context Bundle Manifest](../../plans/nullforge/MB-T002/CONTEXT_BUNDLE_MANIFEST.md) | MB-T002 context source list and exclusions. | Repo-local plan artifact. |
+| [MB-T002 Plan](../../plans/nullforge/MB-T002/PLAN.md) | Bounded plan for docs/evidence-only M1 closeout. | Repo-local plan artifact. |
+| [MB-T002 Acceptance](../../plans/nullforge/MB-T002/ACCEPTANCE.md) | MB-T002 acceptance criteria and required checks. | Repo-local plan artifact. |
+| [MB-T002 Implementor Prompt](../../plans/nullforge/MB-T002/IMPLEMENTOR_PROMPT.md) | MB-T002 implementor instructions. | Repo-local plan artifact. |
+| [MB-T002 Implementation Report](../../reports/nullforge/MB-T002/IMPLEMENTATION_REPORT.md) | MB-T002 implementor report. | Created by MB-T002 implementor; records docs/evidence closeout synthesis and boundaries. |
+| [MB-T002 Changed Files](../../reports/nullforge/MB-T002/CHANGED_FILES.md) | Changed-file inventory for MB-T002. | Created by MB-T002 implementor. |
+| [MB-T002 Test Results](../../reports/nullforge/MB-T002/TEST_RESULTS.md) | Required MB-T002 docs/evidence check results. | Created by MB-T002 implementor. |
+| [MB-T002 Auditor Prompt](../../reports/nullforge/MB-T002/AUDITOR_PROMPT.md) | Fresh independent auditor prompt for MB-T002. | Created by MB-T002 implementor; audit `PASS` accepted by human. |
+| [MB-T002 Human Gate Decision](../../reports/nullforge/MB-T002/HUMAN_GATE_DECISION.md) | Human decision record accepting MB-T002 audit `PASS`, closing M1 narrowly, approving M1.5 with carryforward, and keeping M2 paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. | PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| [MB-T002 Human Gate Closeout Report](../../reports/nullforge/MB-T002/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report and status/source update summary. | PASS + human accepted; records additive/crosswalked corpus and vault design memory/navigation boundaries. |
+| [MB-T002 Human Gate Test Results](../../reports/nullforge/MB-T002/HUMAN_GATE_TEST_RESULTS.md) | Docs/evidence check results for the MB-T002 human gate record. | Documents docs-only checks; no app/build/runtime/M1.5/M2 commands. |
 | [NullForge Desktop Gitignore](../../apps/nullforge-desktop/.gitignore) | App-local ignore rules for dependency/build outputs. | DA-T003-RESUME scaffold file; ignores `node_modules/`, `dist/`, `src-tauri/target/`, and `src-tauri/gen/`. |
 | [NullForge Desktop HTML](../../apps/nullforge-desktop/index.html) | Static app entry HTML. | DA-T003-RESUME launch-only scaffold file. |
 | [NullForge Desktop Package Manifest](../../apps/nullforge-desktop/package.json) | App-local pnpm package manifest and scripts. | DA-T004 adds only app-local `@tauri-apps/api` for the single bridge-smoke UI; no root package file exists. |
@@ -299,9 +410,9 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [NullForge Desktop pnpm Workspace Settings](../../apps/nullforge-desktop/pnpm-workspace.yaml) | App-local pnpm 11 build-script approval settings. | DA-T003-RESUME repair file; approves only `esbuild` for Vite dependency installation and does not create a root workspace. |
 | [NullForge Desktop TypeScript Config](../../apps/nullforge-desktop/tsconfig.json) | App-local TypeScript config. | DA-T003-RESUME scaffold file. |
 | [NullForge Desktop Vite Config](../../apps/nullforge-desktop/vite.config.ts) | App-local Vite config. | DA-T003-RESUME scaffold file; Vite dev server is loopback only and ignores Tauri generated/build outputs. |
-| [NullForge Desktop React App](../../apps/nullforge-desktop/src/App.tsx) | DA-T004 bridge-smoke UI plus WB-T001 read-only artifact metadata display. | Adds exactly one user-triggered `engine.cli_help_smoke` invoke action and bounded result display; WB-T001 displays only `result.artifacts` from the bridge response and an empty state; no workspace, sidecar, artifact file access, dataset, network, telemetry, public release, broker/live, AI/model, or financial advice behavior. |
+| [NullForge Desktop React App](../../apps/nullforge-desktop/src/App.tsx) | DA-T004 bridge-smoke UI plus WB-T001 artifact metadata display plus WB-T002 static DCM display plus WB-T003 static Logic Factory proof display plus WB-T004 static Visual Replay proof display plus WB-T005 static EvidenceCard proof display. | Adds exactly one user-triggered `engine.cli_help_smoke` invoke action, bounded result display, read-only `result.artifacts` display, static read-only DatasetCapabilityMap display, static read-only Logic Factory proof display, static read-only Visual Replay proof display, and static read-only EvidenceCard proof display; no file read/import, workspace, sidecar, bridge expansion, dataset runtime import, compiler execution, TestPlan execution, replay runtime execution, EvidenceCard runtime validation, network, telemetry, public release, broker/live, AI/model, or financial advice behavior. |
 | [NullForge Desktop React Main](../../apps/nullforge-desktop/src/main.tsx) | React mount entrypoint. | DA-T003-RESUME scaffold file. |
-| [NullForge Desktop Styles](../../apps/nullforge-desktop/src/styles.css) | DA-T004 bridge-smoke UI and WB-T001 artifact metadata styling. | Styles the single trigger/result surface and read-only artifact metadata empty/list state while preserving app-local bounded UI scope. |
+| [NullForge Desktop Styles](../../apps/nullforge-desktop/src/styles.css) | DA-T004 bridge-smoke UI, WB-T001 artifact metadata styling, WB-T002 static DCM display styling, WB-T003 static Logic Factory proof styling, WB-T004 static Visual Replay proof styling, and WB-T005 static EvidenceCard proof styling. | Styles bounded read-only proof surfaces while preserving app-local UI scope; no runtime authority. |
 | [NullForge Desktop Cargo Manifest](../../apps/nullforge-desktop/src-tauri/Cargo.toml) | App-local Rust/Tauri manifest. | DA-T004 adds only app-local `serde` for bounded bridge response serialization; no root Cargo manifest exists. |
 | [NullForge Desktop Cargo Lock](../../apps/nullforge-desktop/src-tauri/Cargo.lock) | App-local resolved Rust package graph. | DA-T004 app-local dependency artifact; no root Cargo lockfile. |
 | [NullForge Desktop Tauri Build Script](../../apps/nullforge-desktop/src-tauri/build.rs) | Tauri build script. | DA-T003-RESUME scaffold file; default Tauri build behavior requires a Windows ICO file for launch smoke. |
@@ -310,6 +421,143 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [NullForge Desktop Default Capability](../../apps/nullforge-desktop/src-tauri/capabilities/default.json) | Minimal Tauri capability file. | DA-T003-RESUME scaffold file; empty permission list. |
 | [NullForge Desktop Rust Main](../../apps/nullforge-desktop/src-tauri/src/main.rs) | DA-T004 app-local Tauri command entrypoint. | Implements exactly one Tauri command, `engine.cli_help_smoke`, using fixed `.venv-qa-t005` Python/help arguments, timeout, bounded output excerpts, and structured `OK`/`ERROR`/`TIMEOUT`/`BLOCKED` responses; no plugins, sidecar, workspace, network, telemetry, updater, signing, public release, broker/live, AI/model, or financial advice behavior. |
 
+
+## M4 Visual Replay proof artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M4 Visual Replay Contract](visual_replay/VISUAL_REPLAY_CONTRACT.md) | Visual Replay object/event/overlay contract and proof boundary. | M4 audit PASS source; contract proof only, not aggregate evidence. |
+| [M4 Synthetic Replay Fixture](milestones/M4/M4_SYNTHETIC_REPLAY_FIXTURE.md) | VR-T002 synthetic ReplayCard fixture summary. | M4 audit PASS source; synthetic fixture only, no real market data. |
+| [M4 Replay Render-State Contract](visual_replay/REPLAY_RENDER_STATE_CONTRACT.md) | Deterministic render-state object contract. | M4 audit PASS source; data contract only, no runtime renderer. |
+| [M4 Replay Render-State Dry Run](milestones/M4/M4_REPLAY_RENDER_STATE_DRY_RUN.md) | VR-T003 render-state fixture summary. | M4 audit PASS source; deterministic synthetic fixture only. |
+| [M4 Read-only Visual Replay Viewer](milestones/M4/M4_READ_ONLY_VISUAL_REPLAY_VIEWER.md) | WB-T004 static desktop Visual Replay viewer source note. | M4 audit PASS source; static read-only display only. |
+| [M4 Intrabar Ambiguity Policy](visual_replay/INTRABAR_AMBIGUITY_AND_OVERLAY_POLICY.md) | OHLC-only ambiguity and overlay non-claim policy. | M4 audit PASS source; exact first-hit order remains unknown unless marked synthetic assumption. |
+| [M4 Limitations And Non-Claims](milestones/M4/M4_LIMITATIONS_AND_NON_CLAIMS.md) | M4 limitation and downstream gate record. | Active limitation record; no aggregate evidence, EvidenceCard, market edge, real backtest, or financial advice claim. |
+| [M4 Evidence Matrix](milestones/M4/M4_EVIDENCE_MATRIX.md) | M4 proof and non-proof matrix. | M4 audit PASS source; human gate pending. |
+| [M4 Acceptance](milestones/M4/M4_ACCEPTANCE.md) | M4 audit acceptance summary pending human gate. | Human accepted as narrow Visual Replay proof; M5 package generation only authorized and M5 implementation paused. |
+| [M4 Handoff](milestones/M4/M4_HANDOFF.md) | MB-T006 M4 closeout handoff. | Human accepted as narrow Visual Replay proof; M5 package generation only authorized and M5 implementation paused. |
+| [VR-T001 Audit](../../audits/nullforge/VR-T001/AUDIT_REPORT.md) | VR-T001 audit. | PASS. |
+| [VR-T002 Audit](../../audits/nullforge/VR-T002/AUDIT_REPORT.md) | VR-T002 audit. | PASS. |
+| [VR-T003 Audit](../../audits/nullforge/VR-T003/AUDIT_REPORT.md) | VR-T003 audit. | PASS. |
+| [WB-T004 Audit](../../audits/nullforge/WB-T004/AUDIT_REPORT.md) | WB-T004 audit. | PASS. |
+| [VR-T004 Audit](../../audits/nullforge/VR-T004/AUDIT_REPORT.md) | VR-T004 audit. | PASS. |
+| [MB-T006 Audit](../../audits/nullforge/MB-T006/AUDIT_REPORT.md) | MB-T006 audit. | PASS; human gate recorded. |
+| [MB-T006 Human Gate Decision](../../reports/nullforge/MB-T006/HUMAN_GATE_DECISION.md) | Human decision accepting M4 audit PASS and authorizing M5 package generation only. | Human gate record; M5 implementation paused. |
+| [MB-T006 Human Gate Closeout Report](../../reports/nullforge/MB-T006/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M4 narrow closeout and M5 package-generation-only authorization. |
+| [MB-T006 Human Gate Test Results](../../reports/nullforge/MB-T006/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M5 implementation commands. |
+
+## M5 EvidenceCard proof artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M5 EvidenceCard Contract](evidence/EVIDENCECARD_CONTRACT.md) | EvidenceCard object/field contract and required field model. | M5 audit PASS source; contract proof only, not runtime evidence. |
+| [M5 Evidence Traceability And Required Panels](evidence/EVIDENCE_TRACEABILITY_AND_REQUIRED_PANELS.md) | Required traceability questions and visible EvidenceCard panels. | M5 audit PASS source; docs-only policy. |
+| [M5 Source Artifact Boundary](evidence/SOURCE_ARTIFACT_BOUNDARY.md) | Source authority classes and placeholder rules. | M5 audit PASS source; docs-only policy. |
+| [M5 Synthetic EvidenceCard Fixture](../../fixtures/nullforge/m5/evidence_cards/synthetic_evidence_card.json) | EC-T003 synthetic EvidenceCard fixture. | M5 audit PASS source; synthetic fixture only, no real engine run. |
+| [M5 Synthetic EvidenceCard Manifest](../../fixtures/nullforge/m5/evidence_cards/MANIFEST.json) | EC-T003 fixture manifest. | M5 audit PASS source; synthetic-only manifest. |
+| [M5 Decision Gating](evidence/EVIDENCECARD_DECISION_GATING.md) | Decision states, promotion blockers, and non-claim copy. | M5 audit PASS source; docs-only policy. |
+| [M5 Validation Dry Run](evidence/EVIDENCECARD_VALIDATION_DRY_RUN.md) | Documentation-level validation dry-run. | M5 audit PASS source; no runtime validation, no user validation. |
+| [M5 Interpretation Checklist](evidence/EVIDENCECARD_INTERPRETATION_CHECKLIST.md) | Future first-user interpretation checklist. | M5 audit PASS source; checklist only, no actual user/product validation. |
+| [M5 Synthetic EvidenceCard Fixture Note](milestones/M5/M5_SYNTHETIC_EVIDENCECARD_FIXTURE.md) | Milestone note for EC-T003 fixture. | M5 audit PASS source; synthetic fixture summary. |
+| [M5 Decision And Non-Claim Copy](milestones/M5/M5_DECISION_AND_NON_CLAIM_COPY.md) | Milestone note for EC-T004 decision/copy policy. | M5 audit PASS source. |
+| [M5 Validation Dry Run Note](milestones/M5/M5_VALIDATION_DRY_RUN.md) | Milestone note for EC-T005 validation dry-run. | M5 audit PASS source. |
+| [M5 Handoff](milestones/M5/M5_HANDOFF.md) | MB-T007 M5 closeout handoff. | Human accepted; M6 package generation only authorized and M6 implementation paused. |
+| [M5 Acceptance](milestones/M5/M5_ACCEPTANCE.md) | M5 audit and human acceptance summary. | Human accepted as narrow synthetic EvidenceCard proof; M6 package generation only authorized. |
+| [M5 Evidence Matrix](milestones/M5/M5_EVIDENCE_MATRIX.md) | M5 proof and non-proof matrix. | M5 audit PASS source; narrow synthetic EvidenceCard proof only. |
+| [M5 Limitations And Non-Claims](milestones/M5/M5_LIMITATIONS_AND_NON_CLAIMS.md) | M5 limitation and downstream gate record. | Active limitation record; M6 implementation paused and M6 package review required before execution authorization. |
+| [EC-T001 Audit](../../audits/nullforge/EC-T001/AUDIT_REPORT.md) | EC-T001 audit. | PASS. |
+| [EC-T002 Audit](../../audits/nullforge/EC-T002/AUDIT_REPORT.md) | EC-T002 audit. | PASS. |
+| [EC-T003 Audit](../../audits/nullforge/EC-T003/AUDIT_REPORT.md) | EC-T003 audit. | PASS. |
+| [EC-T004 Audit](../../audits/nullforge/EC-T004/AUDIT_REPORT.md) | EC-T004 audit. | PASS. |
+| [EC-T005 Audit](../../audits/nullforge/EC-T005/AUDIT_REPORT.md) | EC-T005 audit. | PASS. |
+| [WB-T005 Audit](../../audits/nullforge/WB-T005/AUDIT_REPORT.md) | WB-T005 audit. | PASS. |
+| [MB-T007 Audit](../../audits/nullforge/MB-T007/AUDIT_REPORT.md) | MB-T007 audit. | PASS; human accepted. |
+| [MB-T007 Human Gate Decision](../../reports/nullforge/MB-T007/HUMAN_GATE_DECISION.md) | Human decision accepting M5 audit PASS and authorizing M6 package generation only. | Human gate record; M6 implementation paused. |
+| [MB-T007 Human Gate Closeout Report](../../reports/nullforge/MB-T007/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M5 narrow closeout and M6 package-generation-only authorization. |
+| [MB-T007 Human Gate Test Results](../../reports/nullforge/MB-T007/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record; no M6 implementation commands. |
+
+## M6 Windows Packaging Spike artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M6 Windows Packaging Boundary](packaging/WINDOWS_PACKAGING_BOUNDARY.md) | Windows packaging boundary, threat model, and non-release claim posture. | M6 audit PASS source; packaging/readiness boundary only. |
+| [M6 App And Engine Packaging Inventory](packaging/APP_ENGINE_PACKAGING_INVENTORY.md) | Read-only app/engine packaging inventory. | M6 audit PASS source; no package/dependency/config changes. |
+| [M6 Generated Output Exclusion Policy](packaging/GENERATED_OUTPUT_EXCLUSION_POLICY.md) | Generated-output exclusion and commit gate policy. | M6 audit PASS source; no generated outputs committed. |
+| [M6 Unsigned Local Build Spike Command Plan](packaging/UNSIGNED_LOCAL_BUILD_SPIKE_COMMAND_PLAN.md) | Unsigned local build/readiness command plan and command gates. | M6 audit PASS source; command plan only, no build/package command proof. |
+| [M6 Stop-Gate Checklist](packaging/M6_STOP_GATE_CHECKLIST.md) | Stop checklist for dependency, Tauri, bridge, sidecar, release, data, and M7 gates. | M6 audit PASS source. |
+| [M6 Tauri/Installer/Signing/Updater/Dependency Gate Matrix](packaging/TAURI_INSTALLER_SIGNING_UPDATER_DEPENDENCY_GATE_MATRIX.md) | Gate matrix for package manager, Tauri config/capabilities, installer, signing, updater, generated output, bridge/sidecar, claims, and M7. | M6 audit PASS source; no-change decision record. |
+| [M6 Sidecar Process Packaging Decision](packaging/SIDECAR_PROCESS_PACKAGING_DECISION.md) | Sidecar/process packaging decision and no-expansion boundary. | M6 audit PASS source; no sidecar/process expansion. |
+| [M6 Packaging Evidence Manifest](packaging/PACKAGING_EVIDENCE_MANIFEST.md) | M6 packaging evidence manifest. | M6 audit PASS source; documentation evidence only. |
+| [M6 Desktop Return ZIP Contract](packaging/DESKTOP_RETURN_ZIP_CONTRACT.md) | Local Desktop return ZIP contents and exclusions. | M6 audit PASS source; not release artifact. |
+| [M6 Owner Handoff Runbook](packaging/OWNER_HANDOFF_RUNBOOK.md) | Owner review and human-gate handoff runbook. | M6 audit PASS source; M7 later completed with audit PASS and human acceptance. |
+| [M6 Handoff](milestones/M6/M6_HANDOFF.md) | MB-T008 M6 closeout handoff. | Audit PASS; human accepted; M7 later completed with audit PASS and human acceptance. |
+| [M6 Acceptance](milestones/M6/M6_ACCEPTANCE.md) | M6 audit and human acceptance summary. | Audit PASS; human accepted. |
+| [M6 Evidence Matrix](milestones/M6/M6_EVIDENCE_MATRIX.md) | M6 proof and non-proof matrix. | M6 audit PASS source; packaging/readiness boundary only. |
+| [M6 Limitations And Non-Claims](milestones/M6/M6_LIMITATIONS_AND_NON_CLAIMS.md) | M6 limitation and downstream gate record. | Active limitation record; M7 later completed with audit PASS and human acceptance; M8 protocol ready / human trial pending. |
+| [PKG-T001 Audit](../../audits/nullforge/PKG-T001/AUDIT_REPORT.md) | PKG-T001 audit. | PASS. |
+| [PKG-T002 Audit](../../audits/nullforge/PKG-T002/AUDIT_REPORT.md) | PKG-T002 audit. | PASS. |
+| [PKG-T003 Audit](../../audits/nullforge/PKG-T003/AUDIT_REPORT.md) | PKG-T003 audit. | PASS. |
+| [PKG-T004 Audit](../../audits/nullforge/PKG-T004/AUDIT_REPORT.md) | PKG-T004 audit. | PASS. |
+| [PKG-T005 Audit](../../audits/nullforge/PKG-T005/AUDIT_REPORT.md) | PKG-T005 audit. | PASS. |
+| [PKG-T006 Audit](../../audits/nullforge/PKG-T006/AUDIT_REPORT.md) | PKG-T006 audit. | PASS. |
+| [MB-T008 Audit](../../audits/nullforge/MB-T008/AUDIT_REPORT.md) | MB-T008 audit. | PASS; human accepted. |
+| [MB-T008 Human Gate Decision](../../reports/nullforge/MB-T008/HUMAN_GATE_DECISION.md) | Human decision accepting M6 audit PASS and authorizing M7 narrow MVP integration package generation only. | Human gate record; M7 later completed with audit PASS and human acceptance. |
+| [MB-T008 Human Gate Closeout Report](../../reports/nullforge/MB-T008/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M6 narrow closeout and original M7 implementation hold, later superseded by separate M7 execution authorization. |
+| [MB-T008 Human Gate Test Results](../../reports/nullforge/MB-T008/HUMAN_GATE_TEST_RESULTS.md) | Human gate docs/scope check results. | Docs-only check record for M6 human gate; no M7 implementation commands were run during MB-T008. |
+## M7 Narrow MVP Integration artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M7 Narrow MVP Integration Boundary](milestones/M7/M7_NARROW_MVP_INTEGRATION_BOUNDARY.md) | MVP-T001 boundary and forbidden-scope source. | M7 audit PASS source; synthetic integration boundary only. |
+| [M7 End-To-End User Flow Contract](milestones/M7/M7_END_TO_END_USER_FLOW_CONTRACT.md) | MVP-T001 user-flow contract linking M2-M5 proof slices. | M7 audit PASS source; not runtime execution. |
+| [M7 Synthetic Trace Manifest](milestones/M7/M7_SYNTHETIC_TRACE_MANIFEST.md) | MVP-T002 trace-manifest note. | M7 audit PASS source. |
+| [M7 Synthetic Trace Manifest JSON](../../fixtures/nullforge/m7/mvp_trace/m7_synthetic_end_to_end_trace_manifest.json) | Synthetic trace linking M2-M5 artifacts and M8 hold. | Synthetic trace only; not executable. |
+| [M7 Integration State Model](milestones/M7/M7_INTEGRATION_STATE_MODEL.md) | MVP-T003 state model. | M7 audit PASS source; M8 paused. |
+| [M7 Handoff Status Transitions](milestones/M7/M7_HANDOFF_STATUS_TRANSITIONS.md) | MVP-T003 transition labels and blocked copy. | M7 audit PASS source. |
+| [M7 Traceability Receipt And No-Claim Copy](milestones/M7/M7_TRACEABILITY_RECEIPT_AND_NO_CLAIM_COPY.md) | MVP-T004 receipt/copy policy. | M7 audit PASS source. |
+| [M7 Traceability Receipt JSON](../../fixtures/nullforge/m7/mvp_trace/m7_traceability_receipt.json) | Receipt preserving source refs and not-run placeholders. | Synthetic receipt only. |
+| [M7 Read-Only MVP Flow Viewer](milestones/M7/M7_READ_ONLY_MVP_FLOW_VIEWER.md) | WB-T006 static viewer source note. | M7 audit PASS source; no runtime file reads or bridge expansion. |
+| [M7 Owner-Trial Readiness Checklist](milestones/M7/M7_OWNER_TRIAL_READINESS_CHECKLIST.md) | MVP-T005 readiness checklist for later human review. | Checklist only; does not start owner validation. |
+| [M7 M8 Validation Hold Boundary](milestones/M7/M7_M8_VALIDATION_HOLD_BOUNDARY.md) | MVP-T005 M8 hold boundary. | M8 paused pending separate authorization. |
+| [M7 Handoff](milestones/M7/M7_HANDOFF.md) | MB-T009 M7 handoff. | Audit PASS; human accepted. |
+| [M7 Acceptance](milestones/M7/M7_ACCEPTANCE.md) | MB-T009 acceptance summary. | Audit PASS; human accepted. |
+| [M7 Evidence Matrix](milestones/M7/M7_EVIDENCE_MATRIX.md) | MB-T009 proof/non-proof matrix. | Synthetic integration evidence only. |
+| [M7 Limitations And Non-Claims](milestones/M7/M7_LIMITATIONS_AND_NON_CLAIMS.md) | MB-T009 limitations and non-claims. | M8 paused; no owner/product/release/trading claim. |
+| [MVP-T001 Audit](../../audits/nullforge/MVP-T001/AUDIT_REPORT.md) | MVP-T001 audit. | PASS. |
+| [MVP-T002 Audit](../../audits/nullforge/MVP-T002/AUDIT_REPORT.md) | MVP-T002 audit. | PASS. |
+| [MVP-T003 Audit](../../audits/nullforge/MVP-T003/AUDIT_REPORT.md) | MVP-T003 audit. | PASS. |
+| [MVP-T004 Audit](../../audits/nullforge/MVP-T004/AUDIT_REPORT.md) | MVP-T004 audit. | PASS. |
+| [WB-T006 Audit](../../audits/nullforge/WB-T006/AUDIT_REPORT.md) | WB-T006 audit. | PASS. |
+| [MVP-T005 Audit](../../audits/nullforge/MVP-T005/AUDIT_REPORT.md) | MVP-T005 audit. | PASS. |
+| [MB-T009 Audit](../../audits/nullforge/MB-T009/AUDIT_REPORT.md) | MB-T009 audit. | PASS; human accepted. |
+| [MB-T009 Human Gate Decision](../../reports/nullforge/MB-T009/HUMAN_GATE_DECISION.md) | Human decision accepting M7 audit PASS and authorizing M8 package generation only. | Human gate record; M8 later completed protocol setup only; owner trial pending. |
+| [MB-T009 Human Gate Closeout Report](../../reports/nullforge/MB-T009/HUMAN_GATE_CLOSEOUT_REPORT.md) | Human gate closeout report. | Records M7 narrow closeout and M8 package-generation-only authorization. |
+## M8 Owner Validation Protocol artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8 Owner-Validation Boundary](milestones/M8/M8_OWNER_VALIDATION_BOUNDARY.md) | MVP-T006 owner-validation boundary, protocol scope, and synthetic-vs-real evidence rules. | M8 audit PASS source; protocol boundary only. |
+| [M8 Owner Trial Task Script](milestones/M8/M8_OWNER_TRIAL_TASK_SCRIPT.md) | MVP-T007 later owner-trial task script. | Protocol template only; owner trial not run. |
+| [M8 Observation Log Template](milestones/M8/M8_OBSERVATION_LOG_TEMPLATE.md) | MVP-T007 blank owner observation log template. | Blank template; not owner evidence. |
+| [M8 Friction Taxonomy](milestones/M8/M8_FRICTION_TAXONOMY.md) | MVP-T007 friction categories and severity labels. | Protocol taxonomy only; not product validation. |
+| [M8 Evidence-Capture Receipt](milestones/M8/M8_EVIDENCE_CAPTURE_RECEIPT.md) | MVP-T008 future evidence receipt template. | Blank template; not completed evidence. |
+| [M8 No-Product-Validation Copy Policy](milestones/M8/M8_NO_PRODUCT_VALIDATION_COPY_POLICY.md) | MVP-T008 copy policy blocking claim promotion. | Active non-claim policy. |
+| [M8 Decision Rubric](milestones/M8/M8_DECISION_RUBRIC.md) | MVP-T009 future owner-validation decision rubric. | Rubric only; no owner decision recorded. |
+| [M8 Claim And Risk Update Policy](milestones/M8/M8_CLAIM_RISK_UPDATE_POLICY.md) | MVP-T009 claim/risk update policy. | Policy only; no owner-evidence-based update applied. |
+| [M8 Repair And Continue-Testing Options](milestones/M8/M8_REPAIR_CONTINUE_TESTING_OPTIONS.md) | MVP-T009 future repair and continue-testing choices. | Options only; no owner-result choice selected. |
+| [M8 Private-Alpha Hold Boundary](milestones/M8/M8_PRIVATE_ALPHA_HOLD_BOUNDARY.md) | MVP-T010 private-alpha hold boundary. | M9/private alpha paused and not authorized. |
+| [M8 To M9 Gate Boundary](milestones/M8/M8_M9_GATE_BOUNDARY.md) | MVP-T010 M9 gate boundary. | M9 package generation and execution not authorized. |
+| [M8 Handoff](milestones/M8/M8_HANDOFF.md) | MB-T010 M8 handoff. | Protocol ready; human trial pending. |
+| [M8 Acceptance](milestones/M8/M8_ACCEPTANCE.md) | MB-T010 acceptance summary. | Protocol setup accepted by audit; owner validation not complete. |
+| [M8 Evidence Matrix](milestones/M8/M8_EVIDENCE_MATRIX.md) | MB-T010 proof/non-proof matrix. | Documentation protocol evidence only. |
+| [M8 Limitations And Non-Claims](milestones/M8/M8_LIMITATIONS_AND_NON_CLAIMS.md) | MB-T010 limitations and non-claims. | M9/private alpha paused; no owner/product/release/trading claim. |
+| [MVP-T006 Audit](../../audits/nullforge/MVP-T006/AUDIT_REPORT.md) | MVP-T006 audit. | PASS. |
+| [MVP-T007 Audit](../../audits/nullforge/MVP-T007/AUDIT_REPORT.md) | MVP-T007 audit. | PASS. |
+| [MVP-T008 Audit](../../audits/nullforge/MVP-T008/AUDIT_REPORT.md) | MVP-T008 audit. | PASS. |
+| [MVP-T009 Audit](../../audits/nullforge/MVP-T009/AUDIT_REPORT.md) | MVP-T009 audit. | PASS. |
+| [MVP-T010 Audit](../../audits/nullforge/MVP-T010/AUDIT_REPORT.md) | MVP-T010 audit. | PASS. |
+| [MB-T010 Audit](../../audits/nullforge/MB-T010/AUDIT_REPORT.md) | MB-T010 audit. | PASS; protocol ready / human trial pending. |
+| [MB-T010 Package Review Notes](../../reports/nullforge/MB-T010/PACKAGE_REVIEW_NOTES.md) | Package review notes and authorization carryforward. | Package review PASS; M8 execution authorization block present. |
 ## Incoming package inputs
 
 These active inputs are external package sources, not repo-local canonical docs in current M0 status. They are listed in plain text and must not be treated as resolved repo links.
@@ -353,5 +601,147 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | `ADR-T003` | Future scoped decision if later required. | Pending downstream; not created or started. |
 | Rust/Cargo setup action or scoped plan change | Historical setup path for making `rustc` and `cargo` visible to a later resume shell. | DA-T003S setup evidence recorded with audit `PASS`; DA-T003-RESUME independently verified Rust/Cargo availability in the restarted PowerShell Codex shell. |
 | `DA-T003` resume launch-smoke repair | Human-authorized repair for pnpm 11 build approval and Tauri Windows icon requirement. | Closed by DA-T003-RESUME audit `PASS`; repair files exist under `apps/nullforge-desktop/`; process-level `tauri dev` launch evidence was accepted; no screenshot-level UI proof was captured. |
-| `MB-T002` or next scoped implementation | Human-selected next step after WB-T001 closeout. | WB-T001 is closed with audit `PASS`; `MB-T002` is not started. |
+| `MB-T002` audit/human gate | Fresh independent audit and human closeout decision. | MB-T002 is PASS + human accepted; M1 closed narrowly; M1.5 approved with carryforward; M2 was paused at MB-T002 closeout; later M2 has MB-T004 audit PASS and human acceptance. |
+| `M1.5` Full Corpus Expansion + Obsidian Vault Baseline | Planning/context milestone approved with carryforward after MB-T002 PASS and human acceptance. | M1.5 has MB-T003 audit PASS and human gate acceptance; draft corpus remains non-authoritative. |
+| `M2` Dataset Studio Fixture + DatasetCapabilityMap Proof | Narrow synthetic fixture/DCM proof milestone. | M2 has MB-T004 audit PASS and human acceptance. |
+| `M3` Logic Factory Compiler Proof | Narrow LogicCard/compiler contract, handwritten fixture, dry-run CompiledLogicSpec/TestPlan, controls, and read-only viewer milestone. | M3 has MB-T005 audit PASS and human acceptance; M4 later completed with MB-T006 audit PASS pending human gate. |
+| `M4` Visual Replay Proof | Narrow synthetic Visual Replay proof milestone. | Human accepted by MB-T006 gate record. |
+| `M5` EvidenceCard Proof | Narrow synthetic EvidenceCard proof milestone. | MB-T007 audit PASS accepted by human gate. |
+| `M6` Windows Packaging Spike | Narrow Windows packaging/readiness boundary milestone. | MB-T008 audit PASS accepted by human gate. |
+| `M7` MVP Integration | Narrow synthetic MVP integration proof. | Audit PASS; human accepted. |
+| `M8` Owner Trial / Validation | Owner-validation protocol milestone. | Protocol ready; human trial pending; owner validation not complete. |
+| `M9` Private Alpha | Future downstream milestone if separately authorized. | Paused; package generation, execution, and private alpha not authorized. |
 | M0 milestone and ticket queue repo import | Potential future source import or handoff task. | Incoming-package-only; not created or started in DA-T002. |
+
+## M8S Evidence-First Workbench UI Repair artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8S Handoff](milestones/M8S/M8S_HANDOFF.md) | M8S closeout handoff and owner UI review state. | Active M8S source; UI repair only; no packaged executable or product validation claim. |
+| [M8S Theme System](milestones/M8S/M8S_THEME_SYSTEM.md) | Theme token and selector implementation summary. | Active M8S source; React/CSS/localStorage only; no dependency or Tauri permission change. |
+| [M8S Evidence Matrix](milestones/M8S/M8S_EVIDENCE_MATRIX.md) | M8S proof/non-proof matrix. | Build proof and localhost proof recorded; screenshot visual proof not captured by Codex. |
+| [M8S Limitations And Non-Claims](milestones/M8S/M8S_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8S Owner UI Review Checklist](milestones/M8S/M8S_OWNER_UI_REVIEW_CHECKLIST.md) | Owner visual review checklist for the repaired dev app. | Owner review template only; owner validation results not recorded. |
+| [M8S Visual Proof Not Captured](milestones/M8S/VISUAL_PROOF_NOT_CAPTURED.md) | Records why Codex screenshot proof was not captured. | Browser backend unavailable; owner visual review required. |
+| [MB-T012 Audit](../../audits/nullforge/MB-T012/AUDIT_REPORT.md) | M8S closeout audit. | PASS. |
+
+## M8T Product-Grade Workbench Shell Navigation artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8T Handoff](milestones/M8T/M8T_HANDOFF.md) | M8T closeout handoff and owner product UI review state. | Active M8T source; UI shell/navigation repair only; no packaged executable or product-validation claim. |
+| [M8T Owner UI Review Checklist](milestones/M8T/M8T_OWNER_UI_REVIEW_CHECKLIST.md) | Owner checklist for reviewing navigation, focused pages, production feel, theme, boundaries, and bridge smoke. | Owner review template only; owner validation results not recorded. |
+| [M8T Limitations And Non-Claims](milestones/M8T/M8T_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8T Milestone Brief](../../milestones/M8T-product-grade-ui-shell/MILESTONE_BRIEF.md) | M8T owner feedback and bounded scope. | Milestone source; no broad app build authorization. |
+| [M8T Acceptance](../../milestones/M8T-product-grade-ui-shell/ACCEPTANCE.md) | Acceptance criteria for page navigation, theme, boundaries, and build/scan closeout. | Milestone acceptance source. |
+| [MB-T013 Audit](../../audits/nullforge/MB-T013/AUDIT_REPORT.md) | M8T closeout audit. | PASS after checks at closeout. |
+
+## M8U Product Content Hygiene + Premium Workbench Polish artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8U Handoff](milestones/M8U/M8U_HANDOFF.md) | M8U closeout handoff and owner premium UI review state. | Active M8U source; UI/content/design polish only; no packaged executable or product-validation claim. |
+| [M8U Owner Premium UI Review Checklist](milestones/M8U/M8U_OWNER_PREMIUM_UI_REVIEW_CHECKLIST.md) | Owner checklist for reviewing premium polish, content hygiene, page states, theme, boundaries, and bridge smoke. | Owner review template only; owner validation results not recorded. |
+| [M8U Limitations And Non-Claims](milestones/M8U/M8U_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8U Content Inventory](milestones/M8U/M8U_CONTENT_INVENTORY.md) | M8U content pressure points and repair summary. | Active M8U content hygiene record. |
+| [M8U Milestone Brief](../../milestones/M8U-product-content-premium-ui/MILESTONE_BRIEF.md) | M8U owner feedback and bounded scope. | Milestone source; no broad app build authorization. |
+| [M8U Acceptance](../../milestones/M8U-product-content-premium-ui/ACCEPTANCE.md) | Acceptance criteria for content hygiene, premium polish, theme, boundaries, build, and return ZIP. | Milestone acceptance source. |
+| [MB-T014 Audit](../../audits/nullforge/MB-T014/AUDIT_REPORT.md) | M8U closeout audit. | PASS after checks at closeout. |
+
+## M8V Customer-Facing Product Shell Hardening artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8V Handoff](milestones/M8V/M8V_HANDOFF.md) | M8V closeout handoff and owner customer-grade UI review state. | Active M8V source; product-surface hardening only; no packaged executable or product-validation claim. |
+| [M8V Owner Customer-Grade UI Review Checklist](milestones/M8V/M8V_OWNER_CUSTOMER_GRADE_UI_REVIEW_CHECKLIST.md) | Owner checklist for customer-facing shell language, page model, readiness states, theme, and engine-check diagnostics. | Owner review template only; owner validation results not recorded. |
+| [M8V Limitations And Non-Claims](milestones/M8V/M8V_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8V App Copy Scan](milestones/M8V/M8V_APP_COPY_SCAN.md) | Required app-source internal-label and unsafe-claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8V Milestone Brief](../../milestones/M8V-customer-facing-product-shell/MILESTONE_BRIEF.md) | M8V owner feedback and bounded scope. | Milestone source; no functional expansion authorization. |
+| [M8V Acceptance](../../milestones/M8V-customer-facing-product-shell/ACCEPTANCE.md) | Acceptance criteria for customer-facing copy, page model, empty states, diagnostics separation, theme, build, scans, and return ZIP. | Milestone acceptance source. |
+| [MB-T015 Audit](../../audits/nullforge/MB-T015/AUDIT_REPORT.md) | M8V closeout audit. | PASS after checks at closeout. |
+
+
+## M8W Visual System Page Surface artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8W Handoff](milestones/M8W/M8W_HANDOFF.md) | M8W closeout handoff and owner visual system review state. | Active M8W source; UI-only visual/page-surface work; no packaged executable or product-validation claim. |
+| [M8W Owner Visual System Review Checklist](milestones/M8W/M8W_OWNER_VISUAL_SYSTEM_REVIEW_CHECKLIST.md) | Owner checklist for reviewing the visual system, focused pages, no-fake-data surfaces, theme, and engine check. | Owner review template only; owner validation results not recorded. |
+| [M8W Limitations And Non-Claims](milestones/M8W/M8W_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8W App Copy Scan](milestones/M8W/M8W_APP_COPY_SCAN.md) | Required app-source internal-label, unsafe-claim, and fake-preview content scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8W Design Direction Summary](milestones/M8W/M8W_DESIGN_DIRECTION_SUMMARY.md) | Records how preview direction was translated without fake data. | Design-memory interpretation record; written specs governed implementation. |
+| [M8W Milestone Brief](../../milestones/M8W-visual-system-page-surfaces/MILESTONE_BRIEF.md) | M8W owner feedback, extracted pack context, and bounded scope. | Milestone source; no functional expansion authorization. |
+| [M8W Acceptance](../../milestones/M8W-visual-system-page-surfaces/ACCEPTANCE.md) | Acceptance criteria for visual system, page surfaces, theme, scans, build, ZIP, and launch. | Milestone acceptance source. |
+| [MB-T016 Audit](../../audits/nullforge/MB-T016/AUDIT_REPORT.md) | M8W closeout audit. | PASS after app-source scans and build. |
+
+## M8X Calm Pro Shell + Brand Restoration + Progressive Disclosure artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8X Source Context And Owner Critique](milestones/M8X/M8X_SOURCE_CONTEXT_AND_OWNER_CRITIQUE.md) | Records owner problem, prompt-as-source-pack handling, missing expected bundle paths, and M8W baseline. | Active M8X source context; does not invent missing screenshots/assets. |
+| [M8X Brand And Disclosure Implementation](milestones/M8X/M8X_BRAND_AND_DISCLOSURE_IMPLEMENTATION.md) | Records brand, shell density, and disclosure implementation summary. | Active M8X implementation source; UI-only. |
+| [M8X App Copy Scan](milestones/M8X/M8X_APP_COPY_SCAN.md) | Required app-source internal-label, fake-preview, and unsafe-claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8X Owner Calm Pro UI Review Checklist](milestones/M8X/M8X_OWNER_CALM_PRO_UI_REVIEW_CHECKLIST.md) | Owner checklist for reviewing logo, calm density, disclosure, trust boundaries, theme, and engine check. | Owner review template only; owner validation results not recorded. |
+| [M8X Evidence Matrix](milestones/M8X/M8X_EVIDENCE_MATRIX.md) | Proof/non-proof matrix for M8X. | UI repair evidence only. |
+| [M8X Limitations And Non-Claims](milestones/M8X/M8X_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8X Handoff](milestones/M8X/M8X_HANDOFF.md) | M8X closeout handoff and owner calm-pro UI review state. | Active M8X source; UI-only repair; no packaged executable or product-validation claim. |
+| [MB-T017 Test Results Summary](../../reports/nullforge/MB-T017/TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
+| [MB-T017 Audit](../../audits/nullforge/MB-T017/AUDIT_REPORT.md) | M8X milestone closeout audit. | PASS. |
+## M8Y Logo-Gated Premium Shell Rebuild artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8Y Source Context And Rebuild Decision](milestones/M8Y/M8Y_SOURCE_CONTEXT_AND_REBUILD_DECISION.md) | Records extracted pack, preflight, owner logo reference handling, and scaffold rebuild decision. | Active M8Y source context; UI-only rebuild authority. |
+| [M8Y Frontend Scaffold Rebuild](milestones/M8Y/M8Y_FRONTEND_SCAFFOLD_REBUILD.md) | Records modular app-local source structure and scope boundaries. | Active M8Y implementation source; no dependency/Tauri/bridge expansion. |
+| [M8Y Logo And Brand Integration](milestones/M8Y/M8Y_LOGO_AND_BRAND_INTEGRATION.md) | Records logo restoration approach and limitation. | Active M8Y brand source; app-local SVG/CSS only. |
+| [M8Y App Copy Scan](milestones/M8Y/M8Y_APP_COPY_SCAN.md) | Required app-source internal/fake/claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8Y Owner Premium Shell Review Checklist](milestones/M8Y/M8Y_OWNER_PREMIUM_SHELL_REVIEW_CHECKLIST.md) | Owner checklist for reviewing logo, shell, disclosure, operability, and boundaries. | Owner review template only; owner validation results not recorded. |
+| [M8Y Evidence Matrix](milestones/M8Y/M8Y_EVIDENCE_MATRIX.md) | Proof/non-proof matrix for M8Y. | UI rebuild evidence only. |
+| [M8Y Limitations And Non-Claims](milestones/M8Y/M8Y_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8Y Handoff](milestones/M8Y/M8Y_HANDOFF.md) | M8Y closeout handoff and owner premium shell review state. | Active M8Y source; UI-only rebuild; no packaged executable or product-validation claim. |
+| [MB-T017 M8Y Test Results Summary](../../reports/nullforge/MB-T017/M8Y_TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
+| [MB-T017 M8Y Audit](../../audits/nullforge/MB-T017/M8Y_AUDIT_REPORT.md) | M8Y milestone closeout audit. | PASS. |
+## M8Z Clean-Room Premium Frontend Shell Rebuild artifacts
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [M8Z Source Context And Owner Rejection](milestones/M8Z/M8Z_SOURCE_CONTEXT_AND_OWNER_REJECTION.md) | Records extracted pack, preflight, and owner rejection context. | Active M8Z source context; UI-only rebuild authority. |
+| [M8Z Logo Gate](milestones/M8Z/M8Z_LOGO_GATE.md) | Records owner logo asset path and implementation. | Active M8Z brand source; owner raster displayed directly. |
+| [M8Z Clean-Room Frontend Rebuild](milestones/M8Z/M8Z_CLEAN_ROOM_FRONTEND_REBUILD.md) | Records new active source structure and removed old imports. | Active M8Z implementation source; no dependency/Tauri/bridge expansion. |
+| [M8Z App Copy Scan](milestones/M8Z/M8Z_APP_COPY_SCAN.md) | Required old-import, internal, fake-data, and unsafe-claim scan summary. | App-source scan record; no runtime proof beyond build/source checks. |
+| [M8Z Owner Review Checklist](milestones/M8Z/M8Z_OWNER_REVIEW_CHECKLIST.md) | Owner checklist for reviewing logo, shell, pages, and boundaries. | Owner review template only; owner validation results not recorded. |
+| [M8Z Evidence Matrix](milestones/M8Z/M8Z_EVIDENCE_MATRIX.md) | Proof/non-proof matrix for M8Z. | UI rebuild evidence only. |
+| [M8Z Limitations And Non-Claims](milestones/M8Z/M8Z_LIMITATIONS_AND_NON_CLAIMS.md) | Carryforward limitations and non-claims. | Active limitation record. |
+| [M8Z Handoff](milestones/M8Z/M8Z_HANDOFF.md) | M8Z closeout handoff and owner clean-room UI review state. | Active M8Z source; UI-only rebuild; no packaged executable or product-validation claim. |
+| [MB-T018 Test Results Summary](../../reports/nullforge/MB-T018/TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
+| [MB-T018 Audit](../../audits/nullforge/MB-T018/AUDIT_REPORT.md) | M8Z milestone closeout audit. | PASS. |
+
+## M8Z-D6A Docs-Only Design Authority Import
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [Design Authority README](design/README.md) | Entry point and inventory for imported D5 design authority. | Active design authority docs/assets import; docs-only; not implementation authority. |
+| [Product Identity](design/PRODUCT_IDENTITY.md) | NullForge product identity, design posture, and microcopy. | D5 design authority; future implementation still separately gated. |
+| [Information Architecture](design/INFORMATION_ARCHITECTURE.md) | Shell/page hierarchy and Batch A IA. | D5 design authority; no runtime/workspace behavior authorized. |
+| [Screen Catalog](design/SCREEN_CATALOG.md) | Screen list and authority states. | D5 design authority; Batch A scope reference only. |
+| [Visual Style Board](design/VISUAL_STYLE_BOARD.md) | Obsidian Lab visual direction. | D5 design authority; anchored to approved D4B/D4D references. |
+| [Screen Previews](design/SCREEN_PREVIEWS.md) | Batch A screen preview descriptions. | D5 design authority; not screenshot proof of repo implementation. |
+| [Design Tokens](design/DESIGN_TOKENS.md) | Token guidance for future scoped UI work. | Design guidance only; no CSS/app code changed by D6A. |
+| [Component System](design/COMPONENT_SYSTEM.md) | Component and composition guidance. | Design guidance only; no React/Tauri implementation authorized. |
+| [Copy Rulebook](design/COPY_RULEBOOK.md) | Copy and claim-boundary guidance. | Active copy guidance; product/trading/financial validation claims remain forbidden. |
+| [Visual QA Rubric](design/VISUAL_QA_RUBRIC.md) | Future visual QA criteria. | Required reference for later UI ticket audits. |
+| [Implementation Handoff](design/IMPLEMENTATION_HANDOFF.md) | Future implementation gate and forbidden-scope rules. | Explicitly says D5/D6A is not implementation authority. |
+| [Screenshot Review Form](design/SCREENSHOT_REVIEW_FORM.md) | Future screenshot review template. | Template only; no D6A screenshot proof claim. |
+| [Human Design Gate](design/HUMAN_DESIGN_GATE.md) | Human visual gate requirements. | Human gate remains required before implementation pass/release claims. |
+| [Anti-Pattern Catalog](design/ANTI_PATTERN_CATALOG.md) | Visual and UX failure modes to avoid. | D5 design authority; guides later work. |
+| [Screen Preview Review](design/SCREEN_PREVIEW_REVIEW.md) | Review record for current previews. | D5 design review record. |
+| [D5 Source Manifest](design/source/MANIFEST.md) | Imported D5 source manifest and source checksums. | Source evidence for D6A import. |
+| [D5 SHA256SUMS](design/source/SHA256SUMS.txt) | D5 payload checksums. | Source checksum record; imported payload hashes were verified before copy. |
+| [D5 Source Boundary Notes](design/source/SOURCE_AND_BOUNDARY_NOTES.md) | Source notes, remote drift note, and non-authorization. | Active boundary record; includes M8Z return ZIP SHA evidence. |
+| [D4B Shell Home Reference](design/assets/design-reference/approved_d4b_shell_home_lab_cockpit.png) | Approved Lab Cockpit / Shell Home visual anchor. | Approved D4B visual authority reference. |
+| [D4B Theme Reference](design/assets/design-reference/approved_d4b_theme_reference.jpeg) | Approved D4B theme reference. | Approved D4B visual authority reference. |
+| [D4D Workspaces Reference](design/assets/design-reference/approved_d4d_workspaces_theme_matched.png) | Workspaces supporting visual reference. | Good enough for now; future implementation still gated. |
+| [D4D Settings Appearance Reference](design/assets/design-reference/approved_d4d_settings_appearance_theme_matched.png) | Settings/Appearance supporting visual reference. | Good enough for now; future implementation still gated. |
+| [M8Z-D6A Milestone Brief](milestones/M8Z-D6A/MILESTONE_BRIEF.md) | D6A milestone goal, scope, and non-goals. | Active D6A control doc. |
+| [M8Z-D6A Ticket Queue](milestones/M8Z-D6A/TICKET_QUEUE.md) | Serial T001/T002 queue and path boundaries. | Active D6A control doc. |
+| [M8Z-D6A Human Gate Triggers](milestones/M8Z-D6A/HUMAN_GATE_TRIGGERS.md) | Stop conditions and forbidden actions. | Active D6A control doc. |

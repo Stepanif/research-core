@@ -1,0 +1,79 @@
+{
+  "testplan_id": "testplan.m3.synthetic.valid.breakout.dry_run.v1",
+  "testplan_version": "m3.testplan.fixture.v1",
+  "status": "DRY_RUN_ONLY_NOT_EXECUTABLE",
+  "created_by_ticket": "LF-T004",
+  "source_compiled_spec_id": "compiled.m3.synthetic.valid.breakout.dry_run.v1",
+  "source_compiled_spec_ref": "fixtures/nullforge/m3/compiled/compiled_spec_valid_breakout_dry_run.json",
+  "source_logic_card_id": "logiccard.m3.synthetic.valid.breakout.v1",
+  "source_logic_card_ref": "fixtures/nullforge/m3/logiccards/valid_synthetic_breakout_logiccard.json",
+  "dataset_binding": {
+    "dataset_id": "nullforge-m2-synthetic-ohlcv-tiny",
+    "dataset_manifest_ref": "fixtures/nullforge/m2/synthetic_ohlcv_tiny.manifest.json",
+    "dataset_capability_map_ref": "docs/nullforge/milestones/M2/M2_SYNTHETIC_FIXTURE_DATASET_CAPABILITY_MAP.json",
+    "provenance_status": "SYNTHETIC_ONLY"
+  },
+  "run_intent": {
+    "dry_run": true,
+    "engine_run_status": "NOT_RUN",
+    "allowed_engine_command_class": "M3_DRY_RUN_NO_ENGINE_COMMAND_AUTHORIZED",
+    "bridge_command_id": "NONE",
+    "bridge_expansion_authorized": false,
+    "sidecar_expansion_authorized": false,
+    "tauri_permission_expansion_authorized": false,
+    "execution_authority": "NONE_IN_M3"
+  },
+  "candidate_specs": [
+    {
+      "compiled_spec_id": "compiled.m3.synthetic.valid.breakout.dry_run.v1",
+      "role": "candidate",
+      "run_status": "NOT_RUN"
+    }
+  ],
+  "controls": {
+    "nulls": [
+      {
+        "null_id": "null.m3.synthetic.direction_flip.v1",
+        "role": "required_control",
+        "run_status": "NOT_RUN"
+      },
+      {
+        "null_id": "null.m3.synthetic.delayed_entry.v1",
+        "role": "required_control",
+        "run_status": "NOT_RUN"
+      }
+    ],
+    "ablations": [
+      {
+        "ablation_id": "ablation.m3.synthetic.remove_volume.v1",
+        "role": "required_control",
+        "run_status": "NOT_RUN"
+      }
+    ]
+  },
+  "evaluation_plan": {
+    "target_metric": "fixture_contract_compile_status_only",
+    "split_policy": "No real train/validation/holdout split; fixture is too small and is used only for compiler-contract proof.",
+    "cost_assumptions": "Fixture-only placeholder; no cost, slippage, fill, or performance claim.",
+    "output_expectations": [
+      "No engine artifacts are produced by LF-T004.",
+      "No EvidenceCard or Visual Replay is produced by LF-T004.",
+      "No promotion or market claim is allowed."
+    ]
+  },
+  "non_claims": [
+    "not evidence",
+    "not generated logic",
+    "not market edge",
+    "not profitability",
+    "not financial advice",
+    "not a real strategy",
+    "not a ResearchCore Engine run",
+    "not a backtest",
+    "not full ES.zip support",
+    "not private data handling",
+    "not product readiness",
+    "not public release readiness",
+    "not M4 readiness"
+  ]
+}

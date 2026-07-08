@@ -1,0 +1,79 @@
+﻿:root {
+  color: var(--text);
+  background: var(--app-bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  --app-bg: #080b0d;
+  --rail-bg: #0c1012;
+  --stage-bg: #101416;
+  --panel: #171d20;
+  --panel-strong: #20272b;
+  --panel-soft: #111719;
+  --surface: #232c30;
+  --surface-strong: #2e383e;
+  --text: #e2e8e7;
+  --text-strong: #fbfdfc;
+  --muted: #a7b3b0;
+  --faint: #768581;
+  --line: #303b40;
+  --line-soft: #222b2f;
+  --line-strong: #46565c;
+  --teal: #65c6b4;
+  --cyan: #84c9dc;
+  --violet: #9a82e8;
+  --brass: #d6aa63;
+  --green: #75ca91;
+  --green-soft: #10281d;
+  --amber: #d9a64b;
+  --amber-soft: #302411;
+  --red: #e27469;
+  --red-soft: #321d1a;
+  --shadow: 0 28px 70px rgb(0 0 0 / 34%);
+  --shadow-soft: 0 12px 28px rgb(0 0 0 / 24%);
+}
+
+:root[data-theme="amber"] {
+  --app-bg: #110e0b;
+  --rail-bg: #15110d;
+  --stage-bg: #17130e;
+  --panel: #211a12;
+  --panel-strong: #2b2217;
+  --panel-soft: #1a150f;
+  --surface: #342819;
+  --surface-strong: #43331f;
+  --text: #efe7db;
+  --text-strong: #fff8eb;
+  --muted: #c4b7a4;
+  --faint: #8f806a;
+  --line: #423522;
+  --line-soft: #33291b;
+  --line-strong: #6d5836;
+  --teal: #72bfae;
+  --cyan: #9bcfd2;
+  --violet: #a78bdd;
+  --brass: #dfa95f;
+}
+
+:root[data-theme="graphite"] {
+  --app-bg: #07090b;
+  --rail-bg: #0a0d10;
+  --stage-bg: #0e1114;
+  --panel: #151a1f;
+  --panel-strong: #1f262d;
+  --panel-soft: #11161a;
+  --surface: #252d34;
+  --surface-strong: #303a42;
+  --text: #e5ebee;
+  --text-strong: #ffffff;
+  --muted: #a9b4b9;
+  --faint: #78858c;
+  --line: #303a42;
+  --line-soft: #242d33;
+  --line-strong: #4c5a64;
+  --teal: #7cc7bc;
+  --cyan: #9fc7dc;
+  --violet: #b19af1;
+  --brass: #c9ad72;
+}
