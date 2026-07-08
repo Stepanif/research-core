@@ -1,0 +1,26 @@
+# M8Z-D6A-R3-T001 Changed Files
+
+- audits/nullforge/M8Z-D6A-R2B-T002/AUDIT_REPORT.md
+- audits/nullforge/M8Z-D6A-R2B-T002/OPS_AUDIT_SUMMARY.md
+- audits/nullforge/M8Z-D6A-R3-T001/AUDIT_REPORT.md
+- audits/nullforge/M8Z-D6A-R3-T001/FINDINGS.md
+- audits/nullforge/M8Z-D6A-R3-T001/REPAIR_PROMPT.md
+- docs/nullforge/CURRENT_STATUS.md
+- docs/nullforge/DECISION_LEDGER.md
+- docs/nullforge/milestones/M8Z-D6A-R3/R3_CLOSEOUT_SUMMARY.md
+- docs/nullforge/milestones/M8Z-D6A-R3/R3_LIMITATIONS_AND_NON_CLAIMS.md
+- docs/nullforge/milestones/M8Z-D6A-R3/R3_NEXT_ACTION_GATE.md
+- docs/nullforge/SOURCE_INDEX.md
+- plans/nullforge/M8Z-D6A-R3-T001/ACCEPTANCE.md
+- plans/nullforge/M8Z-D6A-R3-T001/CONTEXT_BUNDLE_MANIFEST.md
+- plans/nullforge/M8Z-D6A-R3-T001/CONTEXT_BUNDLE.md
+- plans/nullforge/M8Z-D6A-R3-T001/IMPLEMENTOR_PROMPT.md
+- plans/nullforge/M8Z-D6A-R3-T001/PLAN.md
+- reports/nullforge/M8Z-D6A-R2B-T002/FINAL_PR_STATE.md
+- reports/nullforge/M8Z-D6A-R2B-T002/MERGE_CLEANUP_REPORT.md
+- reports/nullforge/M8Z-D6A-R2B-T002/PRE_MERGE_GATE_REPORT.md
+- reports/nullforge/M8Z-D6A-R3-T001/AUDITOR_PROMPT.md
+- reports/nullforge/M8Z-D6A-R3-T001/CHANGED_FILES.md
+- reports/nullforge/M8Z-D6A-R3-T001/IMPLEMENTATION_REPORT.md
+- reports/nullforge/M8Z-D6A-R3-T001/SOURCE_TRUTH_CLOSEOUT_REPORT.md
+- reports/nullforge/M8Z-D6A-R3-T001/TEST_RESULTS.md

@@ -76,3 +76,9 @@ This ledger records accepted and pending NullForge source-of-truth decisions. Ac
 | Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
 |---|---|---|---|---|---|---|
 | NF-D0018 | 2026-07-08 | Design authority imported docs-only | Import the approved D5 NullForge design authority into repo-local docs/assets under docs/nullforge/design, with D4B/D4D reference images and source checksum records, while explicitly keeping UI implementation, runtime behavior, package/dependency changes, workspace/dataset behavior, bridge/sidecar expansion, release, private alpha, product validation, trading-validity, and financial-advice claims unauthorized. | [Design Authority README](design/README.md), [D5 source manifest](design/source/MANIFEST.md), [M8Z-D6A milestone brief](milestones/M8Z-D6A/MILESTONE_BRIEF.md), [M8Z-D6A T001 plan](../../plans/nullforge/M8Z-D6A-T001/PLAN.md), [M8Z-D6A T001 audit](../../audits/nullforge/M8Z-D6A-T001/AUDIT_REPORT.md) | Human-gated repair if the imported design authority conflicts with later owner review or if any implementation claim is inferred from the docs-only import. | M8Z-D6A-T001, future D6B previews or separately authorized UI implementation package |
+
+## M8Z-D6A-R3 Ledger Addendum
+
+| Decision ID | Date | Status | Decision | Source/Evidence | Reversal/Repair | Downstream Owner |
+|---|---|---|---|---|---|---|
+| NF-D0019 | 2026-07-08 | Accepted | PR #1 merged D6A design authority and R2B deterministic CI repair to main; R3 closes source-of-truth drift and keeps implementation, private alpha, release, product-validation, trading-validity, market-edge, and financial-advice claims blocked. | Evidence: PR #1 merge commit `dcf6a5f0b0c317c20c4f723a844db49ff9d2bc8d`, R2B-T001 audit `PASS`, R2B-T002 PASS/imported evidence, R3 audit `PASS`. | Repair by scoped source-truth follow-up if status/source index drift recurs. | D6B or separately authorized UI implementation package. |

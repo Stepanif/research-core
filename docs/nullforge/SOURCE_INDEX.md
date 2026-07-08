@@ -1,10 +1,10 @@
 # NullForge Source Index
 
-Date: `2026-07-05`
+Date: `2026-07-08`
 
-Active phase: `M8R_OWNER_RUNNABILITY_AUDIT_PASS_READY_FOR_OWNER_DEV_TRIAL`
+Active phase: `M8Z-D6A-R3_POST_MERGE_SOURCE_TRUTH_CLOSEOUT_PASS_READY_FOR_D6B_OR_AUTHORIZED_UI_IMPLEMENTATION_PACKAGE`
 
-This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths.
+This index links only to repo-local files that exist. Incoming package sources that are not repo-local are listed in plain text and are not linked as repo paths. R3 repaired the stale active-phase header after PR #1 merged D6A design authority and R2B deterministic CI repair to main.
 
 Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 
@@ -13,8 +13,8 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | Source | Purpose | Truth status |
 |---|---|---|
 | [NullForge README](README.md) | Entry point for NullForge docs. | Active NullForge planning navigation. |
-| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active NullForge status after MB-T011 M8R closeout; owner dev trial ready with dev commands only; no packaged executable; M9/private alpha paused. |
-| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active NullForge source navigation through MB-T011 M8R owner-runnability closeout; lists M2-M8R proof/protocol/runnability artifacts with M9/private alpha paused. |
+| [Current Status](CURRENT_STATUS.md) | Current NullForge state, gates, blockers, next action. | Active R3 post-merge source-truth closeout; PR #1 merged, D6A/R2B are on main, implementation remains blocked. |
+| [Source Index](SOURCE_INDEX.md) | Index of repo-local NullForge sources and external active inputs. | Active R3 source navigation through D6A/R2B/R3; M9/private alpha remains paused. |
 | [Decision Ledger](DECISION_LEDGER.md) | Seed decision and pending ADR ledger. | Active NullForge decision tracking after PF-T002 audit disposition. |
 | [Archive Policy](ARCHIVE_POLICY.md) | Source authority, archive, quarantine, and prompt policy. | Active NullForge governance baseline after PF-T002 audit disposition. |
 | [M0 Handoff](M0_HANDOFF.md) | M0 repo source import and canonical baseline handoff summary. | Active MB-T001 handoff source after MB-T001 audit `PASS`; not implementation proof. |
@@ -44,6 +44,29 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [Blueprint Volume README](blueprint/volumes/README.md) | Volume folder authority and volume list. | Active PF-T001 source after audit `PASS`. |
 | [Volume Import Manifest](blueprint/volumes/VOLUME_IMPORT_MANIFEST.md) | Imported volume records, hashes, selected entries, and prompt exclusions. | Active PF-T001 source after audit `PASS`. |
 
+
+## M8Z-D6A-R3 post-merge closeout sources
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [R3 Closeout Summary](milestones/M8Z-D6A-R3/R3_CLOSEOUT_SUMMARY.md) | Post-merge closeout state after PR #1 merged. | Active R3 closeout source; docs-only, no implementation proof. |
+| [R3 Next Action Gate](milestones/M8Z-D6A-R3/R3_NEXT_ACTION_GATE.md) | Next authorized path and required gate options. | D6B static previews or separately authorized UI implementation package; not M9/private alpha. |
+| [R3 Limitations And Non-Claims](milestones/M8Z-D6A-R3/R3_LIMITATIONS_AND_NON_CLAIMS.md) | R3 limitations and prohibited claims. | Active limitation record. |
+| [R3 T001 Plan](../../plans/nullforge/M8Z-D6A-R3-T001/PLAN.md) | R3 source-truth closeout plan. | Role-loop plan; docs-only. |
+| [R3 T001 Audit](../../audits/nullforge/M8Z-D6A-R3-T001/AUDIT_REPORT.md) | Fresh R3 audit. | PASS after source-truth checks. |
+
+## M8Z-D6A-R2B deterministic CI repair and merge evidence
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [R2B Milestone Brief](milestones/M8Z-D6A-R2B/MILESTONE_BRIEF.md) | Deterministic CI repair before merge. | R2B source; repair was CI-environment constraints only. |
+| [R2B CI Repair Notes](milestones/M8Z-D6A-R2B/CI_REPAIR_NOTES.md) | Records R2B constraints-file decision. | Active evidence; no package requirement or golden update. |
+| [R2B T001 Audit](../../audits/nullforge/M8Z-D6A-R2B-T001/AUDIT_REPORT.md) | Fresh audit for deterministic CI repair. | PASS. |
+| [R2B T001 Test Results](../../reports/nullforge/M8Z-D6A-R2B-T001/TEST_RESULTS.md) | Local constrained install, full pytest, and targeted golden checks. | PASS: full pytest 154 passed; targeted golden probe 4 passed. |
+| [R2B T002 Final PR State](../../reports/nullforge/M8Z-D6A-R2B-T002/FINAL_PR_STATE.md) | PR #1 merged state and final checks. | Imported from selected R2B return evidence by R3. |
+| [R2B T002 Merge Cleanup Report](../../reports/nullforge/M8Z-D6A-R2B-T002/MERGE_CLEANUP_REPORT.md) | Merge and safe local cleanup evidence. | Imported from selected R2B return evidence by R3. |
+| [R2B T002 Ops Audit Summary](../../audits/nullforge/M8Z-D6A-R2B-T002/OPS_AUDIT_SUMMARY.md) | T002 operational PASS audit. | Imported from selected R2B return evidence by R3. |
+
 ## M8R owner-runnability artifacts
 
 | Source | Purpose | Truth status |
@@ -53,8 +76,7 @@ Completed M0 baseline context: `REPO_SOURCE_IMPORT_BASELINE`.
 | [M8R Gap Classification](milestones/M8R/M8R_GAP_CLASSIFICATION.md) | Runnability gap classification. | Records `RUNNABLE_WITH_DEV_COMMANDS`, `NO_PACKAGED_EXECUTABLE`, and `M9_NOT_READY`. |
 | [M8R Next Milestone Recommendation](milestones/M8R/M8R_NEXT_MILESTONE_RECOMMENDATION.md) | Evidence-based next action. | Recommends `M8R_PASS_READY_FOR_OWNER_DEV_TRIAL`; M8S conditional only if owner run fails or more proof is separately authorized. |
 | [M8R Handoff](milestones/M8R/M8R_HANDOFF.md) | M8R closeout handoff. | Active MB-T011 handoff; owner dev trial ready, M9/private alpha paused. |
-| [M8R Limitations And Non-Claims](milestones/M8R/M8R_LIMITATIONS_AND_NON_CLAIMS.md) | M8R limitations and claim boundary. | No packaged executable, product validation, private alpha, release, real engine workflow, market-edge, trading-validity, or financial-advice claim. |
-## Imported volumes
+| [M8R Limitations And Non-Claims](milestones/M8R/M8R_LIMITATIONS_AND_NON_CLAIMS.md) | M8R limitations and claim boundary. | No packaged executable, product validation, private alpha, release, real engine workflow, market-edge, trading-validity, or financial-advice claim. |`r`n`r`n## Imported volumes
 
 | Volume | Repo-local file | Purpose | Truth status |
 |---|---|---|---|
