@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pip install -e .[dev]
+          pip install -e .[dev] -c requirements-ci.txt
 
       - name: Gate 1
         shell: bash

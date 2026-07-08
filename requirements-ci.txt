@@ -1,0 +1,16 @@
+# GitHub Actions research-ci constraints.
+#
+# These pins intentionally stabilize the CI/golden-test environment without
+# changing package requirements in pyproject.toml or updating golden fixtures.
+# They are based on M8Z-D6A-R1 local evidence where origin/main and PR head
+# both passed the full suite under these direct dependency versions.
+pandas==3.0.1
+pyarrow==23.0.1
+pytest==9.0.2
+typer==0.24.1
+
+# CLI transitive runtime pins: kept narrow to Typer's existing command-line
+# boundary so CI does not drift in CLI rendering/parsing dependencies.
+click==8.3.1
+rich==14.3.3
+shellingham==1.5.4
