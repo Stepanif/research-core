@@ -715,3 +715,33 @@ Prompt files are not canonical volume content. PF-T001 did not import package pr
 | [M8Z Handoff](milestones/M8Z/M8Z_HANDOFF.md) | M8Z closeout handoff and owner clean-room UI review state. | Active M8Z source; UI-only rebuild; no packaged executable or product-validation claim. |
 | [MB-T018 Test Results Summary](../../reports/nullforge/MB-T018/TEST_RESULTS_SUMMARY.md) | Build and scan result summary. | PASS after checks at closeout. |
 | [MB-T018 Audit](../../audits/nullforge/MB-T018/AUDIT_REPORT.md) | M8Z milestone closeout audit. | PASS. |
+
+## M8Z-D6A Docs-Only Design Authority Import
+
+| Source | Purpose | Truth status |
+|---|---|---|
+| [Design Authority README](design/README.md) | Entry point and inventory for imported D5 design authority. | Active design authority docs/assets import; docs-only; not implementation authority. |
+| [Product Identity](design/PRODUCT_IDENTITY.md) | NullForge product identity, design posture, and microcopy. | D5 design authority; future implementation still separately gated. |
+| [Information Architecture](design/INFORMATION_ARCHITECTURE.md) | Shell/page hierarchy and Batch A IA. | D5 design authority; no runtime/workspace behavior authorized. |
+| [Screen Catalog](design/SCREEN_CATALOG.md) | Screen list and authority states. | D5 design authority; Batch A scope reference only. |
+| [Visual Style Board](design/VISUAL_STYLE_BOARD.md) | Obsidian Lab visual direction. | D5 design authority; anchored to approved D4B/D4D references. |
+| [Screen Previews](design/SCREEN_PREVIEWS.md) | Batch A screen preview descriptions. | D5 design authority; not screenshot proof of repo implementation. |
+| [Design Tokens](design/DESIGN_TOKENS.md) | Token guidance for future scoped UI work. | Design guidance only; no CSS/app code changed by D6A. |
+| [Component System](design/COMPONENT_SYSTEM.md) | Component and composition guidance. | Design guidance only; no React/Tauri implementation authorized. |
+| [Copy Rulebook](design/COPY_RULEBOOK.md) | Copy and claim-boundary guidance. | Active copy guidance; product/trading/financial validation claims remain forbidden. |
+| [Visual QA Rubric](design/VISUAL_QA_RUBRIC.md) | Future visual QA criteria. | Required reference for later UI ticket audits. |
+| [Implementation Handoff](design/IMPLEMENTATION_HANDOFF.md) | Future implementation gate and forbidden-scope rules. | Explicitly says D5/D6A is not implementation authority. |
+| [Screenshot Review Form](design/SCREENSHOT_REVIEW_FORM.md) | Future screenshot review template. | Template only; no D6A screenshot proof claim. |
+| [Human Design Gate](design/HUMAN_DESIGN_GATE.md) | Human visual gate requirements. | Human gate remains required before implementation pass/release claims. |
+| [Anti-Pattern Catalog](design/ANTI_PATTERN_CATALOG.md) | Visual and UX failure modes to avoid. | D5 design authority; guides later work. |
+| [Screen Preview Review](design/SCREEN_PREVIEW_REVIEW.md) | Review record for current previews. | D5 design review record. |
+| [D5 Source Manifest](design/source/MANIFEST.md) | Imported D5 source manifest and source checksums. | Source evidence for D6A import. |
+| [D5 SHA256SUMS](design/source/SHA256SUMS.txt) | D5 payload checksums. | Source checksum record; imported payload hashes were verified before copy. |
+| [D5 Source Boundary Notes](design/source/SOURCE_AND_BOUNDARY_NOTES.md) | Source notes, remote drift note, and non-authorization. | Active boundary record; includes M8Z return ZIP SHA evidence. |
+| [D4B Shell Home Reference](design/assets/design-reference/approved_d4b_shell_home_lab_cockpit.png) | Approved Lab Cockpit / Shell Home visual anchor. | Approved D4B visual authority reference. |
+| [D4B Theme Reference](design/assets/design-reference/approved_d4b_theme_reference.jpeg) | Approved D4B theme reference. | Approved D4B visual authority reference. |
+| [D4D Workspaces Reference](design/assets/design-reference/approved_d4d_workspaces_theme_matched.png) | Workspaces supporting visual reference. | Good enough for now; future implementation still gated. |
+| [D4D Settings Appearance Reference](design/assets/design-reference/approved_d4d_settings_appearance_theme_matched.png) | Settings/Appearance supporting visual reference. | Good enough for now; future implementation still gated. |
+| [M8Z-D6A Milestone Brief](milestones/M8Z-D6A/MILESTONE_BRIEF.md) | D6A milestone goal, scope, and non-goals. | Active D6A control doc. |
+| [M8Z-D6A Ticket Queue](milestones/M8Z-D6A/TICKET_QUEUE.md) | Serial T001/T002 queue and path boundaries. | Active D6A control doc. |
+| [M8Z-D6A Human Gate Triggers](milestones/M8Z-D6A/HUMAN_GATE_TRIGGERS.md) | Stop conditions and forbidden actions. | Active D6A control doc. |

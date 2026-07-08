@@ -1,5 +1,22 @@
 ﻿# NullForge Current Status
 
+Date: 2026-07-08
+
+Active phase: M8Z-D6A_DESIGN_AUTHORITY_IMPORTED_DOCS_ONLY
+
+Active ticket: M8Z-D6A-T001 D5 design authority docs/assets import
+
+State: M8Z-D6A design authority import is repo-local as docs/assets only. T001 audit is required before T002 remote sync/cleanup. No UI implementation, runtime behavior, packaged executable, owner validation, product validation, release, private alpha, trading-validity, or financial-advice claim is made by this import.
+
+M8Z-D6A status: D5 design authority docs were imported under docs/nullforge/design, approved D4B/D4D reference images were imported under docs/nullforge/design/assets/design-reference, D5 source manifest/checksum/boundary records were imported under docs/nullforge/design/source, and M8Z-D6A control docs were imported under docs/nullforge/milestones/M8Z-D6A.
+
+Design authority status: Obsidian Lab / Guided Workbench is the repo-local design authority for future scoped UI work, anchored by D4B Lab Cockpit/Shell Home and D4D Workspaces plus Settings/Appearance references. Implementation remains blocked until a separately authorized package includes plan, acceptance, screenshot evidence, audit, and human visual gate.
+
+Next action: Complete T001 audit, then run T002 safe remote sync/cleanup only if T001 passes and the worktree is clean. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
+
+---
+# NullForge Current Status
+
 Date: 2026-07-07
 
 Active phase: M8Z_PASS_READY_FOR_OWNER_CLEAN_ROOM_UI_REVIEW
@@ -124,6 +141,7 @@ Executable/package status: NO_PACKAGED_EXECUTABLE.
 Next action: Filip should review the M8U dev app using `docs/nullforge/milestones/M8U/M8U_OWNER_PREMIUM_UI_REVIEW_CHECKLIST.md` and the existing dev path `pnpm --dir apps/nullforge-desktop build` then `pnpm --dir apps/nullforge-desktop tauri dev`. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
 
 ---
+
 # NullForge Current Status
 
 Date: `2026-07-06`
@@ -145,6 +163,7 @@ Executable/package status: NO_PACKAGED_EXECUTABLE.
 Next action: Filip should review the M8T dev app using `docs/nullforge/milestones/M8T/M8T_OWNER_UI_REVIEW_CHECKLIST.md` and the existing dev path `pnpm --dir apps/nullforge-desktop build` then `pnpm --dir apps/nullforge-desktop tauri dev`. M9/private alpha, public release, installer, signing, updater, push, merge, tag, publish, release, real engine runs, bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
 
 ---
+
 # NullForge Current Status
 
 Date: `2026-07-06`
