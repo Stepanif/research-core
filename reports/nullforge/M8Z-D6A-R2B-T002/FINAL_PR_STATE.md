@@ -1,0 +1,5 @@
+# M8Z-D6A-R2B-T002 Final PR State
+
+```json
+{"baseRefName":"main","baseRefOid":"2711aba165e4d7093b65a8ee31ed473937bef6f0","headRefName":"docs/M8Z-D6A-design-authority-import","headRefOid":"1a8455e348ba459b821dac5928c73ce337b00fc5","mergeCommit":{"oid":"dcf6a5f0b0c317c20c4f723a844db49ff9d2bc8d"},"mergedAt":"2026-07-08T20:08:32Z","number":1,"state":"MERGED","statusCheckRollup":[{"__typename":"CheckRun","completedAt":"2026-07-08T20:05:24Z","conclusion":"SUCCESS","detailsUrl":"https://github.com/Stepanif/research-core/actions/runs/28971917487/job/85969462345","name":"build-docs","startedAt":"2026-07-08T20:03:02Z","status":"COMPLETED","workflowName":"docs"},{"__typename":"CheckRun","completedAt":"2026-07-08T20:06:56Z","conclusion":"SUCCESS","detailsUrl":"https://github.com/Stepanif/research-core/actions/runs/28971917482/job/85969462602","name":"ci","startedAt":"2026-07-08T20:03:01Z","status":"COMPLETED","workflowName":"research-ci"}],"title":"docs(nullforge): import D6A design authority","url":"https://github.com/Stepanif/research-core/pull/1"}
+```

@@ -1,4 +1,23 @@
-﻿# NullForge Current Status
+# NullForge Current Status
+
+Date: 2026-07-08
+
+Active phase: M8Z-D6A-R3_POST_MERGE_SOURCE_TRUTH_CLOSEOUT_PASS_READY_FOR_D6B_OR_AUTHORIZED_UI_IMPLEMENTATION_PACKAGE
+
+Active ticket: M8Z-D6A-R3-T001 Post-merge source-of-truth closeout
+
+State: PR #1 merged; D6A design authority is on main; R2B deterministic CI repair is on main; final R2B merge/cleanup evidence is repo-local; source-index header drift repaired; implementation remains blocked.
+
+M8Z-D6A/R2B status: PR #1 merged into `main` at merge commit `dcf6a5f0b0c317c20c4f723a844db49ff9d2bc8d`. D6A design authority docs/assets are repo-local under `docs/nullforge/design/`. R2B deterministic CI repair is repo-local through `requirements-ci.txt` and `.github/workflows/research-ci.yml`, with R2B-T001 audit `PASS`, GitHub `build-docs` and `ci` checks `SUCCESS`, and R2B-T002 merge/cleanup evidence imported under `reports/nullforge/M8Z-D6A-R2B-T002/` and `audits/nullforge/M8Z-D6A-R2B-T002/`.
+
+Design authority status: Obsidian Lab / Guided Workbench remains the repo-local design authority for future scoped UI work, anchored by D4B Lab Cockpit/Shell Home and D4D Workspaces plus Settings/Appearance references. R3 does not implement that design authority.
+
+Next recommended action: D6B Batch B static previews for Dataset Studio, DatasetCapabilityMap, and Logic Factory, unless Filip separately authorizes a bounded UI implementation package.
+
+Non-claims: No UI implementation, workspace activation, dataset import, bridge expansion, sidecar/process/filesystem expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release, M9/private alpha, product validation, trading-validity, market-edge, or financial-advice claim is authorized by R3.
+
+---
+# NullForge Current Status
 
 Date: 2026-07-08
 
@@ -35,7 +54,8 @@ Executable/package status: NO_PACKAGED_EXECUTABLE.
 
 Next action: Filip should review the M8Z dev app using docs/nullforge/milestones/M8Z/M8Z_OWNER_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
 
----# NullForge Current Status
+---
+# NullForge Current Status
 
 Date: 2026-07-07
 
@@ -55,7 +75,8 @@ Executable/package status: NO_PACKAGED_EXECUTABLE.
 
 Next action: Filip should review the M8Y dev app using docs/nullforge/milestones/M8Y/M8Y_OWNER_PREMIUM_SHELL_REVIEW_CHECKLIST.md and the existing dev path pnpm --dir apps/nullforge-desktop build then pnpm --dir apps/nullforge-desktop tauri dev. Workspace selection, dataset import, real ResearchCore Engine research workflows, broader bridge/sidecar/workspace expansion, ES.zip/private data, AI/model activation, broker/live behavior, installer/signing/updater/release work, M9/private alpha, product-validation claims, trading-validity claims, and financial-advice claims remain unauthorized.
 
----# NullForge Current Status
+---
+# NullForge Current Status
 
 Date: 2026-07-07
 
